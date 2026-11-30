@@ -20,6 +20,16 @@ templates.one.appliance = {
 			}
 		}
 	},
+	microwave: {
+		white: {
+			cabinet: {
+				texture: "/maps/one/white.jpg"
+			},
+			door: {
+				texture: "/maps/one/white.jpg"
+			}
+		}
+	},
 	fridge: {
 		white: {
 			cabinet: {

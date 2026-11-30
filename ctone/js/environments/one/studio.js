@@ -46,6 +46,14 @@ environments.one.studio = {
 					rotation: [0, P / 2, 0]
 				}]
 			},
+			microwave: {
+				circuit: "building",
+				parts: [{ // back counter, near the fridge end, facing the galley
+					variety: "white",
+					position: [-330, -31, -45],
+					rotation: [0, P / 2, 0]
+				}]
+			},
 			fan: {
 				circuit: "building",
 				parts: [{ // main space, centered over the rug
