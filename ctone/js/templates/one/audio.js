@@ -19,7 +19,9 @@ var audioMap = templates.one.audio.amap = {
 		fan: "fan",
 		fridge: "fridge",
 		microwave: "microwave",
-		ding: "ding"
+		ding: "ding",
+		flush: "flush",
+		lid: "lid"
 	},
 	pool: {
 		within: "within",

@@ -20,6 +20,28 @@ templates.one.appliance = {
 			}
 		}
 	},
+	toilet: {
+		white: {
+			pedestal: {
+				texture: "/maps/one/white.jpg"
+			},
+			bowl: {
+				texture: "/maps/one/white.jpg"
+			},
+			seat: {
+				texture: "/maps/one/white.jpg"
+			},
+			lid: {
+				texture: "/maps/one/white.jpg"
+			},
+			tank: {
+				texture: "/maps/one/white.jpg"
+			},
+			tanklid: {
+				texture: "/maps/one/white.jpg"
+			}
+		}
+	},
 	microwave: {
 		white: {
 			cabinet: {

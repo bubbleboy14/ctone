@@ -46,6 +46,13 @@ environments.one.studio = {
 					rotation: [0, P / 2, 0]
 				}]
 			},
+			toilet: {
+				parts: [{ // bathroom, back against the front wall, facing into the bathroom
+					variety: "white",
+					position: [315, -130, 267], // base (floor level), not center
+					rotation: [0, P, 0]
+				}]
+			},
 			microwave: {
 				circuit: "building",
 				parts: [{ // back counter, near the fridge end, facing the galley
