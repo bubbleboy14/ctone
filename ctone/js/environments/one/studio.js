@@ -1,0 +1,122 @@
+var P = Math.PI;
+
+// studio apartment - one big room (~8m x 7m, 3m ceiling @ ~1.15cm/unit)
+// floor: y=-130; walls: x=+/-350, z=+/-300
+// - kitchen: narrow galley along the left (-x) wall, separated from the main
+//   space by a built-in peninsula attached to the back (-z) wall
+// - bathroom: walled off in the front-right (+x, +z) corner, wood door facing the room
+// - fridge alcove left open at the front end of the back counter (z -10 to 60)
+environments.one.studio = {
+	texture: "/maps/one/yellowcloth.jpg",
+	shadows: true,
+	shell: {
+		dimensions: [700, 260, 600]
+	},
+	electrical: {
+		circuits: {
+			default: {
+				building: {}
+			}
+		},
+		appliances: {
+			panel: {
+				parts: [{ // main room, front wall, between kitchen and bathroom
+					position: [-60, -30, 300],
+					rotation: [0, P, 0],
+					switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }]
+				}, { // bathroom, inside face of its back wall
+					position: [330, -30, 116],
+					switch: [{ circuit: "bulb2" }]
+				}]
+			},
+			gate: {
+				parts: [{ // bathroom door (swings into the bathroom)
+					variety: "wood",
+					width: 80,
+					height: 200,
+					thickness: 6,
+					position: [262.5, -30, 110]
+				}]
+			},
+			bulb: {
+				circuit: "building",
+				parts: [{ // main space
+					invariance: 4,
+					intensity: 0.6,
+					position: [80, 125, -80],
+					rotation: [P, 0, 0]
+				}, { // kitchen
+					invariance: 4,
+					intensity: 0.5,
+					position: [-250, 125, -130],
+					rotation: [P, 0, 0]
+				}, { // bathroom
+					flickRate: 2,
+					invariance: 2,
+					intensity: 0.3,
+					position: [262.5, 125, 207.5],
+					rotation: [P, 0, 0]
+				}]
+			}
+		}
+	},
+	floor: {
+		stepper: "rug",
+		texture: "/maps/one/white.jpg",
+		material: {
+			side: THREE.DoubleSide
+		},
+		parts: [{ // kitchen tile (galley + under peninsula)
+			planeGeometry: true,
+			position: [-247.5, -129.5, -110],
+			scale: [2.05, 3.8, 1]
+		}, { // bathroom tile
+			planeGeometry: true,
+			position: [262.5, -129.5, 207.5],
+			scale: [1.75, 1.85, 1]
+		}, { // main space rug
+			texture: "/maps/one/rug2.jpg",
+			planeGeometry: true,
+			position: [80, -129.5, -80],
+			scale: [3, 2.4, 1]
+		}]
+	},
+	obstacle: {
+		stepper: "wood",
+		texture: "/maps/one/white.jpg",
+		parts: [{ // back counter - base cabinets along left wall
+			position: [-322.5, -90, -155],
+			dimensions: [55, 80, 290]
+		}, { // back counter - countertop
+			texture: "/maps/one/rock4.jpg",
+			position: [-320, -47.5, -155],
+			dimensions: [60, 5, 290]
+		}, { // upper cabinets over back counter
+			position: [-332.5, 50, -155],
+			dimensions: [35, 70, 290]
+		}, { // peninsula - base cabinets (attached to back wall)
+			position: [-172.5, -90, -140],
+			dimensions: [55, 80, 320]
+		}, { // peninsula - countertop, overhangs main-space side for stools
+			texture: "/maps/one/rock4.jpg",
+			position: [-164, -47.5, -140],
+			dimensions: [78, 5, 320]
+		}, { // bathroom - side wall (faces main space)
+			texture: "/maps/one/yellowcloth.jpg",
+			position: [170, 0, 202.5],
+			dimensions: [10, 260, 195]
+		}, { // bathroom - back wall, left of door
+			texture: "/maps/one/yellowcloth.jpg",
+			position: [198.75, 0, 110],
+			dimensions: [47.5, 260, 10]
+		}, { // bathroom - back wall, right of door
+			texture: "/maps/one/yellowcloth.jpg",
+			position: [326.25, 0, 110],
+			dimensions: [47.5, 260, 10]
+		}, { // bathroom - header over door
+			texture: "/maps/one/yellowcloth.jpg",
+			position: [262.5, 102.5, 110],
+			dimensions: [80, 55, 10]
+		}]
+	}
+};
