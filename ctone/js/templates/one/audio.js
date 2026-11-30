@@ -16,7 +16,8 @@ var audioMap = templates.one.audio.amap = {
 		zap: 5,
 		washer: "washer",
 		dryer: "dryer",
-		fan: "fan"
+		fan: "fan",
+		fridge: "fridge"
 	},
 	pool: {
 		within: "within",

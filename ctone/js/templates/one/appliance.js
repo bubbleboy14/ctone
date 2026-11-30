@@ -20,6 +20,19 @@ templates.one.appliance = {
 			}
 		}
 	},
+	fridge: {
+		white: {
+			cabinet: {
+				texture: "/maps/one/white.jpg"
+			},
+			door: {
+				texture: "/maps/one/white.jpg"
+			},
+			freezer: {
+				texture: "/maps/one/white.jpg"
+			}
+		}
+	},
 	fan: {
 		wood: {
 			blade: {

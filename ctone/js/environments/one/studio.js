@@ -5,7 +5,7 @@ var P = Math.PI;
 // - kitchen: narrow galley along the left (-x) wall, separated from the main
 //   space by a built-in peninsula attached to the back (-z) wall
 // - bathroom: walled off in the front-right (+x, +z) corner, wood door facing the room
-// - fridge alcove left open at the front end of the back counter (z -10 to 60)
+// - fridge in the alcove at the front end of the back counter (z -10 to 60)
 environments.one.studio = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,
@@ -36,6 +36,14 @@ environments.one.studio = {
 					height: 200,
 					thickness: 6,
 					position: [262.5, -30, 110]
+				}]
+			},
+			fridge: {
+				circuit: "building",
+				parts: [{ // kitchen alcove at the front end of the back counter, facing the galley
+					variety: "white",
+					position: [-317.5, -45, 25],
+					rotation: [0, P / 2, 0]
 				}]
 			},
 			fan: {
