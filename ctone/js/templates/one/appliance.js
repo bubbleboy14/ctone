@@ -20,6 +20,22 @@ templates.one.appliance = {
 			}
 		}
 	},
+	fan: {
+		wood: {
+			blade: {
+				material: { color: 0x7a5230 }
+			},
+			motor: {
+				material: { color: 0x2a2a2a, shininess: 60 }
+			},
+			rod: {
+				material: { color: 0x2a2a2a, shininess: 60 }
+			},
+			canopy: {
+				material: { color: 0x2a2a2a, shininess: 60 }
+			}
+		}
+	},
 	elevator: {
 		spooky: {
 			stepper: "hard",

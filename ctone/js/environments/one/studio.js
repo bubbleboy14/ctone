@@ -23,7 +23,7 @@ environments.one.studio = {
 				parts: [{ // main room, front wall, between kitchen and bathroom
 					position: [-60, -30, 300],
 					rotation: [0, P, 0],
-					switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }]
+					switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "fan0" }]
 				}, { // bathroom, inside face of its back wall
 					position: [330, -30, 116],
 					switch: [{ circuit: "bulb2" }]
@@ -38,12 +38,19 @@ environments.one.studio = {
 					position: [262.5, -30, 110]
 				}]
 			},
+			fan: {
+				circuit: "building",
+				parts: [{ // main space, centered over the rug
+					variety: "wood",
+					position: [90, 130, -110]
+				}]
+			},
 			bulb: {
 				circuit: "building",
-				parts: [{ // main space
+				parts: [{ // main space (front half - fan's over the rug)
 					invariance: 4,
 					intensity: 0.6,
-					position: [80, 125, -80],
+					position: [30, 125, 120],
 					rotation: [P, 0, 0]
 				}, { // kitchen
 					invariance: 4,
