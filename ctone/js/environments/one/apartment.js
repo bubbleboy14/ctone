@@ -80,6 +80,14 @@ environments.one.apartment = {
 					position: [-200, -265, 0]
 				}]
 			},
+			sink: {
+				parts: [{ // bottom level, back against the outer wall, in front of the washer and past
+					// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor
+					variety: "laundry",
+					position: [-225, -300, 190], // base (floor level), not center
+					rotation: [0, Math.PI / 2, 0]
+				}]
+			},
 			dryer: {
 				circuit: "building",
 				parts: [{

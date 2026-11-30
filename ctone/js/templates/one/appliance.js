@@ -30,6 +30,12 @@ templates.one.appliance = {
 				texture: "/maps/one/rock4.jpg"
 			}
 		},
+		laundry: {
+			style: "tub",
+			basin: {
+				texture: "/maps/one/white.jpg"
+			}
+		},
 		bathroom: {
 			style: "pedestal",
 			pedestal: {
