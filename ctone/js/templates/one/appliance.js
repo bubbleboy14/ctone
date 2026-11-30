@@ -20,6 +20,32 @@ templates.one.appliance = {
 			}
 		}
 	},
+	sink: {
+		kitchen: {
+			style: "counter",
+			cabinet: {
+				texture: "/maps/one/white.jpg"
+			},
+			top: {
+				texture: "/maps/one/rock4.jpg"
+			}
+		},
+		bathroom: {
+			style: "pedestal",
+			pedestal: {
+				texture: "/maps/one/white.jpg"
+			},
+			basin: {
+				texture: "/maps/one/white.jpg"
+			},
+			rim: {
+				texture: "/maps/one/white.jpg"
+			},
+			deck: {
+				texture: "/maps/one/white.jpg"
+			}
+		}
+	},
 	toilet: {
 		white: {
 			pedestal: {

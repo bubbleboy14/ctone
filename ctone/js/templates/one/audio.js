@@ -21,7 +21,8 @@ var audioMap = templates.one.audio.amap = {
 		microwave: "microwave",
 		ding: "ding",
 		flush: "flush",
-		lid: "lid"
+		lid: "lid",
+		faucet: "faucet"
 	},
 	pool: {
 		within: "within",

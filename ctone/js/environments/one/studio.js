@@ -2,7 +2,8 @@ var P = Math.PI;
 
 // studio apartment - one big room (~8m x 7m, 3m ceiling @ ~1.15cm/unit)
 // floor: y=-130; walls: x=+/-350, z=+/-300
-// - kitchen: narrow galley along the left (-x) wall, separated from the main
+// - kitchen: narrow galley along the left (-x) wall (back counter split around the
+//   sink, which is its own counter section), separated from the main
 //   space by a built-in peninsula attached to the back (-z) wall
 // - bathroom: walled off in the front-right (+x, +z) corner, wood door facing the room
 // - fridge in the alcove at the front end of the back counter (z -10 to 60)
@@ -43,6 +44,17 @@ environments.one.studio = {
 				parts: [{ // kitchen alcove at the front end of the back counter, facing the galley
 					variety: "white",
 					position: [-317.5, -45, 25],
+					rotation: [0, P / 2, 0]
+				}]
+			},
+			sink: {
+				parts: [{ // kitchen, in the back counter's gap (z -255 to -185), facing the galley
+					variety: "kitchen",
+					position: [-320, -130, -220], // base (floor level), not center
+					rotation: [0, P / 2, 0]
+				}, { // bathroom, back against its side wall, facing the toilet side
+					variety: "bathroom",
+					position: [201, -130, 240], // base (floor level), not center
 					rotation: [0, P / 2, 0]
 				}]
 			},
@@ -114,13 +126,20 @@ environments.one.studio = {
 	obstacle: {
 		stepper: "wood",
 		texture: "/maps/one/white.jpg",
-		parts: [{ // back counter - base cabinets along left wall
-			position: [-322.5, -90, -155],
-			dimensions: [55, 80, 290]
-		}, { // back counter - countertop
+		parts: [{ // back counter - base cabinets along left wall, back end (behind the sink)
+			position: [-322.5, -90, -277.5],
+			dimensions: [55, 80, 45]
+		}, { // back counter - countertop, back end
 			texture: "/maps/one/rock4.jpg",
-			position: [-320, -47.5, -155],
-			dimensions: [60, 5, 290]
+			position: [-320, -47.5, -277.5],
+			dimensions: [60, 5, 45]
+		}, { // back counter - base cabinets, front end (sink -> fridge alcove)
+			position: [-322.5, -90, -97.5],
+			dimensions: [55, 80, 175]
+		}, { // back counter - countertop, front end
+			texture: "/maps/one/rock4.jpg",
+			position: [-320, -47.5, -97.5],
+			dimensions: [60, 5, 175]
 		}, { // upper cabinets over back counter
 			position: [-332.5, 50, -155],
 			dimensions: [35, 70, 290]
