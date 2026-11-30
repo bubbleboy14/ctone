@@ -3,7 +3,8 @@
 // - kitchen: narrow galley along the left (-x) wall (back counter split around the
 //   sink, which is its own counter section), separated from the main
 //   space by a built-in peninsula attached to the back (-z) wall
-// - bathroom: walled off in the front-right (+x, +z) corner, wood door facing the room
+// - bathroom: walled off in the front-right (+x, +z) corner (x 105-350, z 115-300), wood
+//   door facing the room; tub along the front wall, toilet + sink along the other walls
 // - fridge in the alcove at the front end of the back counter (z -10 to 60)
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
@@ -93,7 +94,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						flickRate: 2,
 						invariance: 2,
 						intensity: 0.3,
-						position: [262.5, 125, 207.5],
+						position: [227.5, 125, 207.5],
 						rotation: [P, 0, 0]
 					}]
 				}
@@ -114,16 +115,22 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					variety: "kitchen",
 					position: [-320, -130, -220], // base (floor level), not center
 					rotation: [0, P / 2, 0]
-				}, { // bathroom, back against its side wall, facing the toilet side
+				}, { // bathroom, back against its back wall, left of the door (clear of its swing)
 					variety: "bathroom",
-					position: [201, -130, 240], // base (floor level), not center
-					rotation: [0, P / 2, 0]
+					position: [160, -130, 140.6] // base (floor level), not center
 				}]
 			},
 			toilet: {
-				parts: [{ // bathroom, back against the front wall, facing into the bathroom
+				parts: [{ // bathroom, back against its side wall, beside the tub's foot
 					variety: "white",
-					position: [315, -130, 267], // base (floor level), not center
+					position: [137.5, -130, 245], // base (floor level), not center
+					rotation: [0, P / 2, 0]
+				}]
+			},
+			bathtub: {
+				parts: [{ // bathroom, back against the front wall (x 200-350), faucet end in the corner
+					variety: "white",
+					position: [275, -130, 265], // base (floor level), not center
 					rotation: [0, P, 0]
 				}]
 			},
@@ -154,8 +161,8 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				scale: [2.05, 3.8, 1]
 			}, { // bathroom tile
 				planeGeometry: true,
-				position: [262.5, -129.5, 207.5],
-				scale: [1.75, 1.85, 1]
+				position: [227.5, -129.5, 207.5],
+				scale: [2.45, 1.85, 1]
 			}, { // main space rug
 				texture: "/maps/one/rug2.jpg",
 				planeGeometry: true,
@@ -168,12 +175,12 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			texture: "/maps/one/white.jpg",
 			parts: [{ // bathroom - side wall (faces main space)
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [170, 0, 202.5],
+				position: [100, 0, 202.5],
 				dimensions: [10, 260, 195]
 			}, { // bathroom - back wall, left of door
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [198.75, 0, 110],
-				dimensions: [47.5, 260, 10]
+				position: [163.75, 0, 110],
+				dimensions: [117.5, 260, 10]
 			}, { // bathroom - back wall, right of door
 				texture: "/maps/one/yellowcloth.jpg",
 				position: [326.25, 0, 110],

@@ -20,6 +20,13 @@ templates.one.appliance = {
 			}
 		}
 	},
+	bathtub: {
+		white: {
+			basin: {
+				texture: "/maps/one/white.jpg"
+			}
+		}
+	},
 	sink: {
 		kitchen: {
 			style: "counter",
