@@ -3,7 +3,7 @@
 // - kitchen: narrow galley along the left (-x) wall (back counter split around the
 //   sink, which is its own counter section), separated from the main
 //   space by a built-in peninsula attached to the back (-z) wall
-// - bathroom: walled off in the front-right (+x, +z) corner (x 105-350, z 115-300), wood
+// - bathroom: walled off in the front-right (+x, +z) corner (x 75-350, z 85-300), wood
 //   door facing the room; tub along the front wall, toilet + sink along the other walls
 // - fridge in the alcove at the front end of the back counter (z -10 to 60)
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
@@ -51,7 +51,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						rotation: [0, P, 0],
 						switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "fan0" }]
 					}, { // bathroom, inside face of its back wall
-						position: [330, -30, 116],
+						position: [330, -30, 86],
 						switch: [{ circuit: "bulb2" }]
 					}]
 				},
@@ -94,7 +94,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						flickRate: 2,
 						invariance: 2,
 						intensity: 0.3,
-						position: [227.5, 125, 207.5],
+						position: [212.5, 125, 192.5],
 						rotation: [P, 0, 0]
 					}]
 				}
@@ -107,7 +107,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					width: 80,
 					height: 200,
 					thickness: 6,
-					position: [262.5, -30, 110]
+					position: [262.5, -30, 80]
 				}]
 			},
 			sink: {
@@ -117,14 +117,21 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					rotation: [0, P / 2, 0]
 				}, { // bathroom, back against its back wall, left of the door (clear of its swing)
 					variety: "bathroom",
-					position: [160, -130, 140.6] // base (floor level), not center
+					position: [160, -130, 110.6] // base (floor level), not center
 				}]
 			},
 			toilet: {
 				parts: [{ // bathroom, back against its side wall, beside the tub's foot
 					variety: "white",
-					position: [137.5, -130, 245], // base (floor level), not center
+					position: [107.5, -130, 245], // base (floor level), not center
 					rotation: [0, P / 2, 0]
+				}]
+			},
+			mirror: {
+				parts: [{ // bathroom, on the back wall over the sink (frame back flush w/ the wall, z=85)
+					width: 40,
+					height: 60,
+					position: [160, -11, 88.5] // ~20 over the faucet; center ~119 above the floor
 				}]
 			},
 			bathtub: {
@@ -161,8 +168,8 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				scale: [2.05, 3.8, 1]
 			}, { // bathroom tile
 				planeGeometry: true,
-				position: [227.5, -129.5, 207.5],
-				scale: [2.45, 1.85, 1]
+				position: [212.5, -129.5, 192.5],
+				scale: [2.75, 2.15, 1]
 			}, { // main space rug
 				texture: "/maps/one/rug2.jpg",
 				planeGeometry: true,
@@ -175,19 +182,19 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			texture: "/maps/one/white.jpg",
 			parts: [{ // bathroom - side wall (faces main space)
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [100, 0, 202.5],
-				dimensions: [10, 260, 195]
+				position: [70, 0, 187.5],
+				dimensions: [10, 260, 225]
 			}, { // bathroom - back wall, left of door
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [163.75, 0, 110],
-				dimensions: [117.5, 260, 10]
+				position: [148.75, 0, 80],
+				dimensions: [147.5, 260, 10]
 			}, { // bathroom - back wall, right of door
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [326.25, 0, 110],
+				position: [326.25, 0, 80],
 				dimensions: [47.5, 260, 10]
 			}, { // bathroom - header over door
 				texture: "/maps/one/yellowcloth.jpg",
-				position: [262.5, 102.5, 110],
+				position: [262.5, 102.5, 80],
 				dimensions: [80, 55, 10]
 			}]
 		}
