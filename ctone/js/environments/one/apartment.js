@@ -33,21 +33,6 @@ environments.one.apartment = {
 					position: [0, 0, -20]
 				}]
 			},
-			gate: {
-				parts: [{
-					variety: "wood",
-					position: [-110, -55, 50]
-				}, {
-					variety: "wood",
-					position: [110, -55, 50]
-				}, {
-					variety: "wood",
-					position: [-110, 150, 50]
-				}, {
-					variety: "wood",
-					position: [110, 150, 50]
-				}]
-			},
 			bulb: {
 				circuit: "building",
 				parts: [{
@@ -80,14 +65,6 @@ environments.one.apartment = {
 					position: [-200, -265, 0]
 				}]
 			},
-			sink: {
-				parts: [{ // bottom level, back against the outer wall, in front of the washer and past
-					// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor
-					variety: "laundry",
-					position: [-225, -300, 190], // base (floor level), not center
-					rotation: [0, Math.PI / 2, 0]
-				}]
-			},
 			dryer: {
 				circuit: "building",
 				parts: [{
@@ -95,6 +72,41 @@ environments.one.apartment = {
 					position: [-110, -265, 0]
 				}]
 			}
+		}
+	},
+	fixtures: { // unpowered built-ins (no circuit)
+		gate: {
+			parts: [{
+				variety: "wood",
+				position: [-110, -55, 50]
+			}, {
+				variety: "wood",
+				position: [110, -55, 50]
+			}, {
+				variety: "wood",
+				position: [-110, 150, 50]
+			}, {
+				variety: "wood",
+				position: [110, 150, 50]
+			}]
+		},
+		sink: {
+			parts: [{ // bottom level, back against the outer wall, in front of the washer and past
+				// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor
+				variety: "laundry",
+				position: [-225, -300, 190], // base (floor level), not center
+				rotation: [0, Math.PI / 2, 0]
+			}]
+		},
+		carpentry: {
+			parts: [{ // bottom level laundry table - against the front wall, beside the sink
+				variety: "table",
+				texture: "/maps/one/white.jpg",
+				width: 90,
+				depth: 50,
+				legs: { length: 72, width: 3 },
+				position: [-150, -264, 225] // center: floor (-300) + half the leg length
+			}]
 		}
 	},
 	curtain: {
