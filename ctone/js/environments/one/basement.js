@@ -47,7 +47,7 @@ environments.one.basement = {
 				circuit: "building",
 				parts: [{
 					variety: "rusty",
-					position: [-50, -20, 350],
+					position: [-30, -20, 350],
 					rotation: [0, Math.PI, 0]
 				}]
 			}
