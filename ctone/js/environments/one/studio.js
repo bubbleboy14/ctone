@@ -55,7 +55,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "fan0" }]
 					}, { // bathroom, inside face of its back wall
 						position: [330, -30, 86],
-						switch: [{ circuit: "bulb2" }]
+						switch: [{ circuit: "bulb2", off: true }] // the bathroom light - starts off
 					}]
 				},
 				fridge: {
