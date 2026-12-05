@@ -71,6 +71,23 @@ environments.one.apartment = {
 					variety: "white",
 					position: [-110, -265, 0]
 				}]
+			},
+			// the little top room (floor at y=171: x -150 to 150, z -250 to -90 - the curtained
+			// doorway's at the front right, x ~110), see also carpentry
+			fridge: {
+				circuit: "building",
+				parts: [{ // front left corner, against the left wall, door facing into the room
+					variety: "mini",
+					position: [-127, 208, -120], // center: floor + half its height (74)
+					rotation: [0, Math.PI / 2, 0]
+				}]
+			},
+			computer: {
+				circuit: "building",
+				parts: [{ // on the desk (its top's at y ~222), monitor facing the chair
+					variety: "lcd",
+					position: [95, 223, -232]
+				}]
 			}
 		}
 	},
@@ -113,6 +130,22 @@ environments.one.apartment = {
 				width: 90,
 				position: [234, -260, 190], // x: the wall (250) - half the depth (30) - 1
 				rotation: [0, -Math.PI / 2, 0]
+			}, { // top room: a cot along the back wall, on the left (165 long, 60 wide, 31 high)
+				variety: "cot",
+				texture: "/maps/one/bluefab.jpg",
+				position: [-65, 186, -218], // center: floor (171) + half the height
+				rotation: [0, Math.PI / 2, 0] // (long along its z - turned along the wall, head to the left)
+			}, { // top room: a desk against the back wall, on the right (90x45, top at ~222)
+				variety: "desk",
+				texture: "/maps/one/white.jpg",
+				width: 90,
+				depth: 45,
+				position: [95, 201, -226]
+			}, { // ... and a chair at it, facing the desk
+				variety: "chair",
+				texture: "/maps/one/white.jpg",
+				position: [95, 206, -188],
+				rotation: [0, Math.PI, 0]
 			}]
 		}
 	},
