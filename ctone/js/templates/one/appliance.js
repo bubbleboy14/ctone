@@ -102,6 +102,20 @@ templates.one.appliance = {
 			freezer: {
 				texture: "/maps/one/white.jpg"
 			}
+		},
+		mini: { // under-counter size (~85cm tall at the counters' scale), one door, no freezer
+			width: 42,
+			height: 74,
+			depth: 44,
+			doorThickness: 3,
+			freezerHeight: 0,
+			lightIntensity: 0.08,
+			cabinet: {
+				texture: "/maps/one/white.jpg"
+			},
+			door: {
+				texture: "/maps/one/white.jpg"
+			}
 		}
 	},
 	fan: {
