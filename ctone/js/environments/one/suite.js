@@ -1,0 +1,291 @@
+// suite - a multi-room apartment (~12.6m x 10.3m, 3m ceiling @ ~1.15cm/unit - the studio's scale)
+// floor: y=-130; walls: x=+/-550, z=+/-450
+// - kitchen (back left, x -550 to -150, z -450 to 50 - open to the rest): a counter run along the
+//   back wall (sink, gas range), another along the left (fridge, microwave), wall cupboards over
+//   both, and an island
+// - dining (back middle, x -150 to 150): a table for four
+// - bedroom (back right, x 150 to 550, z -450 to -50 - door on its front wall): a double bed
+//   (head to the left wall) between nightstands, a dresser (back wall), and a walk-in closet in its back
+//   right corner (x 410 to 550, z -450 to -310 - door, wardrobe, shelves)
+// - living (front, x -150 to 550, z -50 to 450): a couch facing an entertainment center (tv) on
+//   the bedroom's front wall, a coffee table, a bookshelf
+// - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): tub, toilet,
+//   sink, mirror
+// - coat closet (front, x -250 to -150, z 330 to 450 - door): a wardrobe
+// lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
+environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
+	const P = Math.PI, P2 = P / 2, FL = -130,
+		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg", FABRIC = "/maps/one/bluefab.jpg",
+		WALLTEX = "/maps/one/yellowcloth.jpg",
+		// a carpentry piece standing on the floor - its center's floor + half its height (see
+		// zero.core.Shelf.height()) - facing rot (0: +z)
+		piece = function(variety, x, z, rot, extra) {
+			const p = CT.merge(extra, {
+				variety: variety,
+				texture: CABTEX
+			});
+			p.position = [x, FL + zero.core.Shelf.height(p) / 2, z];
+			p.rotation = [0, rot || 0, 0];
+			return p;
+		},
+		counter = function(x, z, width, rot, extra) { // kitchen base cabinet + countertop
+			return piece("counter", x, z, rot, CT.merge(extra, {
+				width: width,
+				doors: width >= 70 ? 2 : 1,
+				top: { thickness: 5, overhang: 5, texture: TOPTEX }
+			}));
+		},
+		cupboard = function(x, z, width, rot) { // wall cupboard - bottom at y=15
+			return {
+				variety: "cupboard",
+				texture: CABTEX,
+				width: width,
+				doors: width >= 70 ? 2 : 1,
+				position: [x, 50, z],
+				rotation: [0, rot || 0, 0]
+			};
+		},
+		// an interior wall (full height), along x (z fixed) or z (x fixed), from a to b
+		wall = function(axis, at, a, b) {
+			const len = b - a, mid = (a + b) / 2;
+			return {
+				texture: WALLTEX,
+				position: axis == "x" ? [mid, 0, at] : [at, 0, mid],
+				dimensions: axis == "x" ? [len, 260, 10] : [10, 260, len]
+			};
+		},
+		// ... with a doorway (width wide, centered on door) - the walls either side, and a
+		// header over it (the door's 200 tall)
+		doorwall = function(axis, at, a, b, door, width) {
+			const hw = width / 2;
+			return [
+				wall(axis, at, a, door - hw),
+				wall(axis, at, door + hw, b),
+				{
+					texture: WALLTEX,
+					position: axis == "x" ? [door, 100, at] : [at, 100, door],
+					dimensions: axis == "x" ? [width, 60, 10] : [10, 60, width]
+				}
+			];
+		},
+		door = function(axis, at, pos, width) { // a wood door in a doorwall's doorway
+			return {
+				variety: "wood",
+				width: width,
+				height: 200,
+				thickness: 6,
+				position: axis == "x" ? [pos, -30, at] : [at, -30, pos],
+				rotation: [0, axis == "x" ? 0 : P2, 0]
+			};
+		},
+		bulb = function(x, z, extra) {
+			return CT.merge(extra, {
+				invariance: 4,
+				intensity: 0.6,
+				position: [x, 125, z],
+				rotation: [P, 0, 0]
+			});
+		};
+	return {
+		texture: WALLTEX,
+		shadows: true,
+		leaks: false, // (it's a nice place - the plumbing works: see Appliance.Leaker)
+		shell: {
+			dimensions: [1100, 260, 900]
+		},
+		electrical: {
+			circuits: {
+				default: {
+					building: {}
+				}
+			},
+			appliances: {
+				panel: {
+					parts: [{ // living, on the coat closet's outer (right) wall, by the entry
+						position: [-144, -30, 390],
+						rotation: [0, P2, 0],
+						switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "bulb2" }]
+					}, { // bedroom, inside its front wall, right of the door
+						position: [280, -30, -56], // (between the door and the dresser)
+						rotation: [0, P, 0],
+						switch: [{ circuit: "bulb3" }, { circuit: "bulb5", off: true }]
+					}, { // bathroom, inside its back wall, left of the door
+						position: [-385, -30, 156],
+						switch: [{ circuit: "bulb4", off: true }]
+					}]
+				},
+				bulb: {
+					circuit: "building",
+					parts: [
+						bulb(-350, -200), // kitchen
+						bulb(0, -275), // dining
+						bulb(200, 200, { distance: 800 }), // living (the biggest)
+						bulb(280, -200), // bedroom
+						bulb(-400, 300, { flickRate: 2, invariance: 2, intensity: 0.4 }), // bathroom
+						bulb(480, -380, { intensity: 0.3 }) // walk-in closet
+					]
+				},
+				fridge: {
+					circuit: "building",
+					parts: [{ // kitchen, left wall, at the back counter's end, facing into the kitchen
+						variety: "white",
+						position: [-517.5, -45, -350],
+						rotation: [0, P2, 0]
+					}]
+				},
+				oven: {
+					circuit: "building",
+					parts: [{ // kitchen, in the back counter run (x -305 to -225), facing out
+						variety: "steel",
+						width: 80,
+						topThickness: 5,
+						topOverhang: 5,
+						position: [-265, -90, -422.5]
+					}]
+				},
+				microwave: {
+					circuit: "building",
+					parts: [{ // kitchen, on the left counter run's front section
+						variety: "white",
+						position: [-530, -31, -190],
+						rotation: [0, P2, 0]
+					}]
+				},
+				computer: {
+					circuit: "building",
+					parts: [{ // the tv, on the entertainment center's console, facing the couch
+						variety: "widescreen",
+						position: [420, FL + 47, -20]
+					}]
+				}
+			}
+		},
+		fixtures: { // unpowered built-ins (no circuit)
+			gate: {
+				parts: [
+					door("x", 150, -320, 80), // bathroom
+					door("x", 330, -200, 70), // coat closet
+					door("x", -50, 230, 80), // bedroom
+					door("x", -310, 480, 70) // walk-in closet
+				]
+			},
+			sink: {
+				parts: [{ // kitchen, in the back counter run's gap (x -465 to -395), facing out
+					variety: "kitchen",
+					position: [-430, FL, -420] // base (floor level), not center
+				}, { // bathroom, back against its back wall, left of the door
+					variety: "bathroom",
+					position: [-470, FL, 180.6] // base (floor level), not center
+				}]
+			},
+			toilet: {
+				parts: [{ // bathroom, back against its right wall
+					variety: "white",
+					position: [-287.5, FL, 350], // base (floor level), not center
+					rotation: [0, -P2, 0]
+				}]
+			},
+			bathtub: {
+				parts: [{ // bathroom, back against the front wall, in the left corner
+					variety: "white",
+					position: [-475, FL, 415], // base (floor level), not center
+					rotation: [0, P, 0]
+				}]
+			},
+			mirror: {
+				parts: [{ // bathroom, over the sink (frame back flush w/ the wall, z=155)
+					width: 40,
+					height: 60,
+					position: [-470, -11, 158.5]
+				}]
+			},
+			carpentry: {
+				parts: [
+					// kitchen - the back counter run (z -450): counters around the sink's and the
+					// range's gaps, and cupboards over them
+					counter(-505, -422.5, 80), // x -545 to -465 (sink after)
+					counter(-350, -422.5, 90), // x -395 to -305 (range after)
+					counter(-190, -422.5, 70), // x -225 to -155
+					cupboard(-505, -432.5, 80), cupboard(-350, -432.5, 90), cupboard(-190, -432.5, 70),
+					// ... the left run (x -550), past the fridge
+					counter(-522.5, -270, 80, P2), // z -310 to -230
+					counter(-522.5, -190, 80, P2), // z -230 to -150 (microwave on it)
+					cupboard(-532.5, -270, 80, P2), cupboard(-532.5, -190, 80, P2),
+					// ... an island, facing the cooking side, its top overhanging the other
+					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
+					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
+					// dining - a table for four
+					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 } }),
+					piece("chair", 0, -205, P),
+					piece("chair", 0, -355),
+					piece("chair", -100, -280, P2),
+					piece("chair", 100, -280, -P2),
+					// bedroom - the bed, head to its left wall, between nightstands; a dresser on the back wall
+					piece("bed", 242, -200, P2, { texture: FABRIC }),
+					piece("nightstand", 177, -295, P2),
+					piece("nightstand", 177, -105, P2),
+					piece("dresser", 280, -426.5), // (on the back wall, x 230-330: between the left wall and the walk-in - facing in)
+					// ... the walk-in closet: a wardrobe on its back wall, shelves on its right
+					piece("wardrobe", 480, -421.5),
+					piece("cabinet", 534, -362, -P2, { width: 60, depth: 30, levels: 5, spacing: 25 }),
+					// coat closet - a wardrobe on its front wall
+					piece("wardrobe", -200, 421.5, P),
+					// living - a couch facing the entertainment center (on the bedroom's front wall,
+					// x 315 to 525), a coffee table between, a bookshelf on the right wall
+					piece("couch", 420, 250, P, { texture: FABRIC }),
+					{
+						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
+						texture: CABTEX,
+						position: [420, FL, -24]
+					},
+					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 } }),
+					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
+				]
+			}
+		},
+		floor: {
+			stepper: "rug",
+			texture: CABTEX,
+			material: {
+				side: THREE.DoubleSide
+			},
+			parts: [{ // kitchen tile
+				planeGeometry: true,
+				position: [-350, -129.5, -200],
+				scale: [4, 5, 1]
+			}, { // bathroom tile
+				planeGeometry: true,
+				position: [-400, -129.5, 300],
+				scale: [3, 3, 1]
+			}, { // living rug
+				texture: "/maps/one/rug2.jpg",
+				planeGeometry: true,
+				position: [420, -129.5, 120],
+				scale: [3, 3, 1]
+			}, { // bedroom rug
+				texture: "/maps/one/rug4.jpg",
+				planeGeometry: true,
+				position: [300, -129.5, -200],
+				scale: [2.4, 2.6, 1]
+			}]
+		},
+		obstacle: {
+			stepper: "wood",
+			texture: WALLTEX,
+			parts: [].concat(
+				// bathroom - right wall, back wall (door)
+				[wall("z", -250, 150, 450)],
+				doorwall("x", 150, -550, -250, -320, 80),
+				// coat closet - right wall, back wall (door)
+				[wall("z", -150, 330, 450)],
+				doorwall("x", 330, -250, -150, -200, 70),
+				// bedroom - left wall, front wall (door)
+				[wall("z", 150, -450, -50)],
+				doorwall("x", -50, 150, 550, 230, 80),
+				// walk-in closet - left wall, front wall (door)
+				[wall("z", 410, -450, -310)],
+				doorwall("x", -310, 410, 550, 480, 70)
+			)
+		}
+	};
+})();
