@@ -6,6 +6,8 @@
 // - bathroom: walled off in the front-right (+x, +z) corner (x 75-350, z 85-300), wood
 //   door facing the room; tub along the front wall, toilet + sink along the other walls
 // - fridge in the alcove at the front end of the back counter (z -10 to 60)
+// - living: a couch against the back wall, facing an entertainment center (tv) against the
+//   bathroom's back wall, right of its door
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
 		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg",
@@ -69,6 +71,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						variety: "white",
 						position: [-330, -31, -45],
 						rotation: [0, P / 2, 0]
+					}]
+				},
+				computer: {
+					circuit: "building",
+					parts: [{ // the tv, on the entertainment center's console (top at y -83), facing the couch
+						variety: "tv",
+						position: [148, -83, 50],
+						rotation: [0, P, 0]
 					}]
 				},
 				fan: {
@@ -152,7 +162,19 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					cupboard(-150, 100), // z -200 to -100
 					cupboard(-55, 90), // z -100 to -10
 					// peninsula, attached to the back wall, z -300 to 20
-					peninsula(-260), peninsula(-180), peninsula(-100), peninsula(-20)
+					peninsula(-260), peninsula(-180), peninsula(-100), peninsula(-20),
+					{ // main space: a couch against the back wall (opposite the bathroom door), facing
+						// the entertainment center. 71 tall: center = floor + 35.5
+						variety: "couch",
+						texture: "/maps/one/bluefab.jpg",
+						position: [148, -94.5, -262] // z: the wall (-300) + half the depth (74) + 1
+					}, { // an entertainment center against the bathroom's back wall (z 75), right of its
+						// door (x 83-213), facing the couch. (an ensemble: position at floor level)
+						variety: "entcenter",
+						texture: CABTEX,
+						position: [148, -130, 54],
+						rotation: [0, P, 0]
+					}
 				]
 			}
 		},
