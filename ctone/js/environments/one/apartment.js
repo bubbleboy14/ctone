@@ -82,6 +82,15 @@ environments.one.apartment = {
 					rotation: [0, Math.PI / 2, 0]
 				}]
 			},
+			microwave: {
+				circuit: "building",
+				parts: [{ // on top of the minifridge (top at y 245), facing the same way. 48 wide,
+					// so it overhangs the fridge's 42 a little on each side; back near the wall
+					variety: "white",
+					position: [-130, 259, -120], // center: the fridge top + half its height (28)
+					rotation: [0, Math.PI / 2, 0]
+				}]
+			},
 			computer: {
 				circuit: "building",
 				parts: [{ // on the desk (its top's at y ~222), monitor facing the chair
