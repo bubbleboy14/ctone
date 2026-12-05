@@ -183,6 +183,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						// the entertainment center. 71 tall: center = floor + 35.5
 						variety: "couch",
 						texture: "/maps/one/bluefab.jpg",
+						legs: { texture: "/maps/one/wood.jpg" }, // (on wood legs)
 						position: [148, -94.5, -262] // z: the wall (-300) + half the depth (74) + 1
 					}, { // an entertainment center against the bathroom's back wall (z 75), right of its
 						// door (x 83-213), facing the couch. (an ensemble: position at floor level)
@@ -204,7 +205,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				planeGeometry: true,
 				position: [-247.5, -129.5, -110],
 				scale: [2.05, 3.8, 1]
-			}, { // bathroom tile
+			}, { // bathroom tile - ~23cm (20 unit) squares with dark grout (the grid texture,
+				// repeated), tinted sage green, so the white tub, toilet and sink stand out
+				texture: "/maps/one/grid.png",
+				repeat: [13.75, 10.75], // (275 x 215)
+				material: {
+					color: 0x9fb7a8,
+					side: THREE.DoubleSide
+				},
 				planeGeometry: true,
 				position: [212.5, -129.5, 192.5],
 				scale: [2.75, 2.15, 1]
