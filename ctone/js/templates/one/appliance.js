@@ -91,6 +91,24 @@ templates.one.appliance = {
 			}
 		}
 	},
+	oven: { // (fuel: gas by default - see zero.core.Appliance.Oven)
+		white: {
+			cabinet: {
+				texture: "/maps/one/white.jpg"
+			},
+			door: {
+				texture: "/maps/one/white.jpg"
+			}
+		},
+		steel: {
+			cabinet: {
+				material: { color: 0xb4b8bc, shininess: 90 }
+			},
+			door: {
+				material: { color: 0xb4b8bc, shininess: 90 }
+			}
+		}
+	},
 	fridge: {
 		white: {
 			cabinet: {

@@ -5,7 +5,8 @@
 //   space by a built-in peninsula attached to the back (-z) wall
 // - bathroom: walled off in the front-right (+x, +z) corner (x 75-350, z 85-300), wood
 //   door facing the room; tub along the front wall, toilet + sink along the other walls
-// - fridge in the alcove at the front end of the back counter (z -10 to 60)
+// - fridge in the alcove at the front end of the back counter (z -10 to 60); a gas range
+//   at the wall end of the peninsula
 // - living: a couch against the back wall, facing an entertainment center (tv) against the
 //   bathroom's back wall, right of its door
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
@@ -63,6 +64,20 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						variety: "white",
 						position: [-317.5, -45, 25],
 						rotation: [0, P / 2, 0]
+					}]
+				},
+				oven: {
+					circuit: "building",
+					parts: [{ // a gas range, in place of the peninsula's first section (by the back
+						// wall), facing the galley - 80 body + 5 cooktop, its top lined up with the
+						// peninsula's (3 in front, 20 behind, over the main space side)
+						variety: "steel",
+						width: 80,
+						topThickness: 5,
+						topOverhang: 3,
+						topBack: 20,
+						position: [-172.5, -90, -260],
+						rotation: [0, -P2, 0]
 					}]
 				},
 				microwave: {
@@ -161,8 +176,9 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					cupboard(-250, 100), // z -300 to -200
 					cupboard(-150, 100), // z -200 to -100
 					cupboard(-55, 90), // z -100 to -10
-					// peninsula, attached to the back wall, z -300 to 20
-					peninsula(-260), peninsula(-180), peninsula(-100), peninsula(-20),
+					// peninsula, attached to the back wall, z -300 to 20 (its first section, by the
+					// wall, is the oven - see electrical)
+					peninsula(-180), peninsula(-100), peninsula(-20),
 					{ // main space: a couch against the back wall (opposite the bathroom door), facing
 						// the entertainment center. 71 tall: center = floor + 35.5
 						variety: "couch",
