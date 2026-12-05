@@ -15,7 +15,8 @@
 // lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
-		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg", FABRIC = "/maps/one/bluefab.jpg",
+		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg", FABRIC = "/maps/one/bluefab.jpg", WOOD = "/maps/one/wood.jpg",
+		BLACK = { color: 0x161616, shininess: 60 },
 		WALLTEX = "/maps/one/yellowcloth.jpg",
 		// a carpentry piece standing on the floor - its center's floor + half its height (see
 		// zero.core.Shelf.height()) - facing rot (0: +z)
@@ -215,13 +216,13 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
 					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
 					// dining - a table for four
-					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 } }),
-					piece("chair", 0, -205, P),
-					piece("chair", 0, -355),
-					piece("chair", -100, -280, P2),
-					piece("chair", 100, -280, -P2),
+					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 }, texture: WOOD }),
+					piece("chair", 0, -205, P, { texture: WOOD }),
+					piece("chair", 0, -355, 0, { texture: WOOD }),
+					piece("chair", -100, -280, P2, { texture: WOOD }),
+					piece("chair", 100, -280, -P2, { texture: WOOD }),
 					// bedroom - the bed, head to its left wall, between nightstands; a dresser on the back wall
-					piece("bed", 242, -200, P2, { texture: FABRIC }),
+					piece("bed", 242, -200, P2, { texture: FABRIC, panelTexture: WOOD, legs: { texture: WOOD } }), // (a fabric mattress on a wood frame)
 					piece("nightstand", 177, -295, P2),
 					piece("nightstand", 177, -105, P2),
 					piece("dresser", 280, -426.5), // (on the back wall, x 230-330: between the left wall and the walk-in - facing in)
@@ -238,8 +239,8 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						texture: CABTEX,
 						position: [420, FL, -24]
 					},
-					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 } }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
+					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, texture: null, material: BLACK }),
+					piece("bookshelf", 539, 150, -P2, { spacing: 35, texture: WOOD, legs: { length: 0, material: BLACK } }) // (wood shelves on black corner posts)
 				]
 			}
 		},
@@ -253,7 +254,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				planeGeometry: true,
 				position: [-350, -129.5, -200],
 				scale: [4, 5, 1]
-			}, { // bathroom tile
+			}, { // bathroom tile - ~23cm (20 unit) squares with dark grout (the grid texture, repeated),
+				// tinted a soft blue-gray, so the white tub, toilet and sink stand out
+				texture: "/maps/one/grid.png",
+				repeat: [15, 15],
+				material: {
+					color: 0x7a9fb0,
+					side: THREE.DoubleSide
+				},
 				planeGeometry: true,
 				position: [-400, -129.5, 300],
 				scale: [3, 3, 1]
