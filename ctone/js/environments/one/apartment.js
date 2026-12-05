@@ -15,7 +15,7 @@ environments.one.apartment = {
 				parts: [{
 					position: [0, -200, 250],
 					rotation: [0, Math.PI, 0],
-					switch: [{ circuit: "bulb2" }]
+					switch: [{ circuit: "bulb2", off: true }] // the laundry room light - starts off
 				}, {
 					position: [0, -50, 250],
 					rotation: [0, Math.PI, 0],
