@@ -218,6 +218,24 @@ templates.one.appliance = {
 				position: [0, 15, 10]
 			}]
 		},
+		tv: { // a flat screen on a pedestal stand (front faces +z, origin at the foot's bottom)
+			keyboard: false,
+			screenPos: [0, 26, 1.6],
+			screenDims: [62, 35],
+			parts: [{
+				name: "foot",
+				boxGeometry: [24, 1, 12],
+				position: [0, 0.5, 0]
+			}, {
+				name: "neck",
+				boxGeometry: [4, 7, 2],
+				position: [0, 4, -1]
+			}, {
+				name: "frame",
+				boxGeometry: [66, 39, 3],
+				position: [0, 26, 0]
+			}]
+		},
 		crt: {
 			keyboard: true,
 			screenPos: [0, 19, 11],
