@@ -254,6 +254,25 @@ templates.one.appliance = {
 				position: [0, 26, 0]
 			}]
 		},
+		widescreen: { // a big flat screen (~55") - 104x60, on a wider pedestal. 63 tall overall: under
+			// an entcenterwide's bridge (78 over its console)
+			keyboard: false,
+			screenPos: [0, 33, 1.6],
+			screenDims: [100, 56],
+			parts: [{
+				name: "foot",
+				boxGeometry: [36, 1, 14],
+				position: [0, 0.5, 0]
+			}, {
+				name: "neck",
+				boxGeometry: [5, 6, 2],
+				position: [0, 3.5, -1]
+			}, {
+				name: "frame",
+				boxGeometry: [104, 60, 3],
+				position: [0, 33, 0]
+			}]
+		},
 		crt: {
 			keyboard: true,
 			screenPos: [0, 19, 11],
