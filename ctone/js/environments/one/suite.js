@@ -92,7 +92,11 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 		shadows: true,
 		leaks: false, // (it's a nice place - the plumbing works: see Appliance.Leaker)
 		shell: {
-			dimensions: [1100, 260, 900]
+			dimensions: [1100, 260, 900],
+			floor: { // hardwood - planks ~13 wide (~15cm): the texture's 8 to a repeat, ~104 units
+				texture: "/maps/one/hardwood.jpg",
+				repeat: [10.6, 8.65] // (1100 x 900)
+			}
 		},
 		electrical: {
 			circuits: {
