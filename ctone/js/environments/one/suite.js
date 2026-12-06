@@ -161,18 +161,19 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				},
 				computer: {
 					circuit: "building",
-					parts: [{ // the tv, on the entertainment center's console (z -44 to -4), facing the
-						// couch - toward the back of it, the vcr in front
+					parts: [{ // the tv, on the entertainment center's media shelf (its top at floor + 58.5),
+						// facing the couch
 						variety: "widescreen",
-						position: [420, FL + 47, -36]
+						position: [420, FL + 58.5, -24]
 					}]
 				},
 				vcr: {
 					circuit: "building",
-					parts: [{ // on the console, in front of the tv (8 tall: center = its top + 4) - plays
-						// tapes on the nearest tv (see zero.core.Appliance.Vcr)
+					parts: [{ // in the entertainment center's media shelf slot, under the tv (its floor at
+						// floor + 47.5, 8 tall: center + 4), at its front (z -4) - plays tapes on the
+						// nearest tv (see zero.core.Appliance.Vcr)
 						variety: "silver",
-						position: [420, FL + 51, -16]
+						position: [420, FL + 51.5, -16]
 					}]
 				}
 			}
@@ -254,14 +255,15 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
 						style: "walnut",
 						wear: "polished",
+						items: [{ // (on its first tower's third shelf, spine out - take it, play it in
+							// the vcr: see zero.core.Tape)
+							thing: "Tape", kind: "tape", name: "tunes", label: "red", video: "tlchan:tunes",
+							position: [0, -6.5, 12]
+						}],
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35, items: [ // (tapes - take one, play it in the
-						// vcr: see zero.core.Tape)
-						{ thing: "Tape", kind: "tape", name: "ww", label: "blue", video: "tlchan:ww" },
-						{ thing: "Tape", kind: "tape", name: "tunes", label: "red", video: "tlchan:tunes" }
-					] })
+					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
 				]
 			}
 		},

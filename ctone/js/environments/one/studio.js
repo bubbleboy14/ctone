@@ -99,19 +99,20 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				},
 				computer: {
 					circuit: "building",
-					parts: [{ // the tv, on the entertainment center's console (top at y -83), facing the
-						// futon - toward the back of it (the console's z 34 to 74), the vcr in front
+					parts: [{ // the tv, on the entertainment center's media shelf (its top at y -71.5),
+						// facing the futon
 						variety: "tv",
-						position: [148, -83, 62],
+						position: [148, -71.5, 54],
 						rotation: [0, P, 0]
 					}]
 				},
 				vcr: {
 					circuit: "building",
-					parts: [{ // on the console, in front of the tv (8 tall: center = top + 4) - plays tapes
-						// on the nearest tv (see zero.core.Appliance.Vcr)
+					parts: [{ // in the entertainment center's media shelf slot, under the tv (its floor at
+						// y -82.5, 8 tall: center + 4), at its front (z 34) - plays tapes on the nearest
+						// tv (see zero.core.Appliance.Vcr)
 						variety: "black",
-						position: [148, -79, 45],
+						position: [148, -78.5, 46],
 						rotation: [0, P, 0]
 					}]
 				},
@@ -208,6 +209,11 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						style: "black", // (cheap black laminate, gone dull)
 						wear: "dingy",
 						scuff: "worn",
+						items: [{ // (on its first tower's third shelf, spine out - take it, play it in
+							// the vcr: see zero.core.Tape)
+							thing: "Tape", kind: "tape", name: "ww", label: "blue", video: "tlchan:ww",
+							position: [0, -6.5, 12]
+						}],
 						position: [148, -130, 54],
 						rotation: [0, P, 0]
 					}
