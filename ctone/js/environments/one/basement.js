@@ -114,13 +114,12 @@ environments.one.basement = {
 			}]
 		}
 	},
-	clutter: {
-		texture: "/maps/one/white.jpg",
-		material: { color: 0xb08a5c }, // (cardboard boxes)
-		scuff: "scuffed",
-		parts: [{
+	clutter: { // (presets - see zero.base.clutter)
+		parts: [{ // cardboard boxes, by the water heater
+			variety: "boxes",
 			position: [-100, 0, 350]
 		}, { // back cage, by the power lever
+			variety: "boxes",
 			position: [150, 0, -350],
 			size: 30
 		}]

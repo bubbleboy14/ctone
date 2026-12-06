@@ -177,8 +177,8 @@ environments.one.apartment = {
 		parts: [{ // boxes piled in the mouth of the bottom side passage beside the stairs (right
 			// side: x 160-250, behind the inner wall, which ends at z=50). a 2x2 pile of 40s, 3
 			// high, centered at x 185/225, z 50/90 (a pile's columns start a size back from it)
+			variety: "boxes", // (old cardboard boxes - see zero.base.clutter)
 			position: [225, -278, 90],
-			scuff: "scuffed", // (old boxes)
 			size: 40,
 			layers: 3
 		}]
