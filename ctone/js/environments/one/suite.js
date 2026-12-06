@@ -15,15 +15,14 @@
 // lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
-		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg", FABRIC = "/maps/one/bluefab.jpg", WOOD = "/maps/one/wood.jpg",
-		BLACK = { color: 0x161616, shininess: 60 },
+		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles - see templates.one.carpentry)
 		WALLTEX = "/maps/one/yellowcloth.jpg",
 		// a carpentry piece standing on the floor - its center's floor + half its height (see
 		// zero.core.Shelf.height()) - facing rot (0: +z)
-		piece = function(variety, x, z, rot, extra) {
+		piece = function(variety, x, z, rot, extra) { // (white unless extra says otherwise - see templates.one.carpentry)
 			const p = CT.merge(extra, {
 				variety: variety,
-				texture: CABTEX
+				style: "white"
 			});
 			p.position = [x, FL + zero.core.Shelf.height(p) / 2, z];
 			p.rotation = [0, rot || 0, 0];
@@ -33,13 +32,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 			return piece("counter", x, z, rot, CT.merge(extra, {
 				width: width,
 				doors: width >= 70 ? 2 : 1,
-				top: { thickness: 5, overhang: 5, texture: TOPTEX }
+				style: "kitchen", // (white cabinets, a stone top)
+				top: { thickness: 5, overhang: 5 }
 			}));
 		},
 		cupboard = function(x, z, width, rot) { // wall cupboard - bottom at y=15
 			return {
 				variety: "cupboard",
-				texture: CABTEX,
+				style: "white",
 				width: width,
 				doors: width >= 70 ? 2 : 1,
 				position: [x, 50, z],
@@ -217,16 +217,16 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					counter(-522.5, -190, 80, P2), // z -230 to -150 (microwave on it)
 					cupboard(-532.5, -270, 80, P2), cupboard(-532.5, -190, 80, P2),
 					// ... an island, facing the cooking side, its top overhanging the other
-					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
-					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25, texture: TOPTEX } }),
+					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
+					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
 					// dining - a table for four
-					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 }, texture: WOOD }),
-					piece("chair", 0, -205, P, { texture: WOOD }),
-					piece("chair", 0, -355, 0, { texture: WOOD }),
-					piece("chair", -100, -280, P2, { texture: WOOD }),
-					piece("chair", 100, -280, -P2, { texture: WOOD }),
+					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 }, style: "wood" }),
+					piece("chair", 0, -205, P, { style: "wood" }),
+					piece("chair", 0, -355, 0, { style: "wood" }),
+					piece("chair", -100, -280, P2, { style: "wood" }),
+					piece("chair", 100, -280, -P2, { style: "wood" }),
 					// bedroom - the bed, head to its left wall, between nightstands; a dresser on the back wall
-					piece("bed", 242, -200, P2, { texture: FABRIC, panelTexture: WOOD, legs: { texture: WOOD } }), // (a fabric mattress on a wood frame)
+					piece("bed", 242, -200, P2, { style: "wood" }), // (a fabric mattress on a wood frame)
 					piece("nightstand", 177, -295, P2),
 					piece("nightstand", 177, -105, P2),
 					piece("dresser", 280, -426.5), // (on the back wall, x 230-330: between the left wall and the walk-in - facing in)
@@ -237,14 +237,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					piece("wardrobe", -200, 421.5, P),
 					// living - a couch facing the entertainment center (on the bedroom's front wall,
 					// x 315 to 525), a coffee table between, a bookshelf on the right wall
-					piece("couch", 420, 250, P, { texture: FABRIC }),
+					piece("couch", 420, 250, P, { style: "woodlegs" }), // (fabric, on wood legs)
 					{
 						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
-						texture: CABTEX,
+						style: "white",
 						position: [420, FL, -24]
 					},
-					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, texture: null, material: BLACK }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35, texture: WOOD, legs: { length: 0, material: BLACK } }) // (wood shelves on black corner posts)
+					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
+					piece("bookshelf", 539, 150, -P2, { spacing: 35, style: "posts" }) // (wood shelves on black corner posts)
 				]
 			}
 		},

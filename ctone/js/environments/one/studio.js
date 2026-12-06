@@ -11,11 +11,10 @@
 //   bathroom's back wall, right of its door
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
-		CABTEX = "/maps/one/white.jpg", TOPTEX = "/maps/one/rock4.jpg",
-		cab = function(variety, x, y, z, width, rot, extra) { // kitchen carpentry fixture
+		cab = function(variety, x, y, z, width, rot, extra) { // kitchen carpentry fixture (white - see templates.one.carpentry)
 			return CT.merge(extra, {
 				variety: variety,
-				texture: CABTEX,
+				style: "white",
 				width: width,
 				doors: width >= 70 ? 2 : 1,
 				position: [x, y, z],
@@ -24,7 +23,8 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 		},
 		counter = function(z, width) { // back counter unit, along the left wall, facing the galley
 			return cab("counter", -322.5, -90, z, width, P2, {
-				top: { thickness: 5, overhang: 5, texture: TOPTEX }
+				style: "kitchen", // (white cabinets, a stone top)
+				top: { thickness: 5, overhang: 5 }
 			});
 		},
 		cupboard = function(z, width) { // wall cupboard over the back counter (bottom at y=15)
@@ -32,7 +32,8 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 		},
 		peninsula = function(z) { // peninsula unit - doors face the galley, top overhangs the main space
 			return cab("counter", -172.5, -90, z, 80, -P2, {
-				top: { thickness: 5, overhang: 3, backOverhang: 20, texture: TOPTEX }
+				style: "kitchen",
+				top: { thickness: 5, overhang: 3, backOverhang: 20 }
 			});
 		};
 	return {
@@ -182,13 +183,12 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					{ // main space: a couch against the back wall (opposite the bathroom door), facing
 						// the entertainment center. 71 tall: center = floor + 35.5
 						variety: "couch",
-						texture: "/maps/one/bluefab.jpg",
-						legs: { texture: "/maps/one/wood.jpg" }, // (on wood legs)
+						style: "woodlegs", // (fabric, on wood legs)
 						position: [148, -94.5, -262] // z: the wall (-300) + half the depth (74) + 1
 					}, { // an entertainment center against the bathroom's back wall (z 75), right of its
 						// door (x 83-213), facing the couch. (an ensemble: position at floor level)
 						variety: "entcenter",
-						texture: CABTEX,
+						style: "white",
 						position: [148, -130, 54],
 						rotation: [0, P, 0]
 					}

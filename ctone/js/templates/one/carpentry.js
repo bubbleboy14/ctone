@@ -1,0 +1,73 @@
+// carpentry looks: variety (the kind of furniture - zero.base.carpentry, its structure) ->
+// style (opts.style) -> opts, over the variety's preset (see zero.core.Shelf.fill()). looks
+// only (texture, material, panelTexture/panelMaterial - backs, sides, headboards - legs{} and
+// top{} textures/materials): sizes are the preset's (or the instance's). an ensemble's style
+// goes to its pieces, each looking up its own variety's (see zero.core.Shelving)
+templates.one.carpentry = (function() { // (scoped so the looks below aren't globals)
+	const WOOD = "/maps/one/wood.jpg", WHITE = "/maps/one/white.jpg",
+		FABRIC = "/maps/one/bluefab.jpg", ROCK = "/maps/one/rock4.jpg",
+		BLACK = { color: 0x161616, shininess: 60 },
+		wood = { texture: WOOD },
+		white = { texture: WHITE },
+		black = { texture: null, material: BLACK },
+		cabinetry = { white: white, wood: wood }; // (also eg cabinets, wardrobes)
+	return {
+		table: { wood: wood, white: white, black: black },
+		chair: { wood: wood, white: white, black: black },
+		desk: { wood: wood, white: white },
+		box: { wood: wood },
+		chest: { wood: wood },
+		cabinet: { white: white, wood: wood, black: black },
+		counter: {
+			white: white,
+			wood: wood,
+			kitchen: { // white cabinets, a stone countertop
+				texture: WHITE,
+				top: { texture: ROCK }
+			},
+			butcher: { // white cabinets, a wood (butcher block) countertop
+				texture: WHITE,
+				top: { texture: WOOD }
+			}
+		},
+		cupboard: cabinetry,
+		nightstand: cabinetry,
+		dresser: cabinetry,
+		wardrobe: cabinetry,
+		bookshelf: {
+			wood: wood,
+			white: white,
+			posts: { // wood shelves on black corner posts
+				texture: WOOD,
+				legs: { material: BLACK }
+			}
+		},
+		couch: {
+			fabric: { texture: FABRIC },
+			woodlegs: { // (on wood legs)
+				texture: FABRIC,
+				legs: { texture: WOOD }
+			}
+		},
+		cot: {
+			fabric: { texture: FABRIC }
+		},
+		bed: {
+			wood: { // a fabric mattress on a wood frame (legs and headboard)
+				texture: FABRIC,
+				panelTexture: WOOD,
+				legs: { texture: WOOD }
+			},
+			white: {
+				texture: FABRIC,
+				panelTexture: WHITE,
+				legs: { texture: WHITE }
+			}
+		},
+		// ensembles: their pieces (cabinets, a counter) look up the same style
+		entcenter: cabinetry,
+		entcenterwide: cabinetry
+	};
+})();
+
+zero.core.Shelf.styles = templates.one.carpentry;

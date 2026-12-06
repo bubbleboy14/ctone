@@ -127,7 +127,7 @@ environments.one.apartment = {
 		carpentry: {
 			parts: [{ // bottom level laundry table - against the front wall, beside the sink
 				variety: "table",
-				texture: "/maps/one/white.jpg",
+				style: "white",
 				width: 90,
 				depth: 50,
 				legs: { length: 72, width: 3 },
@@ -135,24 +135,24 @@ environments.one.apartment = {
 			}, { // bottom level storage cabinet - against the right wall, opposite the sink and table,
 				// facing into the room. (5 levels, 20 apart: 80 tall, no legs - center 40 up)
 				variety: "cabinet",
-				texture: "/maps/one/white.jpg",
+				style: "white",
 				width: 90,
 				position: [234, -260, 190], // x: the wall (250) - half the depth (30) - 1
 				rotation: [0, -Math.PI / 2, 0]
 			}, { // top room: a cot along the back wall, on the left (165 long, 60 wide, 31 high)
 				variety: "cot",
-				texture: "/maps/one/bluefab.jpg",
+				style: "fabric",
 				position: [-65, 186, -218], // center: floor (171) + half the height
 				rotation: [0, Math.PI / 2, 0] // (long along its z - turned along the wall, head to the left)
 			}, { // top room: a desk against the back wall, on the right (90x45, top at ~222)
 				variety: "desk",
-				texture: "/maps/one/white.jpg",
+				style: "white",
 				width: 90,
 				depth: 45,
 				position: [95, 201, -226]
 			}, { // ... and a chair at it, facing the desk
 				variety: "chair",
-				texture: "/maps/one/white.jpg",
+				style: "white",
 				position: [95, 206, -188],
 				rotation: [0, Math.PI, 0]
 			}]
