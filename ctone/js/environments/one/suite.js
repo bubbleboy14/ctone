@@ -15,14 +15,16 @@
 // lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
-		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles - see templates.one.carpentry)
+		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles and wears - see templates.one.carpentry)
 		WALLTEX = "/maps/one/yellowcloth.jpg",
 		// a carpentry piece standing on the floor - its center's floor + half its height (see
 		// zero.core.Shelf.height()) - facing rot (0: +z)
-		piece = function(variety, x, z, rot, extra) { // (white unless extra says otherwise - see templates.one.carpentry)
+		// (polished walnut unless extra says otherwise - see templates.one.carpentry: it's a nice place)
+		piece = function(variety, x, z, rot, extra) {
 			const p = CT.merge(extra, {
 				variety: variety,
-				style: "white"
+				style: "walnut",
+				wear: "polished"
 			});
 			p.position = [x, FL + zero.core.Shelf.height(p) / 2, z];
 			p.rotation = [0, rot || 0, 0];
@@ -32,14 +34,15 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 			return piece("counter", x, z, rot, CT.merge(extra, {
 				width: width,
 				doors: width >= 70 ? 2 : 1,
-				style: "kitchen", // (white cabinets, a stone top)
+				style: "walnutstone", // (walnut cabinets, a stone top)
 				top: { thickness: 5, overhang: 5 }
 			}));
 		},
 		cupboard = function(x, z, width, rot) { // wall cupboard - bottom at y=15
 			return {
 				variety: "cupboard",
-				style: "white",
+				style: "walnut",
+				wear: "polished",
 				width: width,
 				doors: width >= 70 ? 2 : 1,
 				position: [x, 50, z],
@@ -220,13 +223,13 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
 					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
 					// dining - a table for four
-					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 }, style: "wood" }),
-					piece("chair", 0, -205, P, { style: "wood" }),
-					piece("chair", 0, -355, 0, { style: "wood" }),
-					piece("chair", -100, -280, P2, { style: "wood" }),
-					piece("chair", 100, -280, -P2, { style: "wood" }),
+					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 } }),
+					piece("chair", 0, -205, P),
+					piece("chair", 0, -355, 0),
+					piece("chair", -100, -280, P2),
+					piece("chair", 100, -280, -P2),
 					// bedroom - the bed, head to its left wall, between nightstands; a dresser on the back wall
-					piece("bed", 242, -200, P2, { style: "wood" }), // (a fabric mattress on a wood frame)
+					piece("bed", 242, -200, P2, { wear: null }), // (white linen on a walnut frame - unpolished: linen doesn't shine)
 					piece("nightstand", 177, -295, P2),
 					piece("nightstand", 177, -105, P2),
 					piece("dresser", 280, -426.5), // (on the back wall, x 230-330: between the left wall and the walk-in - facing in)
@@ -237,14 +240,15 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					piece("wardrobe", -200, 421.5, P),
 					// living - a couch facing the entertainment center (on the bedroom's front wall,
 					// x 315 to 525), a coffee table between, a bookshelf on the right wall
-					piece("couch", 420, 250, P, { style: "woodlegs" }), // (fabric, on wood legs)
+					piece("couch", 420, 250, P, { style: "leather", wear: null }), // (dark leather - its own sheen - on walnut legs)
 					{
 						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
-						style: "white",
+						style: "walnut",
+						wear: "polished",
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35, style: "posts" }) // (wood shelves on black corner posts)
+					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
 				]
 			}
 		},
@@ -254,7 +258,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 			material: {
 				side: THREE.DoubleSide
 			},
-			parts: [{ // kitchen tile
+			parts: [{ // kitchen tile - big (~46cm: 40 unit) cream squares, thin grout (the grid texture)
+				texture: "/maps/one/grid.png",
+				repeat: [10, 12.5], // (400 x 500)
+				material: {
+					color: 0xe9e1d0,
+					shininess: 60,
+					side: THREE.DoubleSide
+				},
 				planeGeometry: true,
 				position: [-350, -129.5, -200],
 				scale: [4, 5, 1]
@@ -274,8 +285,8 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				planeGeometry: true,
 				position: [420, -129.5, 120],
 				scale: [3, 3, 1]
-			}, { // bedroom rug
-				texture: "/maps/one/rug4.jpg",
+			}, { // bedroom rug - dark and ornate
+				texture: "/maps/one/rug5.jpg",
 				planeGeometry: true,
 				position: [300, -129.5, -200],
 				scale: [2.4, 2.6, 1]

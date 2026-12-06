@@ -10,11 +10,14 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 		wood = { texture: WOOD },
 		white = { texture: WHITE },
 		black = { texture: null, material: BLACK },
-		cabinetry = { white: white, wood: wood, black: black }; // (eg cupboards, wardrobes, entertainment centers)
+		WALNUT = { color: 0x8a5c40 }, // (tints the wood texture a deep reddish brown)
+		walnut = { texture: WOOD, material: WALNUT },
+		LINEN = { color: 0xf3efe6 },
+		cabinetry = { white: white, wood: wood, black: black, walnut: walnut }; // (eg cupboards, wardrobes, entertainment centers)
 	return {
-		table: { wood: wood, white: white, black: black },
-		chair: { wood: wood, white: white, black: black },
-		desk: { wood: wood, white: white },
+		table: { wood: wood, white: white, black: black, walnut: walnut },
+		chair: { wood: wood, white: white, black: black, walnut: walnut },
+		desk: { wood: wood, white: white, walnut: walnut },
 		box: { wood: wood },
 		chest: { wood: wood },
 		cabinet: cabinetry,
@@ -22,6 +25,7 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 			white: white,
 			wood: wood,
 			black: black,
+			walnut: walnut,
 			kitchen: { // white cabinets, a stone countertop
 				texture: WHITE,
 				top: { texture: ROCK }
@@ -29,6 +33,11 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 			butcher: { // white cabinets, a wood (butcher block) countertop
 				texture: WHITE,
 				top: { texture: WOOD }
+			},
+			walnutstone: { // walnut cabinets, a stone countertop (eg a nice kitchen - polish it)
+				texture: WOOD,
+				material: WALNUT,
+				top: { texture: ROCK }
 			}
 		},
 		cupboard: cabinetry,
@@ -38,6 +47,7 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 		bookshelf: {
 			wood: wood,
 			white: white,
+			walnut: walnut,
 			posts: { // wood shelves on black corner posts
 				texture: WOOD,
 				legs: { material: BLACK }
@@ -48,6 +58,11 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 			woodlegs: { // (on wood legs)
 				texture: FABRIC,
 				legs: { texture: WOOD }
+			},
+			leather: { // dark brown leather (polish it, for a sheen), on walnut legs
+				texture: null,
+				material: { color: 0x4a2b1d, shininess: 30, specular: 0x2a1a10 },
+				legs: { texture: WOOD, material: WALNUT }
 			}
 		},
 		futon: { // (a mattress on a frame: legs{})
@@ -74,6 +89,13 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 				texture: FABRIC,
 				panelTexture: WHITE,
 				legs: { texture: WHITE }
+			},
+			walnut: { // white linen on a walnut frame (legs and headboard)
+				texture: WHITE,
+				material: LINEN,
+				panelTexture: WOOD,
+				panelMaterial: WALNUT,
+				legs: { texture: WOOD, material: WALNUT }
 			}
 		},
 		// ensembles: their pieces (cabinets, a counter) look up the same style
