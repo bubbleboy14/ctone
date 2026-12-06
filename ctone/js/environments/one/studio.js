@@ -71,6 +71,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					circuit: "building",
 					parts: [{ // kitchen alcove at the front end of the back counter, facing the galley
 						variety: "worn", // (lightly scuffed - see templates.one.appliance)
+						contents: [{ name: "soda" }, { name: "pizza" }, { name: "apple" }], // (look inside - see zero.core.Appliance.stow())
 						position: [-317.5, -45, 25],
 						rotation: [0, P / 2, 0]
 					}]
@@ -93,6 +94,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					circuit: "building",
 					parts: [{ // back counter, near the fridge end, facing the galley
 						variety: "worn",
+						contents: [{ name: "burger" }], // (leftovers)
 						position: [-330, -31, -45],
 						rotation: [0, P / 2, 0]
 					}]

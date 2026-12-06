@@ -82,6 +82,7 @@ environments.one.apartment = {
 				circuit: "building",
 				parts: [{ // front left corner, against the left wall, door facing into the room
 					variety: "miniworn", // (lightly scuffed - see templates.one.appliance)
+					contents: [{ name: "soda" }, { name: "ice cream" }], // (look inside - see zero.core.Appliance.stow())
 					position: [-127, 208, -120], // center: floor + half its height (74)
 					rotation: [0, Math.PI / 2, 0]
 				}]

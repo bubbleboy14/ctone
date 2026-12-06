@@ -137,6 +137,7 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					circuit: "building",
 					parts: [{ // kitchen, left wall, at the back counter's end, facing into the kitchen
 						variety: "white",
+						contents: [{ name: "apple" }, { name: "soda" }, { name: "hot dog" }, { name: "donut" }], // (look inside - see zero.core.Appliance.stow())
 						position: [-517.5, -45, -350],
 						rotation: [0, P2, 0]
 					}]
