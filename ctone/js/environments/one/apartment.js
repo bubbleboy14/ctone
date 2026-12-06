@@ -181,6 +181,10 @@ environments.one.apartment = {
 			position: [225, -278, 90],
 			size: 40,
 			layers: 3
+		}, { // laundry, heaped on the bottom level's table (its top's at y -228) - thrust into it to
+			// stir it up (see zero.core.Clutter.disturb())
+			variety: "laundry",
+			position: [-150, -228, 225]
 		}]
 	},
 	curtain: {
