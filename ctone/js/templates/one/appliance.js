@@ -147,6 +147,18 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				door: grimy()
 			}
 		},
+		vcr: { // (see zero.core.Appliance.Vcr)
+			black: {
+				cabinet: {
+					material: { color: 0x1c1c1c, shininess: 50 }
+				}
+			},
+			silver: {
+				cabinet: {
+					material: { color: 0xa8abae, shininess: 70, specular: 0x555555 }
+				}
+			}
+		},
 		oven: { // (fuel: gas by default - see zero.core.Appliance.Oven)
 			white: {
 				cabinet: {

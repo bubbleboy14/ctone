@@ -161,9 +161,18 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				},
 				computer: {
 					circuit: "building",
-					parts: [{ // the tv, on the entertainment center's console, facing the couch
+					parts: [{ // the tv, on the entertainment center's console (z -44 to -4), facing the
+						// couch - toward the back of it, the vcr in front
 						variety: "widescreen",
-						position: [420, FL + 47, -20]
+						position: [420, FL + 47, -36]
+					}]
+				},
+				vcr: {
+					circuit: "building",
+					parts: [{ // on the console, in front of the tv (8 tall: center = its top + 4) - plays
+						// tapes on the nearest tv (see zero.core.Appliance.Vcr)
+						variety: "silver",
+						position: [420, FL + 51, -16]
 					}]
 				}
 			}
@@ -248,7 +257,11 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
+					piece("bookshelf", 539, 150, -P2, { spacing: 35, items: [ // (tapes - take one, play it in the
+						// vcr: see zero.core.Tape)
+						{ thing: "Tape", kind: "tape", name: "ww", label: "blue", video: "tlchan:ww" },
+						{ thing: "Tape", kind: "tape", name: "tunes", label: "red", video: "tlchan:tunes" }
+					] })
 				]
 			}
 		},

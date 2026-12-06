@@ -99,9 +99,19 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				},
 				computer: {
 					circuit: "building",
-					parts: [{ // the tv, on the entertainment center's console (top at y -83), facing the couch
+					parts: [{ // the tv, on the entertainment center's console (top at y -83), facing the
+						// futon - toward the back of it (the console's z 34 to 74), the vcr in front
 						variety: "tv",
-						position: [148, -83, 50],
+						position: [148, -83, 62],
+						rotation: [0, P, 0]
+					}]
+				},
+				vcr: {
+					circuit: "building",
+					parts: [{ // on the console, in front of the tv (8 tall: center = top + 4) - plays tapes
+						// on the nearest tv (see zero.core.Appliance.Vcr)
+						variety: "black",
+						position: [148, -79, 45],
 						rotation: [0, P, 0]
 					}]
 				},
