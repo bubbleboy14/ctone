@@ -79,7 +79,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					parts: [{ // a gas range, in place of the peninsula's first section (by the back
 						// wall), facing the galley - 80 body + 5 cooktop, its top lined up with the
 						// peninsula's (3 in front, 20 behind, over the main space side)
-						variety: "steel",
+						variety: "worn", // (dulled, lightly scuffed steel - see templates.one.appliance)
 						width: 80,
 						topThickness: 5,
 						topOverhang: 3,

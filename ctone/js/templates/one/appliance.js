@@ -163,6 +163,20 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				door: {
 					material: { color: 0xb4b8bc, shininess: 90 }
 				}
+			},
+			worn: { // steel gone a little dull, lightly scuffed (see zero.core.util.scuff()), over a
+				// cooktop that's lost its shine
+				cabinet: {
+					material: { color: 0xa9acaf, shininess: 40, specular: 0x444444 },
+					scuff: { kind: "scuffed", amount: 0.3 }
+				},
+				door: {
+					material: { color: 0xa9acaf, shininess: 40, specular: 0x444444 },
+					scuff: { kind: "scuffed", amount: 0.3 }
+				},
+				cooktop: {
+					material: { color: 0x151515, shininess: 30 }
+				}
 			}
 		},
 		fridge: {
