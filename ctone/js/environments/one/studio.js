@@ -60,10 +60,11 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					parts: [{ // main room, front wall, between kitchen and bathroom
 						position: [-60, -30, 300],
 						rotation: [0, P, 0],
-						switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "fan0" }]
+						// the kitchen light; the fan and its light (the main space's - starts off)
+						switch: [{ circuit: "bulb0" }, { circuit: "fan0", off: true }]
 					}, { // bathroom, inside face of its back wall
 						position: [330, -30, 86],
-						switch: [{ circuit: "bulb2", off: true }] // the bathroom light - starts off
+						switch: [{ circuit: "bulb1", off: true }] // the bathroom light - starts off
 					}]
 				},
 				fridge: {
@@ -108,17 +109,13 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					circuit: "building",
 					parts: [{ // main space, centered over the rug
 						variety: "wood",
+						globe: true, // (a light kit: a globe and a light, on the fan's switch - see zero.core.Appliance.Fan)
 						position: [90, 130, -110]
 					}]
 				},
 				bulb: {
 					circuit: "building",
-					parts: [{ // main space (front half - fan's over the rug)
-						invariance: 4,
-						intensity: 0.6,
-						position: [30, 125, 120],
-						rotation: [P, 0, 0]
-					}, { // kitchen
+					parts: [{ // kitchen (the main space's light is the fan's - see fan.globe)
 						invariance: 4,
 						intensity: 0.5,
 						position: [-250, 125, -130],
