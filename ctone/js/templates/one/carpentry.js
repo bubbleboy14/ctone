@@ -10,17 +10,18 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 		wood = { texture: WOOD },
 		white = { texture: WHITE },
 		black = { texture: null, material: BLACK },
-		cabinetry = { white: white, wood: wood }; // (also eg cabinets, wardrobes)
+		cabinetry = { white: white, wood: wood, black: black }; // (eg cupboards, wardrobes, entertainment centers)
 	return {
 		table: { wood: wood, white: white, black: black },
 		chair: { wood: wood, white: white, black: black },
 		desk: { wood: wood, white: white },
 		box: { wood: wood },
 		chest: { wood: wood },
-		cabinet: { white: white, wood: wood, black: black },
+		cabinet: cabinetry,
 		counter: {
 			white: white,
 			wood: wood,
+			black: black,
 			kitchen: { // white cabinets, a stone countertop
 				texture: WHITE,
 				top: { texture: ROCK }
@@ -49,6 +50,17 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 				legs: { texture: WOOD }
 			}
 		},
+		futon: { // (a mattress on a frame: legs{})
+			fabric: { texture: FABRIC },
+			woodframe: {
+				texture: FABRIC,
+				legs: { texture: WOOD }
+			},
+			metal: { // a cheap black metal frame
+				texture: FABRIC,
+				legs: { material: BLACK }
+			}
+		},
 		cot: {
 			fabric: { texture: FABRIC }
 		},
@@ -71,3 +83,24 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 })();
 
 zero.core.Shelf.styles = templates.one.carpentry;
+
+// wears (opts.wear): modifiers over any style (or texture, or material) - tint multiplies the
+// color (so it only darkens/dulls: tint a white piece, and it's the tint), shininess/specular
+// set the sheen, emissive lifts it (washing it out). see zero.core.Shelf.worn()
+zero.core.Shelf.wears = {
+	dingy: { // grimy, yellowed, dull
+		tint: 0xb3a88e,
+		shininess: 2,
+		specular: 0x111111
+	},
+	faded: { // sun-bleached, washed out, matte
+		tint: 0xd6d0c6,
+		emissive: 0x262420,
+		shininess: 4,
+		specular: 0x111111
+	},
+	polished: { // fresh, glossy
+		shininess: 90,
+		specular: 0x555555
+	}
+};

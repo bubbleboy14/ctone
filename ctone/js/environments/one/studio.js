@@ -7,7 +7,7 @@
 //   door facing the room; tub along the front wall, toilet + sink along the other walls
 // - fridge in the alcove at the front end of the back counter (z -10 to 60); a gas range
 //   at the wall end of the peninsula
-// - living: a couch against the back wall, facing an entertainment center (tv) against the
+// - living: a futon against the back wall, facing an entertainment center (tv) against the
 //   bathroom's back wall, right of its door
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
@@ -15,6 +15,8 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			return CT.merge(extra, {
 				variety: variety,
 				style: "white",
+				wear: "dingy", // (an unfancy studio - see templates.one.carpentry)
+				scuff: "scuffed", // (see zero.core.util.scuff())
 				width: width,
 				doors: width >= 70 ? 2 : 1,
 				position: [x, y, z],
@@ -38,6 +40,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 		};
 	return {
 		texture: "/maps/one/yellowcloth.jpg",
+		scuff: "scuffed", // walls, ceiling, floors (see zero.core.util.scuff()) - an unfancy studio
 		shadows: true,
 		shell: {
 			dimensions: [700, 260, 600]
@@ -180,15 +183,20 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					// peninsula, attached to the back wall, z -300 to 20 (its first section, by the
 					// wall, is the oven - see electrical)
 					peninsula(-180), peninsula(-100), peninsula(-20),
-					{ // main space: a couch against the back wall (opposite the bathroom door), facing
-						// the entertainment center. 71 tall: center = floor + 35.5
-						variety: "couch",
-						style: "woodlegs", // (fabric, on wood legs)
-						position: [148, -94.5, -262] // z: the wall (-300) + half the depth (74) + 1
+					{ // main space: a futon against the back wall (opposite the bathroom door), facing
+						// the entertainment center - a couch (80 tall: center = floor + 40), or unfolded,
+						// a bed reaching out into the room (see zero.base.carpentry.futon)
+						variety: "futon",
+						style: "metal", // (on a cheap black metal frame)
+						wear: "dingy",
+						scuff: "scuffed",
+						position: [148, -90, -261.5] // z: the wall (-300) + half its depth (75) + 1
 					}, { // an entertainment center against the bathroom's back wall (z 75), right of its
-						// door (x 83-213), facing the couch. (an ensemble: position at floor level)
+						// door (x 83-213), facing the futon. (an ensemble: position at floor level)
 						variety: "entcenter",
-						style: "white",
+						style: "black", // (cheap black laminate, gone dull)
+						wear: "dingy",
+						scuff: "scuffed",
 						position: [148, -130, 54],
 						rotation: [0, P, 0]
 					}
@@ -216,8 +224,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				planeGeometry: true,
 				position: [212.5, -129.5, 192.5],
 				scale: [2.75, 2.15, 1]
-			}, { // main space rug
-				texture: "/maps/one/rug2.jpg",
+			}, { // main space rug - a cheap, dirty old shag
+				texture: "/maps/one/rug4.jpg",
+				repeat: [3, 2.4],
+				scuff: "dirty",
+				material: {
+					color: 0xd2cab4, // (dulled)
+					side: THREE.DoubleSide
+				},
 				planeGeometry: true,
 				position: [80, -129.5, -80],
 				scale: [3, 2.4, 1]
