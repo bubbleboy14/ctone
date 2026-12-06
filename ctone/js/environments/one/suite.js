@@ -233,6 +233,11 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					// ... an island, facing the cooking side, its top overhanging the other
 					counter(-390, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
 					counter(-310, -130, 80, P, { top: { thickness: 5, overhang: 5, backOverhang: 25 } }),
+					// ... and barstools along its overhang (to z -77.5), pulled out from it (to sit at) - carryable
+					// (pick one up, set it down elsewhere: see zero.core.Person.pickUp())
+					piece("barstool", -410, -52, P, { style: "modern" }),
+					piece("barstool", -350, -52, P, { style: "modern" }),
+					piece("barstool", -290, -52, P, { style: "modern" }),
 					// dining - a table for four
 					piece("table", 0, -280, 0, { width: 140, depth: 80, legs: { length: 72, width: 4 } }),
 					piece("chair", 0, -205, P),

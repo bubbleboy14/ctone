@@ -17,6 +17,17 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 	return {
 		table: { wood: wood, white: white, black: black, walnut: walnut },
 		chair: { wood: wood, white: white, black: black, walnut: walnut },
+		barstool: {
+			wood: wood,
+			white: white,
+			black: black,
+			walnut: walnut,
+			modern: { // a walnut seat on black metal legs
+				texture: WOOD,
+				material: WALNUT,
+				legs: { material: BLACK }
+			}
+		},
 		desk: { wood: wood, white: white, walnut: walnut },
 		box: { wood: wood },
 		chest: { wood: wood },
