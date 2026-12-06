@@ -1,298 +1,326 @@
-templates.one.appliance = {
-	waterheater: {
-		rusty: {
-			tank: {
-				texture: "/maps/one/watheat.jpg"
-			}
-		}
-	},
-	washer: {
-		white: {
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	dryer: {
-		white: {
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	bathtub: {
-		white: {
-			basin: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	sink: {
-		kitchen: {
-			style: "counter",
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			},
-			top: {
-				texture: "/maps/one/rock4.jpg"
-			}
-		},
-		laundry: {
-			style: "tub",
-			basin: {
-				texture: "/maps/one/white.jpg"
-			}
-		},
-		bathroom: {
-			style: "pedestal",
-			pedestal: {
-				texture: "/maps/one/white.jpg"
-			},
-			basin: {
-				texture: "/maps/one/white.jpg"
-			},
-			rim: {
-				texture: "/maps/one/white.jpg"
-			},
-			deck: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	toilet: {
-		white: {
-			pedestal: {
-				texture: "/maps/one/white.jpg"
-			},
-			bowl: {
-				texture: "/maps/one/white.jpg"
-			},
-			seat: {
-				texture: "/maps/one/white.jpg"
-			},
-			lid: {
-				texture: "/maps/one/white.jpg"
-			},
-			tank: {
-				texture: "/maps/one/white.jpg"
-			},
-			tanklid: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	microwave: {
-		white: {
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			},
-			door: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	oven: { // (fuel: gas by default - see zero.core.Appliance.Oven)
-		white: {
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			},
-			door: {
-				texture: "/maps/one/white.jpg"
-			}
-		},
-		steel: {
-			cabinet: {
-				material: { color: 0xb4b8bc, shininess: 90 }
-			},
-			door: {
-				material: { color: 0xb4b8bc, shininess: 90 }
-			}
-		}
-	},
-	fridge: {
-		white: {
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			},
-			door: {
-				texture: "/maps/one/white.jpg"
-			},
-			freezer: {
-				texture: "/maps/one/white.jpg"
-			}
-		},
-		mini: { // under-counter size (~85cm tall at the counters' scale), one door, no freezer
-			width: 42,
-			height: 74,
-			depth: 44,
-			doorThickness: 3,
-			freezerHeight: 0,
-			lightIntensity: 0.08,
-			cabinet: {
-				texture: "/maps/one/white.jpg"
-			},
-			door: {
-				texture: "/maps/one/white.jpg"
-			}
-		}
-	},
-	fan: {
-		wood: {
-			blade: {
-				material: { color: 0x7a5230 }
-			},
-			motor: {
-				material: { color: 0x2a2a2a, shininess: 60 }
-			},
-			rod: {
-				material: { color: 0x2a2a2a, shininess: 60 }
-			},
-			canopy: {
-				material: { color: 0x2a2a2a, shininess: 60 }
-			}
-		}
-	},
-	elevator: {
-		spooky: {
-			stepper: "hard",
-			walltex: "/maps/one/bluefab.jpg",
-			floortex: "/maps/one/bunny_teeth.jpg",
-			light: {
-				invariance: 5,
-				intensity: 0.4
-			},
-			door: {
-				texture: "/maps/one/edoor.png",
-				material: {
-					transparent: true
-				}
-			},
-			floordoor: {
-				texture: "/maps/one/rusty.jpg"
-			}
-		}
-	},
-	gate: {
-		wood: {
-			width: 80,
-			height: 160,
-			door: {
-				texture: "/maps/one/woodoor.jpg"
-			}
-		},
-		metal: {
-			door: {
-				texture: "/maps/one/metaldoor.png"
-			}
-		},
-		chain: {
-			door: {
-				texture: "/maps/one/chainlink4.png",
-				receiveShadow: false,
-				castShadow: false,
-				material: {
-					transparent: true
+templates.one.appliance = (function() { // (scoped so the helper below isn't a global)
+	// grimy looks - still white (they shouldn't blend into the walls), just a touch off and a
+	// little dull, with some minor scuffs (see zero.core.util.scuff()) - for a laundry room
+	// that's seen better days
+	const grimy = function(extra) {
+		return Object.assign({
+			texture: "/maps/one/white.jpg",
+			material: { color: 0xf4f1ea, shininess: 15, specular: 0x222222 },
+			scuff: { kind: "scuffed", amount: 0.25 }
+		}, extra);
+	};
+	return {
+		waterheater: {
+			rusty: {
+				tank: {
+					texture: "/maps/one/watheat.jpg"
 				}
 			}
+		},
+		washer: {
+			white: {
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				}
+			},
+			dingy: {
+				cabinet: grimy(),
+				lid: grimy()
+			}
+		},
+		dryer: {
+			white: {
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				}
+			},
+			dingy: {
+				cabinet: grimy(),
+				door: grimy()
+			}
+		},
+		bathtub: {
+			white: {
+				basin: {
+					texture: "/maps/one/white.jpg"
+				}
+			}
+		},
+		sink: {
+			kitchen: {
+				style: "counter",
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				},
+				top: {
+					texture: "/maps/one/rock4.jpg"
+				}
+			},
+			laundry: {
+				style: "tub",
+				basin: {
+					texture: "/maps/one/white.jpg"
+				}
+			},
+			utility: { // a slightly grimy laundry tub, on dull grey legs
+				style: "tub",
+				basin: grimy(),
+				legs: {
+					material: { color: 0x7f7a72, shininess: 15 },
+					scuff: { kind: "scuffed", amount: 0.25 }
+				}
+			},
+			bathroom: {
+				style: "pedestal",
+				pedestal: {
+					texture: "/maps/one/white.jpg"
+				},
+				basin: {
+					texture: "/maps/one/white.jpg"
+				},
+				rim: {
+					texture: "/maps/one/white.jpg"
+				},
+				deck: {
+					texture: "/maps/one/white.jpg"
+				}
+			}
+		},
+		toilet: {
+			white: {
+				pedestal: {
+					texture: "/maps/one/white.jpg"
+				},
+				bowl: {
+					texture: "/maps/one/white.jpg"
+				},
+				seat: {
+					texture: "/maps/one/white.jpg"
+				},
+				lid: {
+					texture: "/maps/one/white.jpg"
+				},
+				tank: {
+					texture: "/maps/one/white.jpg"
+				},
+				tanklid: {
+					texture: "/maps/one/white.jpg"
+				}
+			}
+		},
+		microwave: {
+			white: {
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				},
+				door: {
+					texture: "/maps/one/white.jpg"
+				}
+			}
+		},
+		oven: { // (fuel: gas by default - see zero.core.Appliance.Oven)
+			white: {
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				},
+				door: {
+					texture: "/maps/one/white.jpg"
+				}
+			},
+			steel: {
+				cabinet: {
+					material: { color: 0xb4b8bc, shininess: 90 }
+				},
+				door: {
+					material: { color: 0xb4b8bc, shininess: 90 }
+				}
+			}
+		},
+		fridge: {
+			white: {
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				},
+				door: {
+					texture: "/maps/one/white.jpg"
+				},
+				freezer: {
+					texture: "/maps/one/white.jpg"
+				}
+			},
+			mini: { // under-counter size (~85cm tall at the counters' scale), one door, no freezer
+				width: 42,
+				height: 74,
+				depth: 44,
+				doorThickness: 3,
+				freezerHeight: 0,
+				lightIntensity: 0.08,
+				cabinet: {
+					texture: "/maps/one/white.jpg"
+				},
+				door: {
+					texture: "/maps/one/white.jpg"
+				}
+			}
+		},
+		fan: {
+			wood: {
+				blade: {
+					material: { color: 0x7a5230 }
+				},
+				motor: {
+					material: { color: 0x2a2a2a, shininess: 60 }
+				},
+				rod: {
+					material: { color: 0x2a2a2a, shininess: 60 }
+				},
+				canopy: {
+					material: { color: 0x2a2a2a, shininess: 60 }
+				}
+			}
+		},
+		elevator: {
+			spooky: {
+				stepper: "hard",
+				walltex: "/maps/one/bluefab.jpg",
+				floortex: "/maps/one/bunny_teeth.jpg",
+				light: {
+					invariance: 5,
+					intensity: 0.4
+				},
+				door: {
+					texture: "/maps/one/edoor.png",
+					material: {
+						transparent: true
+					}
+				},
+				floordoor: {
+					texture: "/maps/one/rusty.jpg"
+				}
+			}
+		},
+		gate: {
+			wood: {
+				width: 80,
+				height: 160,
+				door: {
+					texture: "/maps/one/woodoor.jpg"
+				}
+			},
+			metal: {
+				door: {
+					texture: "/maps/one/metaldoor.png"
+				}
+			},
+			chain: {
+				door: {
+					texture: "/maps/one/chainlink4.png",
+					receiveShadow: false,
+					castShadow: false,
+					material: {
+						transparent: true
+					}
+				}
+			}
+		},
+		computer: {
+			tablet: {
+				keyboard: false,
+				screenPos: [0, 0, 0],
+				screenDims: [14, 18],
+				parts: [{
+					name: "base",
+					position: [0, 0, -1],
+					boxGeometry: [16, 20, 1]
+				}]
+			},
+			lcd: {
+				keyboard: true,
+				screenPos: [0, 15, 12],
+				screenDims: [22, 16],
+				parts: [{
+					name: "base",
+					halfSphere: 8,
+					position: [0, -1, 0]
+				}, {
+					name: "stem",
+					coneGeometry: true,
+					position: [0, 10, 0],
+					scale: [5, 5, 2]
+				}, {
+					name: "ball",
+					sphereGeometry: 3,
+					position: [0, 15, 0]
+				}, {
+					name: "arm",
+					coneGeometry: true,
+					position: [0, 15, 5],
+					rotation: [-Math.PI / 2, 0, 0],
+					scale: [10, 5, 2]
+				}, {
+					name: "monitor",
+					boxGeometry: [24, 18, 3],
+					position: [0, 15, 10]
+				}]
+			},
+			tv: { // a flat screen on a pedestal stand (front faces +z, origin at the foot's bottom)
+				keyboard: false,
+				screenPos: [0, 26, 1.6],
+				screenDims: [62, 35],
+				parts: [{
+					name: "foot",
+					boxGeometry: [24, 1, 12],
+					position: [0, 0.5, 0]
+				}, {
+					name: "neck",
+					boxGeometry: [4, 7, 2],
+					position: [0, 4, -1]
+				}, {
+					name: "frame",
+					boxGeometry: [66, 39, 3],
+					position: [0, 26, 0]
+				}]
+			},
+			widescreen: { // a big flat screen (~55") - 104x60, on a wider pedestal. 63 tall overall: under
+				// an entcenterwide's bridge (78 over its console)
+				keyboard: false,
+				screenPos: [0, 33, 1.6],
+				screenDims: [100, 56],
+				parts: [{
+					name: "foot",
+					boxGeometry: [36, 1, 14],
+					position: [0, 0.5, 0]
+				}, {
+					name: "neck",
+					boxGeometry: [5, 6, 2],
+					position: [0, 3.5, -1]
+				}, {
+					name: "frame",
+					boxGeometry: [104, 60, 3],
+					position: [0, 33, 0]
+				}]
+			},
+			crt: {
+				keyboard: true,
+				screenPos: [0, 19, 11],
+				screenDims: [15, 15],
+				parts: [{
+					name: "base",
+					position: [0, 4, 0],
+					boxGeometry: [30, 10, 30]
+				}, {
+					name: "back",
+					halfSphere: 8,
+					position: [0, 19, 0],
+					rotation: [-Math.PI / 2, 0, 0]
+				}, {
+					name: "monitor",
+					position: [0, 19, 5],
+					boxGeometry: [20, 20, 12]
+				}]
+			}
 		}
-	},
-	computer: {
-		tablet: {
-			keyboard: false,
-			screenPos: [0, 0, 0],
-			screenDims: [14, 18],
-			parts: [{
-				name: "base",
-				position: [0, 0, -1],
-				boxGeometry: [16, 20, 1]
-			}]
-		},
-		lcd: {
-			keyboard: true,
-			screenPos: [0, 15, 12],
-			screenDims: [22, 16],
-			parts: [{
-				name: "base",
-				halfSphere: 8,
-				position: [0, -1, 0]
-			}, {
-				name: "stem",
-				coneGeometry: true,
-				position: [0, 10, 0],
-				scale: [5, 5, 2]
-			}, {
-				name: "ball",
-				sphereGeometry: 3,
-				position: [0, 15, 0]
-			}, {
-				name: "arm",
-				coneGeometry: true,
-				position: [0, 15, 5],
-				rotation: [-Math.PI / 2, 0, 0],
-				scale: [10, 5, 2]
-			}, {
-				name: "monitor",
-				boxGeometry: [24, 18, 3],
-				position: [0, 15, 10]
-			}]
-		},
-		tv: { // a flat screen on a pedestal stand (front faces +z, origin at the foot's bottom)
-			keyboard: false,
-			screenPos: [0, 26, 1.6],
-			screenDims: [62, 35],
-			parts: [{
-				name: "foot",
-				boxGeometry: [24, 1, 12],
-				position: [0, 0.5, 0]
-			}, {
-				name: "neck",
-				boxGeometry: [4, 7, 2],
-				position: [0, 4, -1]
-			}, {
-				name: "frame",
-				boxGeometry: [66, 39, 3],
-				position: [0, 26, 0]
-			}]
-		},
-		widescreen: { // a big flat screen (~55") - 104x60, on a wider pedestal. 63 tall overall: under
-			// an entcenterwide's bridge (78 over its console)
-			keyboard: false,
-			screenPos: [0, 33, 1.6],
-			screenDims: [100, 56],
-			parts: [{
-				name: "foot",
-				boxGeometry: [36, 1, 14],
-				position: [0, 0.5, 0]
-			}, {
-				name: "neck",
-				boxGeometry: [5, 6, 2],
-				position: [0, 3.5, -1]
-			}, {
-				name: "frame",
-				boxGeometry: [104, 60, 3],
-				position: [0, 33, 0]
-			}]
-		},
-		crt: {
-			keyboard: true,
-			screenPos: [0, 19, 11],
-			screenDims: [15, 15],
-			parts: [{
-				name: "base",
-				position: [0, 4, 0],
-				boxGeometry: [30, 10, 30]
-			}, {
-				name: "back",
-				halfSphere: 8,
-				position: [0, 19, 0],
-				rotation: [-Math.PI / 2, 0, 0]
-			}, {
-				name: "monitor",
-				position: [0, 19, 5],
-				boxGeometry: [20, 20, 12]
-			}]
-		}
-	}
-};
+	};
+})();
 
 zero.core.Appliance.templates = templates.one.appliance;

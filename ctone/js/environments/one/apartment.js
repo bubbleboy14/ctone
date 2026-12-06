@@ -2,7 +2,11 @@ environments.one.apartment = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,
 	shell: {
-		dimensions: [500, 600, 500]
+		dimensions: [500, 600, 500],
+		floor: { // the bottom (laundry) level's bare cement (y=-300)
+			texture: "/maps/one/cement.jpg",
+			repeat: [4, 4] // (~125 units a tile)
+		}
 	},
 	electrical: {
 		circuits: {
@@ -61,14 +65,14 @@ environments.one.apartment = {
 			washer: {
 				circuit: "building",
 				parts: [{
-					variety: "white",
+					variety: "dingy", // (the laundry room's seen better days - see templates.one.appliance)
 					position: [-200, -265, 0]
 				}]
 			},
 			dryer: {
 				circuit: "building",
 				parts: [{
-					variety: "white",
+					variety: "dingy",
 					position: [-110, -265, 0]
 				}]
 			},
@@ -119,7 +123,7 @@ environments.one.apartment = {
 		sink: {
 			parts: [{ // bottom level, back against the outer wall, in front of the washer and past
 				// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor
-				variety: "laundry",
+				variety: "utility", // (a grimy laundry tub)
 				position: [-225, -300, 190], // base (floor level), not center
 				rotation: [0, Math.PI / 2, 0]
 			}]
@@ -128,6 +132,8 @@ environments.one.apartment = {
 			parts: [{ // bottom level laundry table - against the front wall, beside the sink
 				variety: "table",
 				style: "white",
+				wear: "dingy",
+				scuff: "scuffed",
 				width: 90,
 				depth: 50,
 				legs: { length: 72, width: 3 },
@@ -136,6 +142,8 @@ environments.one.apartment = {
 				// facing into the room. (5 levels, 20 apart: 80 tall, no legs - center 40 up)
 				variety: "cabinet",
 				style: "white",
+				wear: "dingy",
+				scuff: "scuffed",
 				width: 90,
 				position: [234, -260, 190], // x: the wall (250) - half the depth (30) - 1
 				rotation: [0, -Math.PI / 2, 0]
@@ -163,6 +171,7 @@ environments.one.apartment = {
 			// side: x 160-250, behind the inner wall, which ends at z=50). a 2x2 pile of 40s, 3
 			// high, centered at x 185/225, z 50/90 (a pile's columns start a size back from it)
 			position: [225, -278, 90],
+			scuff: "scuffed", // (old boxes)
 			size: 40,
 			layers: 3
 		}]
