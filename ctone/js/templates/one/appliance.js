@@ -16,7 +16,7 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 			scuff: { kind: "dirty", amount: 0.35 }
 		});
 	};
-	return {
+	const tz = {
 		waterheater: {
 			rusty: {
 				tank: {
@@ -369,6 +369,18 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 			}
 		}
 	};
+	// (worn versions of others - the same, with a grimy look)
+	tz.fridge.miniworn = Object.assign({}, tz.fridge.mini, { // a lightly scuffed mini fridge
+		cabinet: grimy(),
+		door: grimy()
+	});
+	tz.computer.beige = Object.assign({}, tz.computer.crt, { // an old crt, its plastic yellowed and scuffed
+		casing: { // (see zero.core.Appliance.Computer.encase())
+			material: { color: 0xd9cfb6, shininess: 8, specular: 0x111111 },
+			scuff: { kind: "scuffed", amount: 0.4 }
+		}
+	});
+	return tz;
 })();
 
 zero.core.Appliance.templates = templates.one.appliance;

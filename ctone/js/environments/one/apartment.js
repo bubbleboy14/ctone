@@ -81,7 +81,7 @@ environments.one.apartment = {
 			fridge: {
 				circuit: "building",
 				parts: [{ // front left corner, against the left wall, door facing into the room
-					variety: "mini",
+					variety: "miniworn", // (lightly scuffed - see templates.one.appliance)
 					position: [-127, 208, -120], // center: floor + half its height (74)
 					rotation: [0, Math.PI / 2, 0]
 				}]
@@ -90,7 +90,7 @@ environments.one.apartment = {
 				circuit: "building",
 				parts: [{ // on top of the minifridge (top at y 245), facing the same way. 48 wide,
 					// so it overhangs the fridge's 42 a little on each side; back near the wall
-					variety: "white",
+					variety: "worn",
 					position: [-130, 259, -120], // center: the fridge top + half its height (28)
 					rotation: [0, Math.PI / 2, 0]
 				}]
@@ -98,7 +98,7 @@ environments.one.apartment = {
 			computer: {
 				circuit: "building",
 				parts: [{ // on the desk (its top's at y ~222), monitor facing the chair
-					variety: "lcd",
+					variety: "beige", // (an old crt, yellowed and scuffed)
 					position: [95, 223, -232]
 				}]
 			}
@@ -150,17 +150,23 @@ environments.one.apartment = {
 			}, { // top room: a cot along the back wall, on the left (165 long, 60 wide, 31 high)
 				variety: "cot",
 				style: "fabric",
+				wear: "dingy",
+				scuff: { kind: "dirty", amount: 0.5 }, // (a stained old mattress)
 				position: [-65, 186, -218], // center: floor (171) + half the height
 				rotation: [0, Math.PI / 2, 0] // (long along its z - turned along the wall, head to the left)
 			}, { // top room: a desk against the back wall, on the right (90x45, top at ~222)
 				variety: "desk",
 				style: "white",
+				wear: "dingy",
+				scuff: "worn",
 				width: 90,
 				depth: 45,
 				position: [95, 201, -226]
 			}, { // ... and a chair at it, facing the desk
 				variety: "chair",
 				style: "white",
+				wear: "dingy",
+				scuff: "worn",
 				position: [95, 206, -188],
 				rotation: [0, Math.PI, 0]
 			}]
