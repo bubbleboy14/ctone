@@ -44,6 +44,17 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 		nightstand: cabinetry,
 		dresser: cabinetry,
 		wardrobe: cabinetry,
+		utilityshelf: {
+			steel: { // galvanized-ish steel
+				texture: null,
+				material: { color: 0x9da2a8, shininess: 70, specular: 0x666666 }
+			},
+			black: black, // (black wire shelving)
+			wood: { // particleboard shelves on steel posts
+				texture: WOOD,
+				legs: { material: { color: 0x9da2a8, shininess: 70, specular: 0x666666 } }
+			}
+		},
 		bookshelf: {
 			wood: wood,
 			white: white,
