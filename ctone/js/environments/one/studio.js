@@ -69,7 +69,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				fridge: {
 					circuit: "building",
 					parts: [{ // kitchen alcove at the front end of the back counter, facing the galley
-						variety: "white",
+						variety: "worn", // (lightly scuffed - see templates.one.appliance)
 						position: [-317.5, -45, 25],
 						rotation: [0, P / 2, 0]
 					}]
@@ -91,7 +91,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				microwave: {
 					circuit: "building",
 					parts: [{ // back counter, near the fridge end, facing the galley
-						variety: "white",
+						variety: "worn",
 						position: [-330, -31, -45],
 						rotation: [0, P / 2, 0]
 					}]
@@ -149,13 +149,13 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					position: [-320, -130, -220], // base (floor level), not center
 					rotation: [0, P / 2, 0]
 				}, { // bathroom, back against its back wall, left of the door (clear of its swing)
-					variety: "bathroom",
+					variety: "grimy", // (a stained pedestal sink - see templates.one.appliance)
 					position: [160, -130, 110.6] // base (floor level), not center
 				}]
 			},
 			toilet: {
 				parts: [{ // bathroom, back against its side wall, beside the tub's foot
-					variety: "white",
+					variety: "grimy", // (stained)
 					position: [107.5, -130, 245], // base (floor level), not center
 					rotation: [0, P / 2, 0]
 				}]
@@ -169,7 +169,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			},
 			bathtub: {
 				parts: [{ // bathroom, back against the front wall (x 200-350), faucet end in the corner
-					variety: "white",
+					variety: "grimy", // (stained)
 					position: [275, -130, 265], // base (floor level), not center
 					rotation: [0, P, 0]
 				}]

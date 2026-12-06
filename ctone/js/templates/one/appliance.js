@@ -9,6 +9,13 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 			scuff: { kind: "scuffed", amount: 0.25 }
 		}, extra);
 	};
+	// ... and for a bathroom: light stains and rings (the dirty scuff kind), not scrapes
+	const stained = function() {
+		return grimy({
+			material: { color: 0xf0ebe0, shininess: 25, specular: 0x333333 },
+			scuff: { kind: "dirty", amount: 0.35 }
+		});
+	};
 	return {
 		waterheater: {
 			rusty: {
@@ -44,6 +51,9 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				basin: {
 					texture: "/maps/one/white.jpg"
 				}
+			},
+			grimy: { // (stained - see stained())
+				basin: stained()
 			}
 		},
 		sink: {
@@ -84,6 +94,13 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				deck: {
 					texture: "/maps/one/white.jpg"
 				}
+			},
+			grimy: { // a stained pedestal sink
+				style: "pedestal",
+				pedestal: stained(),
+				basin: stained(),
+				rim: stained(),
+				deck: stained()
 			}
 		},
 		toilet: {
@@ -106,6 +123,14 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				tanklid: {
 					texture: "/maps/one/white.jpg"
 				}
+			},
+			grimy: { // a stained toilet
+				pedestal: stained(),
+				bowl: stained(),
+				seat: stained(),
+				lid: stained(),
+				tank: stained(),
+				tanklid: stained()
 			}
 		},
 		microwave: {
@@ -116,6 +141,10 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				door: {
 					texture: "/maps/one/white.jpg"
 				}
+			},
+			worn: { // white, lightly scuffed (see grimy())
+				cabinet: grimy(),
+				door: grimy()
 			}
 		},
 		oven: { // (fuel: gas by default - see zero.core.Appliance.Oven)
@@ -147,6 +176,11 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				freezer: {
 					texture: "/maps/one/white.jpg"
 				}
+			},
+			worn: { // white, lightly scuffed (see grimy())
+				cabinet: grimy(),
+				door: grimy(),
+				freezer: grimy()
 			},
 			mini: { // under-counter size (~85cm tall at the counters' scale), one door, no freezer
 				width: 42,
