@@ -16,7 +16,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				variety: variety,
 				style: "white",
 				wear: "dingy", // (an unfancy studio - see templates.one.carpentry)
-				scuff: "scuffed", // (see zero.core.util.scuff())
+				scuff: "worn", // (lightly - see zero.core.util.scuff())
 				width: width,
 				doors: width >= 70 ? 2 : 1,
 				position: [x, y, z],
@@ -40,10 +40,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 		};
 	return {
 		texture: "/maps/one/yellowcloth.jpg",
-		scuff: "scuffed", // walls, ceiling, floors (see zero.core.util.scuff()) - an unfancy studio
+		scuff: "worn", // walls, ceiling, floors, lightly (see zero.core.util.scuff()) - an unfancy studio
 		shadows: true,
 		shell: {
-			dimensions: [700, 260, 600]
+			dimensions: [700, 260, 600],
+			floor: { // cheap wall-to-wall carpet (under the kitchen and bathroom tile, and the rug)
+				texture: "/maps/one/carpet.jpg",
+				repeat: [7, 6] // (~100 units a tile)
+			}
 		},
 		electrical: {
 			circuits: {
@@ -189,14 +193,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 						variety: "futon",
 						style: "metal", // (on a cheap black metal frame)
 						wear: "dingy",
-						scuff: "scuffed",
+						scuff: "worn",
 						position: [148, -90, -261.5] // z: the wall (-300) + half its depth (75) + 1
 					}, { // an entertainment center against the bathroom's back wall (z 75), right of its
 						// door (x 83-213), facing the futon. (an ensemble: position at floor level)
 						variety: "entcenter",
 						style: "black", // (cheap black laminate, gone dull)
 						wear: "dingy",
-						scuff: "scuffed",
+						scuff: "worn",
 						position: [148, -130, 54],
 						rotation: [0, P, 0]
 					}
