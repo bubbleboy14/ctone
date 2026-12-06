@@ -251,7 +251,7 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					piece("wardrobe", -200, 421.5, P),
 					// living - a couch facing the entertainment center (on the bedroom's front wall,
 					// x 315 to 525), a coffee table between, a bookshelf on the right wall
-					piece("couch", 420, 250, P, { style: "leather", wear: null }), // (dark leather - its own sheen - on walnut legs)
+					piece("couch", 420, 300, P, { style: "leather", wear: null }), // (dark leather - its own sheen - on walnut legs. ~120 clear of the coffee table, to walk between)
 					{
 						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
 						style: "walnut",
@@ -264,7 +264,7 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 150, -P2, { spacing: 35 })
+					piece("bookshelf", 539, 110, -P2, { spacing: 35 }) // (z 50 to 170 - clear of the couch, at 263)
 				]
 			}
 		},
