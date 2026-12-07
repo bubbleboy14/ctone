@@ -12,6 +12,9 @@
 // - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): tub, toilet,
 //   sink, mirror
 // - coat closet (front, x -250 to -150, z 330 to 450 - door): a wardrobe
+// - plants: a ficus (the living room's front right corner), leafy houseplants (the dining room's
+//   back right corner, by the entry), flowers on the dining and coffee tables
+// - a fish tank on a cabinet stand, on the living room's front wall; a fishbowl on a bedroom nightstand
 // lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
@@ -81,6 +84,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				position: axis == "x" ? [pos, -30, at] : [at, -30, pos],
 				rotation: [0, axis == "x" ? 0 : P2, 0]
 			};
+		},
+		// a potted plant (see zero.core.Flora.Planter) - its pot's bottom at y (default: the floor)
+		planter = function(plant, x, z, extra, y) {
+			return CT.merge(extra, {
+				plant: plant,
+				position: [x, y || FL, z],
+				rotation: [0, Math.random() * 2 * P, 0]
+			});
 		},
 		bulb = function(x, z, extra) {
 			return CT.merge(extra, {
@@ -211,6 +222,26 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					rotation: [0, P, 0]
 				}]
 			},
+			planter: {
+				parts: [
+					planter("ficus", 515, 415, { potRadius: 14, potHeight: 24, plantScale: 2.6 }), // living, front right corner
+					planter("houseplant", 115, -420, { pot: "ceramic", potRadius: 11, potHeight: 20, plantScale: 1.8 }), // dining, back right corner
+					planter("houseplant", -125, 290, { pot: "black", plantScale: 1.6 }), // living, by the entry (the coat closet's wall)
+					// (on the tables: the dining table's top at floor + 74 - legs 72, a 4 thick top; the coffee table's at floor + 40)
+					planter("flowerpot", 0, -280, { pot: "glazed", potRadius: 6, potHeight: 9, plantScale: 0.9 }, FL + 74),
+					planter("flowerpot", 400, 120, { pot: "ceramic", potRadius: 4.5, potHeight: 7, plantScale: 0.6 }, FL + 40)
+				]
+			},
+			aquarium: {
+				parts: [{ // living, on its stand (see carpentry: the cabinet, its top board's at floor + 61) on the front wall
+					position: [150, FL + 61, 427],
+					rotation: [0, P, 0]
+				}, { // bedroom - a fishbowl, a goldfish, on the nightstand by the door (its top's at
+					// floor + 54: 8 legs, a 44 body, a 2 thick top)
+					shape: "bowl",
+					position: [177, FL + 54, -105]
+				}]
+			},
 			mirror: {
 				parts: [{ // bathroom, over the sink (frame back flush w/ the wall, z=155)
 					width: 40,
@@ -269,7 +300,10 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 110, -P2, { spacing: 35 }) // (z 50 to 170 - clear of the couch, at 263)
+					piece("bookshelf", 539, 110, -P2, { spacing: 35 }), // (z 50 to 170 - clear of the couch, at 263)
+					// ... and the fish tank's stand, on the front wall (x 110 to 190): its top board's at floor + 61
+					// (3 levels 30 apart, from the floor - the top one's 2 thick)
+					piece("cabinet", 150, 427, P, { width: 80, depth: 36, levels: 3, spacing: 30, thickness: 2 })
 				]
 			}
 		},
