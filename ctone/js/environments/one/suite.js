@@ -5,7 +5,8 @@
 //   both, and an island
 // - dining (back middle, x -150 to 150): a table for four, a wide gilt mirror on the back wall
 // - bedroom (back right, x 150 to 550, z -450 to -50 - door on its front wall): a double bed
-//   (head to the left wall) between nightstands, a dresser (back wall), and a walk-in closet in its back
+//   (head to the left wall) between nightstands, a dresser (back wall), a desk (right wall - a banker's
+//   lamp on it, its own pull chain), and a walk-in closet in its back
 //   right corner (x 410 to 550, z -450 to -310 - door, wardrobe, shelves)
 // - living (front, x -150 to 550, z -50 to 450): a couch facing an entertainment center (tv) on
 //   the bedroom's front wall, a coffee table, a bookshelf
@@ -15,6 +16,7 @@
 // - plants: a ficus (the living room's front right corner), leafy houseplants (the dining room's
 //   back right corner, by the entry), flowers on the dining and coffee tables
 // - a fish tank on a cabinet stand, on the living room's front wall; a fishbowl on a bedroom nightstand
+//   (a table lamp on the other)
 // lights: a lamp per room - pendants (kitchen), a chandelier (dining), a drum shade (living), domes
 // (the rest) - only the living room's starts on; switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
@@ -103,6 +105,23 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				position: [x, 130 - ((extra && extra.drop) || 5), z],
 				rotation: [P, 0, 0]
 			});
+		},
+		// a standing lamp (see zero.core.Appliance.Bulb.lamps: desk - a banker's lamp, table) at (x, y, z),
+		// facing rot (0: +z): on the building circuit, no wall switch - its own pull chain (see
+		// Bulb.tug()) - starting off
+		standlamp = function(lamp, x, y, z, rot, extra) {
+			return CT.merge(extra, {
+				lamp: lamp,
+				ownCircuit: false,
+				off: true,
+				flickRate: 0,
+				intensity: 0.5,
+				distance: 300,
+				shadows: false, // (in its shade - nobody'd see them)
+				color: 0xffe8b0,
+				position: [x, y, z],
+				rotation: [0, rot, 0]
+			});
 		};
 	return {
 		texture: WALLTEX,
@@ -152,7 +171,12 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						// bedroom, bathroom (flickery), walk-in closet - frosted glass domes, close to the ceiling
 						bulb(280, -200, { lamp: "dome", drop: 8 }),
 						bulb(-400, 300, { flickRate: 2, invariance: 2, intensity: 0.4, lamp: "dome", radius: 10, drop: 7 }),
-						bulb(480, -380, { intensity: 0.3, lamp: "dome", radius: 9, drop: 7 })
+						bulb(480, -380, { intensity: 0.3, lamp: "dome", radius: 9, drop: 7 }),
+						// bedroom - a banker's lamp on the desk (its top's at floor + 73), at its back left, facing
+						// the chair; a table lamp (a blue glazed urn, a fabric shade) on the nightstand by the wall
+						// (its top's at floor + 54 - the other's got the fishbowl), dimmer
+						standlamp("desk", 530, FL + 73, -205, -P2),
+						standlamp("table", 177, FL + 54, -295, P2, { intensity: 0.4, distance: 250 })
 					]
 				},
 				fridge: {
@@ -299,6 +323,10 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					piece("nightstand", 177, -295, P2),
 					piece("nightstand", 177, -105, P2),
 					piece("dresser", 280, -426.5), // (on the back wall, x 230-330: between the left wall and the walk-in - facing in)
+					// ... a desk on the right wall (z -230 to -130 - clear of the walk-in's door), its top at
+					// floor + 73 (62 legs: the dining table's height), and a chair at it
+					piece("desk", 524, -180, -P2, { width: 100, depth: 50, legs: { length: 62, width: 3 } }),
+					piece("chair", 470, -180, P2),
 					// ... the walk-in closet: a wardrobe on its back wall, shelves on its right
 					piece("wardrobe", 480, -421.5),
 					piece("cabinet", 534, -362, -P2, { width: 60, depth: 30, levels: 5, spacing: 25 }),
