@@ -3,7 +3,7 @@
 // - kitchen (back left, x -550 to -150, z -450 to 50 - open to the rest): a counter run along the
 //   back wall (sink, gas range), another along the left (fridge, microwave), wall cupboards over
 //   both, and an island
-// - dining (back middle, x -150 to 150): a table for four
+// - dining (back middle, x -150 to 150): a table for four, a wide gilt mirror on the back wall
 // - bedroom (back right, x 150 to 550, z -450 to -50 - door on its front wall): a double bed
 //   (head to the left wall) between nightstands, a dresser (back wall), and a walk-in closet in its back
 //   right corner (x 410 to 550, z -450 to -310 - door, wardrobe, shelves)
@@ -247,6 +247,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					width: 40,
 					height: 60,
 					position: [-470, -11, 158.5]
+				}, { // dining, a wide gilt mirror on the back wall (the kitchen cupboards' wall - they end at
+					// x -155), centered over the table: its frame's back flush with the wall (z -450)
+					width: 140,
+					height: 70,
+					textureWidth: 1024,
+					textureHeight: 512, // (its 2:1 shape)
+					frame: { style: "ornate", border: 6 },
+					position: [0, 0, -446.5] // (the glass from y -35 to 35: ~1.1 to 1.9m up)
 				}]
 			},
 			carpentry: {
