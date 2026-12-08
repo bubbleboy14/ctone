@@ -16,7 +16,7 @@
 //   back right corner, by the entry), flowers on the dining and coffee tables
 // - a fish tank on a cabinet stand, on the living room's front wall; a fishbowl on a bedroom nightstand
 // lights: a lamp per room - pendants (kitchen), a chandelier (dining), a drum shade (living), domes
-// (the rest) - the bathroom's and the walk-in's start off; switches by the doors
+// (the rest) - only the living room's starts on; switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
 		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles and wears - see templates.one.carpentry)
@@ -126,14 +126,18 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					parts: [{ // living, on the coat closet's outer (right) wall, by the entry
 						position: [-144, -30, 390],
 						rotation: [0, P2, 0],
-						switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "bulb2" }]
+						switch: [{ circuit: "bulb2" }] // (the living room's - on)
 					}, { // bedroom, inside its front wall, right of the door
 						position: [280, -30, -56], // (between the door and the dresser)
 						rotation: [0, P, 0],
-						switch: [{ circuit: "bulb3" }, { circuit: "bulb5", off: true }]
+						switch: [{ circuit: "bulb3", off: true }, { circuit: "bulb5", off: true }]
 					}, { // bathroom, inside its back wall, left of the door
 						position: [-385, -30, 156],
 						switch: [{ circuit: "bulb4", off: true }]
+					}, { // kitchen and dining, on the back wall between them (the last counter ends at x -155,
+						// the dining mirror's frame starts at -84), facing in
+						position: [-120, -30, -449],
+						switch: [{ circuit: "bulb0", off: true }, { circuit: "bulb1", off: true }]
 					}]
 				},
 				bulb: {
