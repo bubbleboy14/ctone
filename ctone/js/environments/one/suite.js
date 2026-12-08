@@ -15,7 +15,8 @@
 // - plants: a ficus (the living room's front right corner), leafy houseplants (the dining room's
 //   back right corner, by the entry), flowers on the dining and coffee tables
 // - a fish tank on a cabinet stand, on the living room's front wall; a fishbowl on a bedroom nightstand
-// lights: a bulb per room (the bathroom's and the walk-in's start off), switches by the doors
+// lights: a lamp per room - pendants (kitchen), a chandelier (dining), a drum shade (living), domes
+// (the rest) - the bathroom's and the walk-in's start off; switches by the doors
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
 		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles and wears - see templates.one.carpentry)
@@ -93,11 +94,13 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				rotation: [0, Math.random() * 2 * P, 0]
 			});
 		},
+		// a ceiling light - a lamp (see zero.core.Appliance.Bulb.lamps: chandelier, pendant, drum,
+		// dome) hanging drop below the ceiling (y 130)
 		bulb = function(x, z, extra) {
 			return CT.merge(extra, {
 				invariance: 4,
 				intensity: 0.6,
-				position: [x, 125, z],
+				position: [x, 130 - ((extra && extra.drop) || 5), z],
 				rotation: [P, 0, 0]
 			});
 		};
@@ -136,12 +139,16 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				bulb: {
 					circuit: "building",
 					parts: [
-						bulb(-350, -200), // kitchen
-						bulb(0, -275), // dining
-						bulb(200, 200, { distance: 800 }), // living (the biggest)
-						bulb(280, -200), // bedroom
-						bulb(-400, 300, { flickRate: 2, invariance: 2, intensity: 0.4 }), // bathroom
-						bulb(480, -380, { intensity: 0.3 }) // walk-in closet
+						// kitchen - three brass pendants over the island (its top's at floor + 90: ~95 under them)
+						bulb(-350, -130, { lamp: "pendant", count: 3, spacing: 38, drop: 70 }),
+						// dining - a gilt chandelier over the table (~80 over its top)
+						bulb(0, -280, { lamp: "chandelier", drop: 85 }),
+						// living (the biggest) - a wide drum shade
+						bulb(200, 200, { distance: 800, lamp: "drum", drop: 30 }),
+						// bedroom, bathroom (flickery), walk-in closet - frosted glass domes, close to the ceiling
+						bulb(280, -200, { lamp: "dome", drop: 8 }),
+						bulb(-400, 300, { flickRate: 2, invariance: 2, intensity: 0.4, lamp: "dome", radius: 10, drop: 7 }),
+						bulb(480, -380, { intensity: 0.3, lamp: "dome", radius: 9, drop: 7 })
 					]
 				},
 				fridge: {
