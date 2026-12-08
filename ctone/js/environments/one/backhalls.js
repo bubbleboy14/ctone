@@ -1,3 +1,8 @@
+// backhalls - a tall, narrow back hall (120 wide, 800 deep): three levels (the bottom, floor y -250;
+// rug platforms at y -85 and 85 - their tops at -80 and 90) and a spooky elevator at the back (z -340)
+// between them. everything's on the subscape circuit (under building). the upper two levels' lights
+// come on when you step onto them (see the obstacles' onupon), then go out (timeout) - like the
+// apartment's; the bottom's on a switch by the elevator (starting off). a metal gate up top
 environments.one.backhalls = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,
@@ -7,15 +12,18 @@ environments.one.backhalls = {
 	electrical: {
 		circuits: {
 			default: {
-				building: {}
+				building: {
+					subscape: {}
+				}
 			}
 		},
 		appliances: {
 			panel: {
-				parts: [{
-					position: [0, -150, 400],
-					rotation: [0, Math.PI, 0],
-					switch: [{ circuit: "bulb0" }, { circuit: "bulb1" }, { circuit: "bulb2" }]
+				circuit: "subscape",
+				parts: [{ // bottom level, on the left wall across from the elevator's button
+					position: [-60, -170, -200],
+					rotation: [0, Math.PI / 2, 0],
+					switch: [{ circuit: "bulb2", off: true }] // (the bottom's light - starts off)
 				}, {
 					position: [60, -170, -200],
 					rotation: [0, -Math.PI / 2, 0],
@@ -31,35 +39,40 @@ environments.one.backhalls = {
 				}]
 			},
 			gate: {
-				parts: [{
+				circuit: "subscape",
+				parts: [{ // the top level (its rug's top at y 90: the gate's center 80 over it)
 					variety: "metal",
 					width: 120,
 					height: 160,
-					position: [0, -170, 300],
+					position: [0, 170, 300],
 					rotation: [0, Math.PI, 0]
 				}]
 			},
 			elevator: {
 				parts: [{
 					variety: "spooky",
-					circuit: "building",
+					circuit: "subscape",
 					position: [0, 0, -340]
 				}]
 			},
 			bulb: {
-				circuit: "building",
-				parts: [{
+				circuit: "subscape",
+				parts: [{ // top level - on when you step onto it (see obstacle1's onupon), off 10s later
+					delay: 1000,
+					timeout: 10,
 					invariance: 6,
 					intensity: 0.6,
 					position: [0, 245, 50],
 					rotation: [Math.PI, 0, 0]
-				}, {
+				}, { // middle level - the same (obstacle0)
+					delay: 1000,
+					timeout: 10,
 					flickRate: 3,
 					invariance: 4,
 					intensity: 0.6,
 					position: [0, 75, 50],
 					rotation: [Math.PI, 0, 0]
-				}, {
+				}, { // bottom level - on its switch (the panel by the elevator)
 					flickRate: 2,
 					invariance: 2,
 					intensity: 0.2,
@@ -72,12 +85,14 @@ environments.one.backhalls = {
 	obstacle: {
 		stepper: "rug",
 		texture: "/maps/one/rug4.jpg",
-		parts: [{
+		parts: [{ // the middle level
 			position: [0, -85, 60],
-			dimensions: [120, 10, 680]
-		}, {
+			dimensions: [120, 10, 680],
+			onupon: { circuit: "bulb1" } // (its light - see Thing.onupon())
+		}, { // the top level
 			position: [0, 85, 60],
-			dimensions: [120, 10, 680]
+			dimensions: [120, 10, 680],
+			onupon: { circuit: "bulb0" }
 		}]
 	}
 };
