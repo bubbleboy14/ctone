@@ -1,0 +1,36 @@
+// building - the first world: zones (one per environment) and the doors (portals) between them -
+// imported by vu.build.world (the zone builder's "import world"): it makes the zones its importer
+// doesn't have yet, adds each door (and syncs it with this, if it's changed), and links them up.
+// directions: north is -z (the way the camera faces as a page loads), east +x. walls (see
+// zero.core.Thing.wallStick()): 0 north, 1 east, 2 south, 3 west.
+// links: two-way doors - a and b: each end's zone (by its id in zones) and spot on a wall (wall,
+// position - its center), over door's defaults (a flat portal: planeGeometry [w, h], texture)
+worlds.one.building = {
+	name: "building",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio",
+	zones: {
+		apartment: { environment: "one.apartment", name: "apartment" },
+		suite: { environment: "one.suite", name: "suite" },
+		studio: { environment: "one.studio", name: "studio" }
+	},
+	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
+		planeGeometry: [70, 170],
+		texture: "/maps/one/woodoor.jpg"
+	},
+	links: [{
+		name: "apartment-suite",
+		// the apartment's 3rd floor (the elevator's top landing): the east hallway's north end (the
+		// hallway: x 160 to 250, its floor's top at y 75)
+		a: { zone: "apartment", wall: 0, position: [205, 160, -249] },
+		// the suite's living room: the south wall's east side (between the fish tank, x 110-190, and
+		// the ficus in the corner - left of the couch, behind it; floor y -130)
+		b: { zone: "suite", wall: 2, position: [300, -45, 449] }
+	}, {
+		name: "apartment-studio",
+		// the apartment's 2nd floor: the west hallway's north end (x -250 to -160, its top at y -125)
+		a: { zone: "apartment", wall: 0, position: [-205, -40, -249] },
+		// the studio: the south wall's west side (past the kitchen's galley, which ends at z 80;
+		// floor y -130)
+		b: { zone: "studio", wall: 2, position: [-230, -45, 299] }
+	}]
+};
