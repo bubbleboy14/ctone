@@ -5,8 +5,8 @@
 //   space by a built-in peninsula attached to the back (-z) wall
 // - bathroom: walled off in the front-right (+x, +z) corner (x 75-350, z 85-300), wood
 //   door facing the room; tub along the front wall, toilet + sink along the other walls
-// - fridge in the alcove at the front end of the back counter (z -10 to 60); a gas range
-//   at the wall end of the peninsula
+// - fridge in the alcove at the front end of the back counter (z -10 to 60); an electric
+//   (coil) range at the wall end of the peninsula
 // - living: a futon against the back wall, facing an entertainment center (tv) against the
 //   bathroom's back wall, right of its door
 environments.one.studio = (function() { // (scoped so the helpers below aren't globals)
@@ -78,10 +78,11 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 				},
 				oven: {
 					circuit: "building",
-					parts: [{ // a gas range, in place of the peninsula's first section (by the back
+					parts: [{ // an electric (coil) range, in place of the peninsula's first section (by the back
 						// wall), facing the galley - 80 body + 5 cooktop, its top lined up with the
 						// peninsula's (3 in front, 20 behind, over the main space side)
 						variety: "worn", // (dulled, lightly scuffed steel - see templates.one.appliance)
+						fuel: "electric",
 						width: 80,
 						topThickness: 5,
 						topOverhang: 3,
