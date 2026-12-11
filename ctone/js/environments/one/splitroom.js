@@ -116,7 +116,7 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				]
 			}
 		},
-		clutter: { // (presets - see zero.base.clutter: piles land on the room's floor, so bottom only)
+		clutter: { // (presets - see zero.base.clutter: piles land on whatever's solid under them)
 			parts: [{ // cardboard boxes, against the south wall
 				variety: "boxes",
 				position: [60, BOT + 80, 340] // (dropped from a little over the floor)
@@ -124,6 +124,10 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				variety: "boxes",
 				position: [-230, BOT + 80, -340],
 				size: 30
+			}, { // middle level: rubble, knocked out of the hole in the north wall (to the basement - see
+				// the building world: x -120), heaped in front of it
+				variety: "rubble",
+				position: [-120, MID + 30, -355]
 			}]
 		},
 		obstacle: {
