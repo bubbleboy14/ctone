@@ -8,7 +8,7 @@
 // two flights of concrete steps (rise 160 each: 10 steps of 16, 200 long), through stairwells
 // cut in the slabs, both in the north part: bottom -> middle (east wall) -> top (west wall).
 // the small south room has no way in (yet). (north is -z, east +x.) each of the four spaces has
-// a bare bulb and a switch
+// a bare bulb and a switch - all off to start, except the small south room's
 environments.one.splitroom = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
 		BOT = -240, MID = -80, TOP = 80, // (each level's floor - the slabs' tops)
@@ -35,12 +35,12 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				rotation: [P, 0, 0]
 			});
 		},
-		swatch = function(floor, east, z, circuit, extra) { // a light switch on the east or west wall
-			return CT.merge(extra, {
+		swatch = function(floor, east, z, circuit, off) { // a light switch on the east or west wall
+			return { // (off: it starts off - the switch's own opt, not the panel's)
 				position: [east ? 300 : -300, floor + 80, z],
 				rotation: [0, east ? -P2 : P2, 0],
-				switch: [{ circuit: circuit }]
-			});
+				switch: [{ circuit: circuit, off: !!off }]
+			};
 		},
 		shelf = function(floor, east, z, style, extra) { // a utility shelf (130 tall) on a side wall
 			return CT.merge(extra, {
@@ -72,14 +72,15 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 			appliances: {
 				panel: {
 					parts: [
-						swatch(BOT, false, 120, "bulb0"), // bottom: west wall
-						{ // middle-south: on the south wall (facing north)
+						swatch(BOT, false, 120, "bulb0", true), // bottom: west wall (starts off)
+						{ // middle-south: on the south wall (facing north) - the only light on to start with (the
+							// building world's door from the apartment is in here)
 							position: [-150, MID + 80, 400],
 							rotation: [0, P, 0],
 							switch: [{ circuit: "bulb1" }]
 						},
-						swatch(MID, true, -120, "bulb2", { off: true }), // middle-north: east wall, by the top of the flight up from the bottom (starts off)
-						swatch(TOP, false, -120, "bulb3") // top: west wall, by the top of the flight up from the middle
+						swatch(MID, true, -120, "bulb2", true), // middle-north: east wall, by the top of the flight up from the bottom (starts off)
+						swatch(TOP, false, -120, "bulb3", true) // top: west wall, by the top of the flight up from the middle (starts off)
 					]
 				},
 				bulb: {
