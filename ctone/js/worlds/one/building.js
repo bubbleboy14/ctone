@@ -8,12 +8,13 @@
 // planeGeometry [w, h], texture)
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
 		studio: { environment: "one.studio", name: "studio" },
-		splitroom: { environment: "one.splitroom", name: "splitroom" }
+		splitroom: { environment: "one.splitroom", name: "splitroom" },
+		backhalls: { environment: "one.backhalls", name: "backhalls" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -45,5 +46,30 @@ worlds.one.building = {
 		// wall's east side. only 150 of headroom there (floor y -80, the top slab's underside at
 		// 70), so a shorter door
 		b: { zone: "splitroom", wall: 2, position: [130, -10, 399], opts: { planeGeometry: [60, 140] } }
+	}, {
+		name: "splitroom-backhalls",
+		// the splitroom's middle level: the small south room's west wall (z 210 to 400 - its
+		// headroom: 150, as above)
+		a: { zone: "splitroom", wall: 3, position: [-299, -10, 305], opts: { planeGeometry: [60, 140] } },
+		// the backhalls' top level (its floor's top at y 90, the ceiling at 250: 160 of headroom):
+		// the east wall's south end, past the metal gate (z 180)
+		b: { zone: "backhalls", wall: 1, position: [59, 165, 330], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "splitroom-backhalls-lower",
+		// the same spots, a level down: the splitroom's bottom level (floor y -240, the middle
+		// slab's underside at -90: 150 of headroom)...
+		a: { zone: "splitroom", wall: 3, position: [-299, -170, 305], opts: { planeGeometry: [60, 140] } },
+		// ... and the backhalls' middle level (its floor's top at y -80, the top level's underside
+		// at 80: 160 of headroom)
+		b: { zone: "backhalls", wall: 1, position: [59, -5, 330], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "apartment-splitroom-upper",
+		// the same spots as apartment-splitroom, a level up on the apartment's end: its 2nd floor
+		// (the first above the laundry room): the east hallway's north end (its top at y -125;
+		// mirroring the studio's door, on the west hallway)...
+		a: { zone: "apartment", wall: 0, position: [205, -40, -249] },
+		// ... and the splitroom's top level (floor y 80, the ceiling at 240: 160 of headroom): the
+		// south wall's east side
+		b: { zone: "splitroom", wall: 2, position: [130, 155, 399], opts: { planeGeometry: [70, 150] } }
 	}]
 };

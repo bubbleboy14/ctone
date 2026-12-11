@@ -2,7 +2,8 @@
 // rug platforms at y -85 and 85 - their tops at -80 and 90) and a spooky elevator at the back (z -340)
 // between them. everything's on the subscape circuit (under building). the upper two levels' lights
 // come on when you step onto them (see the obstacles' onupon), then go out (timeout) - like the
-// apartment's; the bottom's on a switch by the elevator (starting off). a metal gate up top
+// apartment's; the bottom's on a switch by the elevator (starting off). a metal gate up top, near
+// the south end (past it, on the east wall, the building world's door to the splitroom)
 environments.one.backhalls = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,
@@ -40,11 +41,12 @@ environments.one.backhalls = {
 			},
 			gate: {
 				circuit: "subscape",
-				parts: [{ // the top level (its rug's top at y 90: the gate's center 80 over it)
+				parts: [{ // the top level (its rug's top at y 90: the gate's center 80 over it), in
+					// from the south end - past it, the door to the splitroom (see the building world)
 					variety: "metal",
 					width: 120,
 					height: 160,
-					position: [0, 170, 300],
+					position: [0, 170, 180],
 					rotation: [0, Math.PI, 0]
 				}]
 			},

@@ -17,7 +17,7 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 		},
 		// a flight of 10 steps rising 160 from floor - x along a wall, z its center. it climbs
 		// toward north (-z) - or, with south, toward south (+z) - its top step meeting the
-		// stairwell's edge (z -150)
+		// stairwell's edge (z -120)
 		flight = function(floor, x, z, south) {
 			return {
 				steps: 10,
@@ -79,8 +79,8 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 							rotation: [0, P, 0],
 							switch: [{ circuit: "bulb1" }]
 						},
-						swatch(MID, true, -120, "bulb2", true), // middle-north: east wall, by the top of the flight up from the bottom (starts off)
-						swatch(TOP, false, -120, "bulb3", true) // top: west wall, by the top of the flight up from the middle (starts off)
+						swatch(MID, true, -90, "bulb2", true), // middle-north: east wall, by the top of the flight up from the bottom (starts off)
+						swatch(TOP, false, -90, "bulb3", true) // top: west wall, by the top of the flight up from the middle (starts off)
 					]
 				},
 				bulb: {
@@ -129,13 +129,13 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 		obstacle: {
 			texture: "/maps/one/cement.jpg",
 			parts: [
-				// middle slab (top y=-80) - its stairwell: northeast (x 200 to 300, z -400 to -150:
+				// middle slab (top y=-80) - its stairwell: northeast (x 200 to 300, z -400 to -120:
 				// the bottom -> middle flight)
-				slab(MID, 0, 125, 600, 550),
-				slab(MID, -50, -275, 500, 250),
+				slab(MID, 0, 140, 600, 520),
+				slab(MID, -50, -260, 500, 280),
 				// top slab (top y=80) - its stairwell: northwest (x -300 to -200: middle -> top)
-				slab(TOP, 0, 125, 600, 550),
-				slab(TOP, 50, -275, 500, 250),
+				slab(TOP, 0, 140, 600, 520),
+				slab(TOP, 50, -260, 500, 280),
 				{ // the brick wall: the middle level's full width, from its slab up to the top
 					// slab's underside (y -80 to 70), along z=200
 					texture: "/maps/one/brick.jpg",
@@ -149,8 +149,8 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 		stairs: {
 			texture: "/maps/one/cement.jpg",
 			parts: [
-				flight(BOT, 250, -250, true), // bottom -> middle: east, climbing south, z -350 to -150
-				flight(MID, -250, -250, true) // middle -> top: west, climbing south
+				flight(BOT, 250, -220, true), // bottom -> middle: east, climbing south, z -320 to -120
+				flight(MID, -250, -220, true) // middle -> top: west, climbing south
 			]
 		}
 	};
