@@ -4,14 +4,16 @@
 // directions: north is -z (the way the camera faces as a page loads), east +x. walls (see
 // zero.core.Thing.wallStick()): 0 north, 1 east, 2 south, 3 west.
 // links: two-way doors - a and b: each end's zone (by its id in zones) and spot on a wall (wall,
-// position - its center), over door's defaults (a flat portal: planeGeometry [w, h], texture)
+// position - its center; opts - eg a smaller planeGeometry), over door's defaults (a flat portal:
+// planeGeometry [w, h], texture)
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
-		studio: { environment: "one.studio", name: "studio" }
+		studio: { environment: "one.studio", name: "studio" },
+		splitroom: { environment: "one.splitroom", name: "splitroom" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -32,5 +34,16 @@ worlds.one.building = {
 		// the studio: the south wall's west side (past the kitchen's galley, which ends at z 80;
 		// floor y -130)
 		b: { zone: "studio", wall: 2, position: [-230, -45, 299] }
+	}, {
+		name: "apartment-splitroom",
+		// the apartment's laundry room (bottom level): the north end of its east side passage (x 160
+		// to 250, behind the inner wall - its mouth blocked by boxes), under the 2nd floor's east
+		// hallway (its underside at y -135: 165 of headroom over the floor, y -300), so a little
+		// shorter door
+		a: { zone: "apartment", wall: 0, position: [205, -220, -249], opts: { planeGeometry: [70, 160] } },
+		// the splitroom's middle level: the small south room (behind the brick wall), the south
+		// wall's east side. only 150 of headroom there (floor y -80, the top slab's underside at
+		// 70), so a shorter door
+		b: { zone: "splitroom", wall: 2, position: [130, -10, 399], opts: { planeGeometry: [60, 140] } }
 	}]
 };
