@@ -6,15 +6,22 @@
 // links: two-way doors - a and b: each end's zone (by its id in zones) and spot on a wall (wall,
 // position - its center; opts - eg a smaller planeGeometry), over door's defaults (a flat portal:
 // planeGeometry [w, h], texture)
+(function() {
+const hole = { // a hole in the wall (a cracked-plaster edge around it - transparent beyond that)
+	planeGeometry: [90, 90],
+	texture: "/maps/one/hole.png",
+	material: { transparent: true, color: 0xb8b5ae } // (tinted to the cement walls)
+};
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a hole in the wall, the basement, which has a back door to the backhalls",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
 		studio: { environment: "one.studio", name: "studio" },
 		splitroom: { environment: "one.splitroom", name: "splitroom" },
-		backhalls: { environment: "one.backhalls", name: "backhalls" }
+		backhalls: { environment: "one.backhalls", name: "backhalls" },
+		basement: { environment: "one.basement", name: "basement" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -71,5 +78,23 @@ worlds.one.building = {
 		// ... and the splitroom's top level (floor y 80, the ceiling at 240: 160 of headroom): the
 		// south wall's east side
 		b: { zone: "splitroom", wall: 2, position: [130, 155, 399], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "basement-splitroom",
+		// not a door - a hole knocked in the wall (90 across: its dark middle ~45), low down
+		// the basement's south wall, in the front utility area: west of the boxes by the water
+		// heater (floor y -80)...
+		a: { zone: "basement", wall: 2, position: [-155, -35, 399], opts: hole },
+		// ... and the splitroom's middle level (floor y -80): the north wall's west side (just
+		// east of the foot of the flight up to the top)
+		b: { zone: "splitroom", wall: 0, position: [-120, -35, -399], opts: hole }
+	}, {
+		name: "basement-backhalls",
+		// the basement (floor y -80, ceiling 80: 160 of headroom): the west wall's north part,
+		// between the light switch (z -200) and the workbench (z -120 to 0)...
+		a: { zone: "basement", wall: 3, position: [-199, -10, -155], opts: { planeGeometry: [60, 140] } },
+		// ... and the backhalls' top level (floor y 90, ceiling 250): the east wall's north part,
+		// just south of the elevator's call button (z -200)
+		b: { zone: "backhalls", wall: 1, position: [59, 165, -110], opts: { planeGeometry: [70, 150] } }
 	}]
 };
+})();
