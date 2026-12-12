@@ -74,18 +74,24 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 					}]
 				},
 				bulb: {
-					parts: [{ // a caged bulb, hanging low-ish, mid-room (see the switch by the door)
+					parts: [{ // a caged bulb, hanging on a conduit, mid-room (see the switch by the door)
 						circuit: "machines",
+						lamp: "cage", // (see zero.core.Appliance.Bulb.lamps)
+						drop: 30, // (its conduit - up to the ceiling)
 						invariance: 3,
 						intensity: 0.4,
-						position: [0, CEIL - 4, 0],
+						position: [0, CEIL - 30, 0],
 						rotation: [P, 0, 0]
-					}, { // the emergency light, over the door - red (dead till the generator runs)
+					}, { // the emergency light, over the door - red, caged (dead till the generator runs)
 						circuit: "emergency",
+						lamp: "cage",
+						drop: 12,
+						radius: 4,
+						glow: 0xff3a20,
 						flickRate: 0,
 						intensity: 0.35,
 						color: 0xff2a1a,
-						position: [235, CEIL - 10, 100],
+						position: [235, CEIL - 12, 100],
 						rotation: [P, 0, 0]
 					}]
 				}
