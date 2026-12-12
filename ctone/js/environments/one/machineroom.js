@@ -55,6 +55,9 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 					parts: [{
 						on: true,
 						flue: 90, // (its top: y 30 - up to the ceiling)
+						// its puddle (see zero.core.Appliance.Leaker): big already - 90 out from its center (the
+						// tank's 45 - a 1-scale one, 30, is all under it) - for mopping (see zero.base.items.mop)
+						puddle: { halfSphere: 30, scale: [3, 0.05, 3] },
 						pipeLength: 26, // (back to the north wall)
 						position: [-120, FL + 75, -128]
 					}]
@@ -99,10 +102,12 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 		},
 		fixtures: { // unpowered built-ins (no circuit)
 			carpentry: {
-				parts: [{ // a steel shelf on the south wall (130 tall: center = floor + 65)
+				parts: [{ // a steel shelf on the south wall (130 tall: center = floor + 65) - a mop
+					// leaning on it (take it: peruse - see zero.core.Tool)
 					variety: "utilityshelf",
 					style: "steel",
 					scuff: "scuffed",
+					items: [{ thing: "Tool", kind: "tool", name: "mop" }],
 					position: [-40, FL + 65, 179],
 					rotation: [0, P, 0]
 				}, { // ... and a beat-up workbench beside it (72 tall: center = floor + 36)
