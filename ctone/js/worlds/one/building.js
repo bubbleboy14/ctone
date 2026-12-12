@@ -14,14 +14,15 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a hole in the wall, the basement, which has a back door to the backhalls",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a hole in the wall, the basement, which has a back door to the backhalls - where, behind the gate up top, is the machine room",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
 		studio: { environment: "one.studio", name: "studio" },
 		splitroom: { environment: "one.splitroom", name: "splitroom" },
 		backhalls: { environment: "one.backhalls", name: "backhalls" },
-		basement: { environment: "one.basement", name: "basement" }
+		basement: { environment: "one.basement", name: "basement" },
+		machineroom: { environment: "one.machineroom", name: "machineroom" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -95,6 +96,13 @@ worlds.one.building = {
 		// ... and the backhalls' top level (floor y 90, ceiling 250): the east wall's north part,
 		// just south of the elevator's call button (z -200)
 		b: { zone: "backhalls", wall: 1, position: [59, 165, -110], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-machineroom",
+		// the backhalls' top level: the west wall's south end, past the metal gate (z 180) - across
+		// from the door to the splitroom (160 of headroom)...
+		a: { zone: "backhalls", wall: 3, position: [-59, 165, 330], opts: { planeGeometry: [70, 150] } },
+		// ... and the machine room's east wall, south side (floor y -120)
+		b: { zone: "machineroom", wall: 1, position: [249, -35, 100] }
 	}]
 };
 })();
