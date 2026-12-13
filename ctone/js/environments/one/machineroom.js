@@ -54,6 +54,7 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 					circuit: "machines",
 					parts: [{
 						on: true,
+						shorted: true, // (on the fritz - for now: fix it with the screwdriver - see zero.core.Appliance.short())
 						flue: 90, // (its top: y 30 - up to the ceiling)
 						// its puddle (see zero.core.Appliance.Leaker): big already - 90 out from its center (the
 						// tank's 45 - a 1-scale one, 30, is all under it) - for mopping (see zero.base.items.mop)
@@ -103,13 +104,16 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 		fixtures: { // unpowered built-ins (no circuit)
 			carpentry: {
 				parts: [{ // a steel shelf on the south wall (130 tall: center = floor + 65) - a mop
-					// leaning on it, a wrench on its middle shelf (take them: peruse - see zero.core.Tool)
+					// leaning on it, a wrench and a screwdriver on its middle shelf (take them: peruse - see zero.core.Tool)
 					variety: "utilityshelf",
 					style: "steel",
 					scuff: "scuffed",
 					items: [{ thing: "Tool", kind: "tool", name: "mop" }, {
 						thing: "Tool", kind: "tool", name: "wrench",
 						position: [-20, 7, 0] // (the middle board's top: 6, ~75 up)
+					}, {
+						thing: "Tool", kind: "tool", name: "screwdriver",
+						position: [-5, 7.7, 0]
 					}],
 					position: [-40, FL + 65, 179],
 					rotation: [0, P, 0]
