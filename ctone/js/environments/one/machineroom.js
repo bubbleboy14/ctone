@@ -103,11 +103,14 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 		fixtures: { // unpowered built-ins (no circuit)
 			carpentry: {
 				parts: [{ // a steel shelf on the south wall (130 tall: center = floor + 65) - a mop
-					// leaning on it (take it: peruse - see zero.core.Tool)
+					// leaning on it, a wrench on its middle shelf (take them: peruse - see zero.core.Tool)
 					variety: "utilityshelf",
 					style: "steel",
 					scuff: "scuffed",
-					items: [{ thing: "Tool", kind: "tool", name: "mop" }],
+					items: [{ thing: "Tool", kind: "tool", name: "mop" }, {
+						thing: "Tool", kind: "tool", name: "wrench",
+						position: [-20, 7, 0] // (the middle board's top: 6, ~75 up)
+					}],
 					position: [-40, FL + 65, 179],
 					rotation: [0, P, 0]
 				}, { // ... and a beat-up workbench beside it (72 tall: center = floor + 36)
