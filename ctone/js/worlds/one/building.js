@@ -4,8 +4,8 @@
 // directions: north is -z (the way the camera faces as a page loads), east +x. walls (see
 // zero.core.Thing.wallStick()): 0 north, 1 east, 2 south, 3 west.
 // links: two-way doors - a and b: each end's zone (by its id in zones) and spot on a wall (wall,
-// position - its center; opts - eg a smaller planeGeometry), over door's defaults (a flat portal:
-// planeGeometry [w, h], texture)
+// position - its center; opts - eg a smaller planeGeometry, or block: boarded up - see
+// zero.core.Boards), over door's defaults (a flat portal: planeGeometry [w, h], texture)
 (function() {
 const hole = { // a hole in the wall (a cracked-plaster edge around it - transparent beyond that)
 	planeGeometry: [90, 90],
@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a hole in the wall, the basement, which has a back door to the backhalls - where, behind the gate up top, is the machine room",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls - where, behind the gate up top, is the machine room",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -83,11 +83,17 @@ worlds.one.building = {
 		name: "basement-splitroom",
 		// not a door - a hole knocked in the wall (90 across: its dark middle ~45), low down
 		// the basement's south wall, in the front utility area: west of the boxes by the water
-		// heater (floor y -80)...
-		a: { zone: "basement", wall: 2, position: [-155, -35, 399], opts: hole },
+		// heater (floor y -80) - boarded up (from this side: knock them off with a hammer - eg the
+		// one in the front cage - see zero.core.Boards)...
+		a: { zone: "basement", wall: 2, position: [-155, -35, 399], opts: Object.assign({
+			block: { variety: "boards", width: 72, height: 62 }
+		}, hole) },
 		// ... and the splitroom's middle level (floor y -80): the north wall's west side (just
-		// east of the foot of the flight up to the top)
-		b: { zone: "splitroom", wall: 0, position: [-120, -35, -399], opts: hole }
+		// east of the foot of the flight up to the top) - the boards' backs, through the hole
+		// (they're the same boards: knocked off over there, they're gone here too)
+		b: { zone: "splitroom", wall: 0, position: [-120, -35, -399], opts: Object.assign({
+			block: { variety: "boards", width: 72, height: 62, back: true }
+		}, hole) }
 	}, {
 		name: "basement-backhalls",
 		// the basement (floor y -80, ceiling 80: 160 of headroom): the west wall's north part,

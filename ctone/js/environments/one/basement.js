@@ -105,10 +105,15 @@ environments.one.basement = {
 				scuff: "worn",
 				position: [179, -15, -250],
 				rotation: [0, -P2, 0]
-			}, { // front cage: black wire shelving on its right wall
+			}, { // front cage: black wire shelving on its right wall - a hammer on its middle shelf
+				// (for the boards over the hole - see the building world, zero.core.Boards)
 				variety: "utilityshelf",
 				style: "black",
 				scuff: "worn",
+				items: [{
+					thing: "Tool", kind: "tool", name: "hammer",
+					position: [0, 7.6, 0] // (the middle board's top: 6)
+				}],
 				position: [179, -15, 250],
 				rotation: [0, -P2, 0]
 			}]
