@@ -2,7 +2,8 @@
 // cages down the right side (x 100 to 200: the back one, z -400 to -100, has the building's
 // power lever; the front one, z 100 to 400, gates into the front utility area - water heater,
 // boxes - behind the fence at z=100). utility shelves along the left wall and in the cages, a
-// workbench by them
+// workbench by them. (the building world's doors: the west wall - the backhalls; and the hole in the
+// south wall - the splitroom. under it: the elevator's machine room - see elevatorroom)
 var P = Math.PI, P2 = P / 2;
 
 environments.one.basement = {

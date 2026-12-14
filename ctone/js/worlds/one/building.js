@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls - where, behind the gate up top, is the machine room",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -22,7 +22,8 @@ worlds.one.building = {
 		splitroom: { environment: "one.splitroom", name: "splitroom" },
 		backhalls: { environment: "one.backhalls", name: "backhalls" },
 		basement: { environment: "one.basement", name: "basement" },
-		machineroom: { environment: "one.machineroom", name: "machineroom" }
+		machineroom: { environment: "one.machineroom", name: "machineroom" },
+		elevatorroom: { environment: "one.elevatorroom", name: "elevatorroom" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -109,6 +110,20 @@ worlds.one.building = {
 		a: { zone: "backhalls", wall: 3, position: [-59, 165, 330], opts: { planeGeometry: [70, 150] } },
 		// ... and the machine room's east wall, south side (floor y -120)
 		b: { zone: "machineroom", wall: 1, position: [249, -35, 100] }
+	}, {
+		name: "backhalls-elevatorroom",
+		// the backhalls' middle level (its floor's top at y -80: 160 of headroom): the west wall's
+		// north part...
+		a: { zone: "backhalls", wall: 3, position: [-59, -5, -110], opts: { planeGeometry: [70, 150] } },
+		// ... and the elevator machine room's bottom story (floor y -170 - the machine's): the east
+		// wall
+		b: { zone: "elevatorroom", wall: 1, position: [199, -95, 120], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-elevatorroom-upper",
+		// the same spots, a level up: the backhalls' top level (floor y 90)...
+		a: { zone: "backhalls", wall: 3, position: [-59, 165, -110], opts: { planeGeometry: [70, 150] } },
+		// ... and the elevator machine room's top story (on the grate - its top at y 0)
+		b: { zone: "elevatorroom", wall: 1, position: [199, 75, 120], opts: { planeGeometry: [70, 150] } }
 	}]
 };
 })();

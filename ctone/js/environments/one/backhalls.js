@@ -3,7 +3,8 @@
 // between them. everything's on the subscape circuit (under building). the upper two levels' lights
 // come on when you step onto them (see the obstacles' onupon), then go out (timeout) - like the
 // apartment's; the bottom's on a switch by the elevator (starting off). a metal gate up top, near
-// the south end (past it, on the east wall, the building world's door to the splitroom)
+// the south end (past it, on the east wall, the building world's door to the splitroom). the
+// elevator's machine room is off the west wall's north part (top and middle levels)
 environments.one.backhalls = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,
@@ -14,7 +15,9 @@ environments.one.backhalls = {
 		circuits: {
 			default: {
 				building: {
-					subscape: {}
+					subscape: {
+						backelevator: {} // (the elevator's - switched in its machine room: see one.elevatorroom)
+					}
 				}
 			}
 		},
@@ -51,9 +54,13 @@ environments.one.backhalls = {
 				}]
 			},
 			elevator: {
-				parts: [{
+				parts: [{ // (its machine's under the basement - see one.elevatorroom: its circuit's switched
+					// there, and it's on the fritz there - shorting, so this is dead, till it's fixed)
 					variety: "spooky",
-					circuit: "subscape",
+					circuit: "backelevator",
+					shorted: true,
+					stateKey: "backelevator", // (the machine's trouble - see zero.core.Appliance.stateKey())
+					fritzes: false, // (no sparks here - nothing to fix here)
 					position: [0, 0, -340]
 				}]
 			},
