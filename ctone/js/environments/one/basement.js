@@ -1,9 +1,9 @@
 // basement - one low room (400 x 800, 160 tall: floor y=-80), poured concrete, chainlink storage
-// cages down the right side (x 100 to 200: the back one, z -400 to -100, has the building's
-// power lever; the front one, z 100 to 400, gates into the front utility area - water heater,
-// boxes - behind the fence at z=100). utility shelves along the left wall and in the cages, a
-// workbench by them. (the building world's doors: the west wall - the backhalls; and the hole in the
-// south wall - the splitroom. under it: the elevator's machine room - see elevatorroom)
+// cages down the right side (x 100 to 200: the back one, z -400 to -100, has the subscape
+// circuit's power lever - the backhalls'; the front one, z 100 to 400, gates into the front
+// utility area - water heater, boxes - behind the fence at z=100). utility shelves along the
+// left wall and in the cages, a workbench by them. (the building world's doors: the west wall -
+// the backhalls; and the hole in the south wall - the splitroom)
 var P = Math.PI, P2 = P / 2;
 
 environments.one.basement = {
@@ -21,14 +21,18 @@ environments.one.basement = {
 	electrical: {
 		circuits: {
 			default: {
-				building: {}
+				building: {
+					subscape: {} // (the backhalls', and what's off them - see the lever)
+				}
 			}
 		},
 		appliances: {
 			panel: {
-				parts: [{
+				parts: [{ // the back cage's lever: subscape (the backhalls and what's off them - their lights,
+					// the back elevator...). sticky: it shows the circuit as it is (it might've been cut
+					// elsewhere - eg the machine room's breaker - see zero.core.Panel.Flipper)
 					position: [160, 0, -400],
-					lever: [{ circuit: "building" }]
+					lever: [{ circuit: "subscape", sticky: true }]
 				}, {
 					position: [-200, 0, -200],
 					rotation: [0, P2, 0],

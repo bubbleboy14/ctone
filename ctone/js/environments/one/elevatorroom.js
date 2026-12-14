@@ -1,5 +1,5 @@
-// elevatorroom - the backhalls elevator's machine room (under the basement - but there's no way
-// between them): a poured-concrete room, 400 x 400, two stories (340 tall: floor y=-170, ceiling
+// elevatorroom - the backhalls elevator's machine room (off the backhalls' west side): a
+// poured-concrete room, 400 x 400, two stories (340 tall: floor y=-170, ceiling
 // 170), split by a steel grate (its top at y 0) - you can see the machine through it from above,
 // but not get at it. a door to each story - the building world's doors from the backhalls' top and
 // middle levels (on their west wall) - on this room's east wall (z 120). (north is -z, east +x)
