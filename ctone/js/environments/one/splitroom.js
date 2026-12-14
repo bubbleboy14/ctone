@@ -4,11 +4,17 @@
 // - bottom: the floor (y=-240) - shelves, a workbench, boxes
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
 //   underside, splits it into a big north part and a small south room (z 210 to 400)
-// - top: a slab (its top at y=80), up to the ceiling (y=240)
+// - top: a slab (its top at y=80), up to the ceiling (y=240) - split too, by another brick wall
+//   (z=150): the north part has the main elevator's traction machine (see
+//   zero.core.Appliance.Hoist - the apartment's elevator: its ropes up into the shaft); the
+//   south part (z 160 to 400) is somebody's place - a bare-bones squat, way smaller (and
+//   crappier) than the studio: a cot (on an old rug), a kitchen nook (a card table and a chair,
+//   a minifridge, a toaster oven on top of it), and a toilet, out in the open in the corner
 // two flights of concrete steps (rise 160 each: 10 steps of 16, 200 long), through stairwells
-// cut in the slabs, both in the north part: bottom -> middle (east wall) -> top (west wall).
-// the small south room has no way in (yet). (north is -z, east +x.) each of the four spaces has
-// a bare bulb and a switch - all off to start, except the small south room's
+// cut in the slabs, both in the north parts: bottom -> middle (east wall) -> top (west wall).
+// the south parts' ways in are the building world's doors (from the apartment - see
+// worlds.one.building). (north is -z, east +x.) each of the six spaces has a bare bulb and a
+// switch - all off to start, except the south parts'
 environments.one.splitroom = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
 		BOT = -240, MID = -80, TOP = 80, // (each level's floor - the slabs' tops)
@@ -79,6 +85,12 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 							rotation: [0, P, 0],
 							switch: [{ circuit: "bulb1" }]
 						},
+						{ // top-south (the squat): on the south wall, just east of the door in from the apartment
+							// - on to start (somebody lives here)
+							position: [200, TOP + 80, 400],
+							rotation: [0, P, 0],
+							switch: [{ circuit: "bulb4" }]
+						},
 						swatch(MID, true, -60, "bulb2", true), // middle-north: east wall, by the top of the flight up from the bottom (starts off)
 						swatch(TOP, false, -60, "bulb3", true) // top: west wall, by the top of the flight up from the middle (starts off)
 					]
@@ -89,8 +101,38 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						bulb(MID - 10, 0, 100), // bottom (its ceiling: the middle slab's underside)
 						bulb(TOP - 10, -60, 305), // middle-south (centered in it, z 210 to 400)
 						bulb(TOP - 10, 0, 0, { flickRate: 3, invariance: 3, intensity: 0.25 }), // middle-north (mid-room) - dim, flickery
-						bulb(240, 0, 0) // top
+						bulb(240, 0, -20), // top-north (in front of the hoist)
+						bulb(240, -40, 280, { intensity: 0.25 }) // top-south (the squat)
 					]
+				},
+				hoist: { // top-north: the main elevator's machine (the apartment's - three floors), its car's
+					// side (out front) facing the brick wall. well kept: no leak (see Leaker)
+					circuit: "building",
+					parts: [{
+						floors: 3,
+						leaky: false,
+						position: [60, TOP + 5, -160] // (its bedplate: 10 tall)
+					}]
+				},
+				fridge: {
+					circuit: "building",
+					parts: [{ // top-south: a minifridge in the southeast corner, facing west - stocked about
+						// as you'd expect
+						variety: "miniworn", // (see templates.one.appliance)
+						contents: [{ name: "soda" }, { name: "soda" }, { name: "burger" }],
+						position: [277, TOP + 37, 372], // (74 tall, 44 deep)
+						rotation: [0, -P2, 0]
+					}]
+				},
+				toaster: {
+					circuit: "building",
+					parts: [{ // ... a toaster oven on top of it (see zero.core.Appliance.Toaster) - a slice
+						// of leftover pizza in it
+						variety: "greasy",
+						contents: [{ name: "pizza" }],
+						position: [272, TOP + 74 + 11, 372], // (22 tall, on the fridge's top)
+						rotation: [0, -P2, 0]
+					}]
 				}
 			}
 		},
@@ -112,9 +154,57 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					},
 					shelf(MID, true, 305, "wood", { wear: "dingy" }), // middle-south: east wall
 					shelf(MID, false, -25, "black"), // middle-north: west wall, just past the flight up (z -70 to 20)
-					shelf(TOP, false, 100, "steel") // top: west wall
+					shelf(TOP, false, 60, "steel"), // top-north: west wall
+					{ // top-south: a card table against the east wall (north of the minifridge)...
+						variety: "table",
+						style: "black",
+						wear: "dingy",
+						scuff: "scuffed",
+						width: 60,
+						depth: 45,
+						legs: { length: 72, width: 2 },
+						position: [276, TOP + 36, 295],
+						rotation: [0, -P2, 0]
+					}, { // ... and a chair at it, facing it (east)
+						variety: "chair",
+						style: "wood",
+						wear: "dingy",
+						scuff: "worn",
+						position: [232, TOP + 35, 295],
+						rotation: [0, P2, 0]
+					}, { // ... a cot along the south wall, west of the door (head to the west)
+						variety: "cot",
+						style: "fabric",
+						wear: "dingy",
+						scuff: { kind: "dirty", amount: 0.5 }, // (a stained old mattress)
+						position: [-150, TOP + 15, 362],
+						rotation: [0, P2, 0]
+					}
 				]
+			},
+			toilet: {
+				parts: [{ // top-south: a toilet in the northwest corner (against the west wall, facing
+					// east) - no walls, no door
+					variety: "grimy",
+					position: [-262.5, TOP, 200], // base (floor level), not center
+					rotation: [0, P2, 0]
+				}]
 			}
+		},
+		floor: {
+			stepper: "rug",
+			parts: [{ // top-south: an old rug, by the cot - a cheap, dirty shag
+				texture: "/maps/one/rug4.jpg",
+				repeat: [1.8, 1.2],
+				scuff: "dirty",
+				material: {
+					color: 0xb8ae98, // (dulled - grimier than the studio's)
+					side: THREE.DoubleSide
+				},
+				planeGeometry: true,
+				position: [-140, TOP + 0.5, 290],
+				scale: [1.8, 1.2, 1]
+			}]
 		},
 		clutter: { // (presets - see zero.base.clutter: piles land on whatever's solid under them)
 			parts: [{ // cardboard boxes, against the south wall
@@ -147,6 +237,14 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					material: { color: 0xd8d0c8 }, // (dulled a little - it's a dim, dusty place)
 					position: [0, -5, 200],
 					dimensions: [600, 150, 20]
+				},
+				{ // ... and the top level's: its full width, from its slab up to the ceiling (y 80 to
+					// 240), along z=150
+					texture: "/maps/one/brick.jpg",
+					repeat: [6, 1.6],
+					material: { color: 0xd8d0c8 },
+					position: [0, 160, 150],
+					dimensions: [600, 160, 20]
 				}
 			]
 		},

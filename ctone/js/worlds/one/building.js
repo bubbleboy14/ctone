@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom, which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -78,7 +78,7 @@ worlds.one.building = {
 		// mirroring the studio's door, on the west hallway)...
 		a: { zone: "apartment", wall: 0, position: [205, -40, -249] },
 		// ... and the splitroom's top level (floor y 80, the ceiling at 240: 160 of headroom): the
-		// south wall's east side
+		// south wall's east side - into the squat (its south part, behind the brick wall)
 		b: { zone: "splitroom", wall: 2, position: [130, 155, 399], opts: { planeGeometry: [70, 150] } }
 	}, {
 		name: "basement-splitroom",

@@ -191,6 +191,35 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				}
 			}
 		},
+		toaster: { // a toaster oven (see zero.core.Appliance.Toaster)
+			steel: {
+				cabinet: {
+					material: { color: 0xb4b8bc, shininess: 90 }
+				},
+				door: {
+					material: { color: 0xb4b8bc, shininess: 90 }
+				}
+			},
+			black: {
+				cabinet: {
+					material: { color: 0x1c1c1c, shininess: 50 }
+				},
+				door: {
+					material: { color: 0x1c1c1c, shininess: 50 }
+				}
+			},
+			greasy: { // a cheap old one: its steel gone dull, crumbs and grease spatters (the dirty
+				// scuff kind - see zero.core.util.scuff())
+				cabinet: {
+					material: { color: 0x989a9c, shininess: 30, specular: 0x333333 },
+					scuff: { kind: "dirty", amount: 0.45 }
+				},
+				door: {
+					material: { color: 0x989a9c, shininess: 30, specular: 0x333333 },
+					scuff: { kind: "dirty", amount: 0.45 }
+				}
+			}
+		},
 		fridge: {
 			white: {
 				cabinet: {
