@@ -1,8 +1,9 @@
 // splitroom - a poured-concrete space (like the basement) split two ways: into three levels, and
 // its middle level by a brick wall running east-west (z=200, halfway to the south wall). 600 wide
 // (x), 800 deep (z), 480 tall:
-// - bottom: the floor (y=-240) - shelves, boxes, and the building's sump pit (see
-//   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods)
+// - bottom: the floor (y=-240) - shelves, boxes, the building's sump pit (see
+//   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods), and a
+//   dehumidifier (see zero.core.Appliance.Dehumidifier - empty its bucket, or it quits)
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
 //   underside, splits it into a big north part (a workbench, a bench grinder on it - see
 //   zero.core.Appliance.Grinder) and a small south room (z 210 to 400)
@@ -128,6 +129,15 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						riser: 110, // (into the wall at y -130 - under the middle slab, at -90)
 						position: [260, BOT, 220], // (its base - floor level: 40 from its center to the wall)
 						rotation: [0, -P2, 0]
+					}]
+				},
+				dehumidifier: { // bottom: an old dehumidifier, against the west wall, just south of the shelves
+					// (they end at z -160), facing into the room (east) - on, its bucket nearly full
+					circuit: "building",
+					parts: [{
+						level: 0.8, // (full in ~50 seconds - then it quits, blinking, till it's emptied)
+						position: [-287, BOT, -128], // (its base - floor level: its back (24 deep) an inch off the wall)
+						rotation: [0, P2, 0]
 					}]
 				},
 				grinder: { // middle-north: a bench grinder on the workbench (its north end), facing the room
