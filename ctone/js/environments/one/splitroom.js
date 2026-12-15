@@ -2,7 +2,8 @@
 // its middle level by a brick wall running east-west (z=200, halfway to the south wall). 600 wide
 // (x), 800 deep (z), 480 tall:
 // - bottom: the floor (y=-240) - shelves, boxes, the building's sump pit (see
-//   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods), and a
+//   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods), the
+//   building's water main (see zero.core.Appliance.WaterMain - shut it: no water, anywhere), and a
 //   dehumidifier (see zero.core.Appliance.Dehumidifier - empty its bucket, or it quits) - shorting,
 //   to start: the middle level's screwdriver fixes it, once it's been sharpened on the grinder.
 //   it's the dampest, moldiest level: leaks drip from the slab overhead (into puddles), and mold
@@ -243,6 +244,14 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					}
 				]
 			},
+			watermain: { // bottom: the building's water main, up out of the floor against the north wall
+				// (the street's side) and on up into the slab - shut it (its red handwheel) and the whole
+				// building's water's off (every zone): the drips stop, but so do the faucets, the toilets...
+				// (see zero.core.Appliance.WaterMain)
+				parts: [{
+					position: [40, BOT, -392] // (its base - floor level: its pipe 8 off the wall)
+				}]
+			},
 			toilet: {
 				parts: [{ // top-south: a toilet in the northwest corner (against the west wall, facing
 					// east) - no walls, no door
@@ -251,8 +260,9 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					rotation: [0, P2, 0]
 				}]
 			},
-			drip: { // bottom: leaks - seeping through the middle slab, from its underside (y -90: see
-				// zero.core.Appliance.Drip) - each into a puddle on the floor (mop them - they come back)
+			drip: { // bottom: leaks - the plumbing overhead, seeping through the middle slab, from its
+				// underside (y -90: see zero.core.Appliance.Drip) - each into a puddle on the floor (mop them -
+				// they come back). shut the water main (below) and they stop
 				parts: [{ // by the dehumidifier (a little irony)
 					position: [-215, BOT + 150, -60]
 				}, { // out in the middle (clear of the bulb)
