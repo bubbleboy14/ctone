@@ -121,6 +121,19 @@ environments.one.apartment = {
 				position: [110, 150, 50]
 			}]
 		},
+		chutehatch: { // the trash chute's hatches (see zero.core.Appliance.ChuteHatch): the west
+			// hallway's outer wall (x -250 - the chute's on the building's west side, over the trash
+			// room, which is west of the backhalls), partway down - one on each floor (the 2nd: its
+			// top at y -125 - the 3rd: 75), stacked over the chute. down it goes - to the compactor,
+			// at the bottom of the building (see one.trashroom)
+			parts: [{
+				position: [-250, -35, -60],
+				rotation: [0, Math.PI / 2, 0]
+			}, {
+				position: [-250, 165, -60],
+				rotation: [0, Math.PI / 2, 0]
+			}]
+		},
 		sink: {
 			parts: [{ // bottom level, back against the outer wall, in front of the washer and past
 				// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor

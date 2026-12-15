@@ -5,7 +5,8 @@
 // - the compactor, along the north wall (see zero.core.Appliance.Compactor): its power unit at the
 //   west end (it weeps hydraulic oil - mop it, or tighten it up with a wrench), the ram's housing
 //   (its control box out front: the button runs a cycle), the hopper - the building's trash chute
-//   down into it, out of the ceiling (bags come down it, every so often, all session) - and the
+//   down into it, out of the ceiling (bags come down it, every so often, all session - and whatever's
+//   sent down from the apartment's hatches lands on the heap: fish it out - look inside) - and the
 //   receiver, along to the east wall. it's on the trash circuit (under subscape - the backhalls')
 // - the overflow: a heap of trash (see zero.base.clutter.trash - flies, a stink), out on the floor
 //   in the southwest corner, where nobody's bothered to put it through
