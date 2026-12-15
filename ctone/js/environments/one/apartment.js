@@ -28,6 +28,11 @@ environments.one.apartment = {
 					position: [0, 150, 250],
 					rotation: [0, Math.PI, 0],
 					button: [{ appliance: "elevator0", order: "floor1" }]
+				}, { // the top floor's bathroom (the west hallway's north end - see fixtures): its light's
+					// switch, on the inner wall (x -160), just inside the door
+					position: [-160, 175, -175],
+					rotation: [0, -Math.PI / 2, 0],
+					switch: [{ circuit: "bulb3", off: true }]
 				}]
 			},
 			elevator: {
@@ -59,6 +64,12 @@ environments.one.apartment = {
 					invariance: 2,
 					intensity: 0.2,
 					position: [0, -135, 150],
+					rotation: [Math.PI, 0, 0]
+				}, { // the top floor's bathroom: a bare bulb, mid-ceiling (see its switch, by the door)
+					flickRate: 2,
+					invariance: 3,
+					intensity: 0.35,
+					position: [-205, 295, -205],
 					rotation: [Math.PI, 0, 0]
 				}]
 			},
@@ -119,6 +130,12 @@ environments.one.apartment = {
 			}, {
 				variety: "wood",
 				position: [110, 150, 50]
+			}, { // the top floor's bathroom door: across the west hallway (x -250 to -160, its floor's
+				// top at y 75), near its north end (z -160) - the bathroom behind it, x -250 to -160, z
+				// -250 to -160. (80 wide, like the others) against the outer wall - hinged there, it swings
+				// out, into the hallway (a strip of wall beside it - see wall)
+				variety: "wood",
+				position: [-210, 155, -160]
 			}]
 		},
 		chutehatch: { // the trash chute's hatches (see zero.core.Appliance.ChuteHatch): the west
@@ -134,8 +151,26 @@ environments.one.apartment = {
 				rotation: [0, Math.PI / 2, 0]
 			}]
 		},
+		toilet: {
+			parts: [{ // the top floor's bathroom: back against its north wall (z -250), in the east
+				// corner (by the inner wall), facing the door
+				variety: "grimy", // (stained)
+				position: [-183, 75, -216] // base (floor level), not center - its tank's back is ~32.5 behind that
+			}]
+		},
+		mirror: {
+			parts: [{ // the top floor's bathroom: on the north wall, over the sink
+				width: 36,
+				height: 50,
+				position: [-225, 194, -246.5] // (its frame's back flush with the wall - like the studio's)
+			}]
+		},
 		sink: {
-			parts: [{ // bottom level, back against the outer wall, in front of the washer and past
+			parts: [{ // the top floor's bathroom: back against its north wall (z -250), in the west
+				// corner - beside the toilet, both facing the door
+				variety: "grimy", // (a stained pedestal sink)
+				position: [-225, 75, -224.4] // base (floor level), not center
+			}, { // bottom level, back against the outer wall, in front of the washer and past
 				// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor
 				variety: "utility", // (a grimy laundry tub)
 				position: [-225, -300, 190], // base (floor level), not center
@@ -241,6 +276,14 @@ environments.one.apartment = {
 			planeGeometry: true,
 			scale: [3, 0.45, 1],
 			position: [0, 48, 51],
+			state: "nobump"
+		}, { // the top floor's bathroom (see the gate): a strip of wall beside its door (x -170 to
+			// -160), floor (75) to ceiling (300)...
+			planeGeometry: [10, 225],
+			position: [-165, 187.5, -160]
+		}, { // ... and over the door (its top: 235)
+			planeGeometry: [80, 65],
+			position: [-210, 267.5, -160],
 			state: "nobump"
 		}]
 	},
