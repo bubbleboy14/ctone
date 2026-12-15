@@ -9,7 +9,11 @@
 //   zero.core.Appliance.Hoist - the apartment's elevator: its ropes up into the shaft); the
 //   south part (z 160 to 400) is somebody's place - a bare-bones squat, way smaller (and
 //   crappier) than the studio: a cot (on an old rug), a kitchen nook (a card table and a chair,
-//   a minifridge, a toaster oven on top of it), and a toilet, out in the open in the corner
+//   a minifridge, a toaster oven on top of it), and a toilet, out in the open in the corner. its
+//   door (from the apartment) is boarded up, from the other side (see worlds.one.building) - the
+//   way in's a hole knocked through the brick wall, down low against the east wall (crawl
+//   through it), a curtain hung over it on the squat's side - its bricks heaped in front of it
+//   on the other
 // two flights of concrete steps (rise 160 each: 10 steps of 16, 200 long), through stairwells
 // cut in the slabs, both in the north parts: bottom -> middle (east wall) -> top (west wall).
 // the south parts' ways in are the building world's doors (from the apartment - see
@@ -46,6 +50,16 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				position: [east ? 300 : -300, floor + 80, z],
 				rotation: [0, east ? -P2 : P2, 0],
 				switch: [{ circuit: circuit, off: !!off }]
+			};
+		},
+		// a piece of the top level's brick wall (z=150): centered on x, w wide, from bottom up h
+		brick = function(x, w, bottom, h) {
+			return {
+				texture: "/maps/one/brick.jpg",
+				repeat: [w / 100, h / 100], // (100 units a tile, as below)
+				material: { color: 0xd8d0c8 },
+				position: [x, bottom + h / 2, 150],
+				dimensions: [w, h, 20]
 			};
 		},
 		shelf = function(floor, east, z, style, extra) { // a utility shelf (130 tall) on a side wall
@@ -218,6 +232,19 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				// the building world: x -120), heaped in front of it
 				variety: "rubble",
 				position: [-120, MID + 30, -355]
+			}, { // top-north: bricks - knocked out of the brick wall - heaped in front of the hole (x 220 to 300)
+				variety: "bricks",
+				position: [260, TOP + 30, 110]
+			}]
+		},
+		curtain: { // top-south (the squat): a curtain hung over the hole in the brick wall (like the
+			// apartment's - see zero.core.Curtain: its position is the rod's), just over its top (y 170),
+			// on its face (z 160) - hanging to just off the floor
+			parts: [{
+				texture: "/maps/one/yellowcloth.jpg", // (the apartment's look - else it'd get the room's cement)
+				width: 82,
+				height: 88,
+				position: [259, TOP + 92, 163]
 			}]
 		},
 		obstacle: {
@@ -238,14 +265,11 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					position: [0, -5, 200],
 					dimensions: [600, 150, 20]
 				},
-				{ // ... and the top level's: its full width, from its slab up to the ceiling (y 80 to
-					// 240), along z=150
-					texture: "/maps/one/brick.jpg",
-					repeat: [6, 1.6],
-					material: { color: 0xd8d0c8 },
-					position: [0, 160, 150],
-					dimensions: [600, 160, 20]
-				}
+				// ... and the top level's: its full width, from its slab up to the ceiling (y 80 to 240),
+				// along z=150 - but for a hole knocked through it, down at the floor against the east wall
+				// (x 220 to 300, 90 up: big enough to crawl through), in two pieces: west of it, and over it
+				brick(-40, 520, TOP, 160), // (x -300 to 220)
+				brick(260, 80, TOP + 90, 70) // (over the hole: y 170 to 240)
 			]
 		},
 		stairs: {
