@@ -1,7 +1,8 @@
 // splitroom - a poured-concrete space (like the basement) split two ways: into three levels, and
 // its middle level by a brick wall running east-west (z=200, halfway to the south wall). 600 wide
 // (x), 800 deep (z), 480 tall:
-// - bottom: the floor (y=-240) - shelves, a workbench, boxes
+// - bottom: the floor (y=-240) - shelves, a workbench, boxes, and the building's sump pit (see
+//   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods)
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
 //   underside, splits it into a big north part and a small south room (z 210 to 400)
 // - top: a slab (its top at y=80), up to the ceiling (y=240) - split too, by another brick wall
@@ -118,6 +119,15 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						bulb(240, 0, -20), // top-north (in front of the hoist)
 						bulb(240, -40, 280, { intensity: 0.25 }) // top-south (the squat)
 					]
+				},
+				sump: { // bottom: the sump pit and its pump, in the southeast (south of the workbench) - its
+					// discharge pipe back (east) to the wall, up, and into it
+					circuit: "building",
+					parts: [{
+						riser: 110, // (into the wall at y -130 - under the middle slab, at -90)
+						position: [260, BOT, 220], // (its base - floor level: 40 from its center to the wall)
+						rotation: [0, -P2, 0]
+					}]
 				},
 				hoist: { // top-north: the main elevator's machine (the apartment's - three floors), its car's
 					// side (out front) facing the brick wall. well kept: no leak (see Leaker)
