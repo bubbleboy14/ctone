@@ -1,4 +1,4 @@
-// splitroom - a poured-concrete space (like the basement) split two ways: into three levels, and
+// splitroom - a damp (moldy - see MOLD) poured-concrete space (like the basement) split two ways: into three levels, and
 // its middle level by a brick wall running east-west (z=200, halfway to the south wall). 600 wide
 // (x), 800 deep (z), 480 tall:
 // - bottom: the floor (y=-240) - shelves, boxes, the building's sump pit (see
@@ -26,6 +26,10 @@
 environments.one.splitroom = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2,
 		BOT = -240, MID = -80, TOP = 80, // (each level's floor - the slabs' tops)
+		// black mold (and water stains - see zero.core.util.scuffKinds.moldy): it's damp down here (the
+		// sump, a dead dehumidifier) - worst on the bottom level (full strength up to its ceiling, under
+		// the middle slab: y -90), thinning out going up, to 30% by the top level's ceiling
+		MOLD = { kind: "moldy", under: [BOT + 150, 330, 0.3] },
 		slab = function(top, x, z, w, d) { // a level's slab: 10 thick, its top at top
 			return { position: [x, top - 5, z], dimensions: [w, 10, d] };
 		},
@@ -77,7 +81,7 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 		};
 	return {
 		texture: "/maps/one/cement.jpg", // (poured concrete walls and ceiling - see shell.floor)
-		scuff: "worn", // (lightly - see zero.core.util.scuff())
+		scuff: MOLD, // (walls, ceiling, floor - and the slabs, the brick walls, the stairs: see MOLD)
 		shadows: true,
 		shell: {
 			dimensions: [600, 480, 800],
@@ -185,8 +189,8 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 		fixtures: { // unpowered built-ins (no circuit)
 			carpentry: {
 				parts: [
-					shelf(BOT, false, -300, "steel"), // bottom: along the west wall
-					shelf(BOT, false, -205, "steel"),
+					shelf(BOT, false, -300, "steel", { scuff: MOLD }), // bottom: along the west wall (moldy too)
+					shelf(BOT, false, -205, "steel", { scuff: MOLD }),
 					{ // middle-north: a workbench (72 tall: center = floor + 36 - its top's at floor + 74), on the
 						// east wall (z 0 to 120: south of the stairwell, and the light switch)
 						variety: "table",
