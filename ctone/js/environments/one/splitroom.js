@@ -1,10 +1,11 @@
 // splitroom - a poured-concrete space (like the basement) split two ways: into three levels, and
 // its middle level by a brick wall running east-west (z=200, halfway to the south wall). 600 wide
 // (x), 800 deep (z), 480 tall:
-// - bottom: the floor (y=-240) - shelves, a workbench, boxes, and the building's sump pit (see
+// - bottom: the floor (y=-240) - shelves, boxes, and the building's sump pit (see
 //   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods)
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
-//   underside, splits it into a big north part and a small south room (z 210 to 400)
+//   underside, splits it into a big north part (a workbench, a bench grinder on it - see
+//   zero.core.Appliance.Grinder) and a small south room (z 210 to 400)
 // - top: a slab (its top at y=80), up to the ceiling (y=240) - split too, by another brick wall
 //   (z=150): the north part has the main elevator's traction machine (see
 //   zero.core.Appliance.Hoist - the apartment's elevator: its ropes up into the shaft); the
@@ -120,12 +121,20 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						bulb(240, -40, 280, { intensity: 0.25 }) // top-south (the squat)
 					]
 				},
-				sump: { // bottom: the sump pit and its pump, in the southeast (south of the workbench) - its
+				sump: { // bottom: the sump pit and its pump, in the southeast - its
 					// discharge pipe back (east) to the wall, up, and into it
 					circuit: "building",
 					parts: [{
 						riser: 110, // (into the wall at y -130 - under the middle slab, at -90)
 						position: [260, BOT, 220], // (its base - floor level: 40 from its center to the wall)
+						rotation: [0, -P2, 0]
+					}]
+				},
+				grinder: { // middle-north: a bench grinder on the workbench (its north end), facing the room
+					// (west) - switch it on, put a metal tool to a wheel: sparks
+					circuit: "building",
+					parts: [{
+						position: [268, MID + 74, 28], // (its base - on the bench's top)
 						rotation: [0, -P2, 0]
 					}]
 				},
@@ -165,7 +174,8 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				parts: [
 					shelf(BOT, false, -300, "steel"), // bottom: along the west wall
 					shelf(BOT, false, -205, "steel"),
-					{ // ... and a workbench (72 tall: center = floor + 36), on the east wall
+					{ // middle-north: a workbench (72 tall: center = floor + 36 - its top's at floor + 74), on the
+						// east wall (z 0 to 120: south of the stairwell, and the light switch)
 						variety: "table",
 						style: "wood",
 						wear: "dingy",
@@ -173,11 +183,17 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						width: 120,
 						depth: 50,
 						legs: { length: 72, width: 5 },
-						position: [274, BOT + 36, 60],
+						position: [274, MID + 36, 60],
 						rotation: [0, -P2, 0]
 					},
 					shelf(MID, true, 305, "wood", { wear: "dingy" }), // middle-south: east wall
-					shelf(MID, false, -25, "black"), // middle-north: west wall, just past the flight up (z -70 to 20)
+					shelf(MID, false, -25, "black", { // middle-north: west wall, just past the flight up (z -70 to 20) -
+						// a screwdriver on its middle shelf (eg for the grinder, across the room)
+						items: [{
+							thing: "Tool", kind: "tool", name: "screwdriver",
+							position: [8, 7.7, 0] // (the middle board's top: 6)
+						}]
+					}),
 					shelf(TOP, false, 60, "steel"), // top-north: west wall
 					{ // top-south: a card table against the east wall (north of the minifridge)...
 						variety: "table",
