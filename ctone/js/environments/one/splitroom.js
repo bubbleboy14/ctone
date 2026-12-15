@@ -4,7 +4,9 @@
 // - bottom: the floor (y=-240) - shelves, boxes, the building's sump pit (see
 //   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods), and a
 //   dehumidifier (see zero.core.Appliance.Dehumidifier - empty its bucket, or it quits) - shorting,
-//   to start: the middle level's screwdriver fixes it, once it's been sharpened on the grinder
+//   to start: the middle level's screwdriver fixes it, once it's been sharpened on the grinder.
+//   it's the dampest, moldiest level: leaks drip from the slab overhead (into puddles), and mold
+//   spores (and a musty haze) hang in the air
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
 //   underside, splits it into a big north part (a workbench, a bench grinder on it - see
 //   zero.core.Appliance.Grinder) and a small south room (z 210 to 400)
@@ -235,7 +237,7 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						variety: "cot",
 						style: "fabric",
 						wear: "dingy",
-						scuff: { kind: "dirty", amount: 0.5 }, // (a stained old mattress)
+						scuff: { kind: "moldy", amount: 0.6 }, // (a stained old mattress - mold creeping over it)
 						position: [-150, TOP + 15, 362],
 						rotation: [0, P2, 0]
 					}
@@ -248,14 +250,36 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					position: [-262.5, TOP, 200], // base (floor level), not center
 					rotation: [0, P2, 0]
 				}]
+			},
+			drip: { // bottom: leaks - seeping through the middle slab, from its underside (y -90: see
+				// zero.core.Appliance.Drip) - each into a puddle on the floor (mop them - they come back)
+				parts: [{ // by the dehumidifier (a little irony)
+					position: [-215, BOT + 150, -60]
+				}, { // out in the middle (clear of the bulb)
+					position: [70, BOT + 150, 170],
+					drip: { rate: 2600, size: 0.02 }
+				}, { // toward the foot of the flight up
+					position: [120, BOT + 150, -200],
+					drip: { rate: 5000, size: 0.025 },
+					stain: 14
+				}]
 			}
 		},
+		particles: [{ // bottom: mold spores, drifting - all over (see zero.base.particles.spores)...
+			preset: "spores",
+			position: [0, BOT + 70, 0],
+			posVariance: [280, 65, 380]
+		}, { // ... and a musty haze, low over the floor
+			preset: "must",
+			position: [0, BOT + 25, 0],
+			posVariance: [250, 12, 350]
+		}],
 		floor: {
 			stepper: "rug",
-			parts: [{ // top-south: an old rug, by the cot - a cheap, dirty shag
+			parts: [{ // top-south: an old rug, by the cot - a cheap, dirty shag, gone moldy
 				texture: "/maps/one/rug4.jpg",
 				repeat: [1.8, 1.2],
-				scuff: "dirty",
+				scuff: { kind: "moldy", amount: 0.75 },
 				material: {
 					color: 0xb8ae98, // (dulled - grimier than the studio's)
 					side: THREE.DoubleSide
