@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -23,7 +23,8 @@ worlds.one.building = {
 		backhalls: { environment: "one.backhalls", name: "backhalls" },
 		basement: { environment: "one.basement", name: "basement" },
 		machineroom: { environment: "one.machineroom", name: "machineroom" },
-		elevatorroom: { environment: "one.elevatorroom", name: "elevatorroom" }
+		elevatorroom: { environment: "one.elevatorroom", name: "elevatorroom" },
+		trashroom: { environment: "one.trashroom", name: "trashroom" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -131,6 +132,13 @@ worlds.one.building = {
 		a: { zone: "backhalls", wall: 3, position: [-59, 165, -110], opts: { planeGeometry: [70, 150] } },
 		// ... and the elevator machine room's top story (on the grate - its top at y 0)
 		b: { zone: "elevatorroom", wall: 1, position: [199, 75, 120], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-trashroom",
+		// the backhalls' bottom level (floor y -250 - the middle level's underside at -90: 160 of
+		// headroom): the west wall's south end - under the door to the machine room...
+		a: { zone: "backhalls", wall: 3, position: [-59, -175, 330], opts: { planeGeometry: [70, 150] } },
+		// ... and the trash room's east wall, south side (floor y -110)
+		b: { zone: "trashroom", wall: 1, position: [199, -35, 100], opts: { planeGeometry: [70, 150] } }
 	}]
 };
 })();
