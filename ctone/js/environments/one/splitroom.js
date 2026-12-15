@@ -3,7 +3,8 @@
 // (x), 800 deep (z), 480 tall:
 // - bottom: the floor (y=-240) - shelves, boxes, the building's sump pit (see
 //   zero.core.Appliance.Sump - its pump keeps it down: cut its power and it floods), and a
-//   dehumidifier (see zero.core.Appliance.Dehumidifier - empty its bucket, or it quits)
+//   dehumidifier (see zero.core.Appliance.Dehumidifier - empty its bucket, or it quits) - shorting,
+//   to start: the middle level's screwdriver fixes it, once it's been sharpened on the grinder
 // - middle: a slab (its top at y=-80) - the brick wall, from the slab to the top level's
 //   underside, splits it into a big north part (a workbench, a bench grinder on it - see
 //   zero.core.Appliance.Grinder) and a small south room (z 210 to 400)
@@ -132,9 +133,11 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					}]
 				},
 				dehumidifier: { // bottom: an old dehumidifier, against the west wall, just south of the shelves
-					// (they end at z -160), facing into the room (east) - on, its bucket nearly full
+					// (they end at z -160), facing into the room (east) - on, its bucket nearly full - and on the
+					// fritz (fix it with a screwdriver - a sharp one: see the middle level's shelf, and its grinder)
 					circuit: "building",
 					parts: [{
+						shorted: true,
 						level: 0.8, // (full in ~50 seconds - then it quits, blinking, till it's emptied)
 						position: [-287, BOT, -128], // (its base - floor level: its back (24 deep) an inch off the wall)
 						rotation: [0, P2, 0]
@@ -198,9 +201,11 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 					},
 					shelf(MID, true, 305, "wood", { wear: "dingy" }), // middle-south: east wall
 					shelf(MID, false, -25, "black", { // middle-north: west wall, just past the flight up (z -70 to 20) -
-						// a screwdriver on its middle shelf (eg for the grinder, across the room)
+						// a screwdriver on its middle shelf - a dull one (it just slips: sharpen it on the grinder,
+						// across the room - see zero.core.Item.isDull()), for the dehumidifier's short, below
 						items: [{
 							thing: "Tool", kind: "tool", name: "screwdriver",
+							dull: true,
 							position: [8, 7.7, 0] // (the middle board's top: 6)
 						}]
 					}),
