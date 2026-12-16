@@ -286,6 +286,54 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 				floordoor: {
 					texture: "/maps/one/rusty.jpg"
 				}
+			},
+			gilded: { // a very fancy one (see one.secretelevator): a tall car, paneled in polished
+				// walnut, a persian rug on the floor, a gilt ceiling - a crystal chandelier under it
+				// (steady - no flicker), brass handrails, and polished brass scissor gates (its own,
+				// the shaft's cage, and the landings')
+				stepper: "rug",
+				height: 220,
+				walltex: "/maps/one/wood.jpg",
+				wallLook: { color: 0x8a5c40, shininess: 90, specular: 0x555555 },
+				floorLook: {
+					texture: "/maps/one/rug2.jpg",
+					material: { color: 0xffffff, shininess: 4, specular: 0x111111 }
+				},
+				ceilingLook: {
+					texture: null,
+					material: { color: 0xc9a243, specular: 0xfff0b0, shininess: 90 }
+				},
+				rails: {
+					material: { color: 0xc9a243, specular: 0xfff0b0, shininess: 100 }
+				},
+				light: { // (hung from the ceiling - its 220 height: h2 110 - see Elevator.preassemble())
+					lamp: "chandelier",
+					drop: 22,
+					position: [0, 86, 0],
+					flickRate: 0,
+					intensity: 0.7,
+					distance: 300
+				},
+				door: {
+					texture: "/maps/one/edoorgold.png",
+					castShadow: false,
+					material: {
+						transparent: true,
+						side: THREE.DoubleSide,
+						shininess: 90,
+						specular: 0x886633
+					}
+				},
+				floordoor: {
+					texture: "/maps/one/edoorgold.png",
+					castShadow: false,
+					material: {
+						transparent: true,
+						side: THREE.DoubleSide,
+						shininess: 90,
+						specular: 0x886633
+					}
+				}
 			}
 		},
 		gate: {

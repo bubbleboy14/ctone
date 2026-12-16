@@ -121,6 +121,7 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 			}
 		},
 		// ensembles: their pieces (cabinets, a counter) look up the same style
+		trophycase: cabinetry,
 		entcenter: cabinetry,
 		entcenterwide: cabinetry
 	};

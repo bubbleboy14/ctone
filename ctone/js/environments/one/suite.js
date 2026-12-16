@@ -9,7 +9,9 @@
 //   lamp on it, its own pull chain), and a walk-in closet in its back
 //   right corner (x 410 to 550, z -450 to -310 - door, wardrobe, shelves)
 // - living (front, x -150 to 550, z -50 to 450): a couch facing an entertainment center (tv) on
-//   the bedroom's front wall, a coffee table, a bookshelf
+//   the bedroom's front wall, a coffee table, a bookshelf (the front wall, left of the fish tank),
+//   and a trophy case on the right wall - concealing a door (the building world's, to the secret
+//   elevator: push the case aside - see zero.core.Shelf.shove(), zero.core.Thing.concealed())
 // - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): tub, toilet,
 //   sink, mirror
 // - coat closet (front, x -250 to -150, z 330 to 450 - door): a wardrobe
@@ -88,6 +90,18 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				rotation: [0, axis == "x" ? 0 : P2, 0]
 			};
 		},
+		// a trophy (an ornament - see the trophy case: just for looking at), standing at (x, y, z) on
+		// a shelf (its local coords): its look, zero.base.items["<metal> <kind>"] - metal: gold, silver,
+		// bronze - kind: cup, figure, plaque
+		trophy = (function() {
+			let n = 0;
+			return (kind, metal, x, y, z) => ({
+				name: "trophy" + (n++),
+				kind: "ornament",
+				ornament: metal + " " + kind,
+				position: [x, y, z || 0]
+			});
+		})(),
 		// a potted plant (see zero.core.Flora.Planter) - its pot's bottom at y (default: the floor)
 		planter = function(plant, x, z, extra, y) {
 			return CT.merge(extra, {
@@ -333,7 +347,8 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					// coat closet - a wardrobe on its front wall
 					piece("wardrobe", -200, 421.5, P),
 					// living - a couch facing the entertainment center (on the bedroom's front wall,
-					// x 315 to 525), a coffee table between, a bookshelf on the right wall
+					// x 315 to 525), a coffee table between, a trophy case on the right wall (concealing a
+					// door), a bookshelf on the front wall
 					piece("couch", 420, 300, P, { style: "leather", wear: null }), // (dark leather - its own sheen - on walnut legs. ~120 clear of the coffee table, to walk between)
 					{
 						variety: "entcenterwide", // (an ensemble - see zero.core.Shelving: position at floor level)
@@ -347,7 +362,25 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						position: [420, FL, -24]
 					},
 					piece("table", 420, 120, 0, { width: 90, depth: 45, legs: { length: 38, width: 3 }, style: "black" }),
-					piece("bookshelf", 539, 110, -P2, { spacing: 35 }), // (z 50 to 170 - clear of the couch, at 263)
+					// the trophy case: on the right wall (z 60 to 160 - clear of the couch, at 263), its back
+					// (x 548) just in front of a door (the building world's - to the secret elevator: z 75
+					// to 145, 170 tall), which it hides (conceals - see zero.core.Thing.concealed()). push it
+					// (see zero.core.Shelf.shove()): it scrapes along the wall, its width and then some (to
+					// z 170 to 270 - still clear of the couch: it's at x 342 to 498), and there's the door.
+					// trophies on its shelves (their tops at -95, -55, -15, 25 and 65, from its middle)
+					piece("trophycase", 528, 110, -P2, {
+						conceals: "secretdoor",
+						items: [
+							trophy("cup", "gold", -25, -55), trophy("figure", "silver", 0, -55), trophy("cup", "bronze", 25, -55),
+							trophy("plaque", "gold", -20, -15, -8), trophy("figure", "gold", 20, -15),
+							trophy("cup", "silver", 0, 25), trophy("figure", "bronze", -28, 25), trophy("figure", "bronze", 28, 25),
+							trophy("cup", "gold", -15, 65), trophy("plaque", "silver", 20, 65, -8),
+							trophy("plaque", "bronze", 0, -95, -8)
+						]
+					}),
+					// ... and the bookshelf, on the front wall, left of the fish tank (x -40 to 80: the tank's
+					// stand starts at 110)
+					piece("bookshelf", 20, 439, P, { spacing: 35 }),
 					// ... and the fish tank's stand, on the front wall (x 110 to 190): its top board's at floor + 61
 					// (3 levels 30 apart, from the floor - the top one's 2 thick)
 					piece("cabinet", 150, 427, P, { width: 80, depth: 36, levels: 3, spacing: 30, thickness: 2 })
