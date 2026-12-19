@@ -178,6 +178,25 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 					position: [160, -11, 88.5] // ~20 over the faucet; center ~119 above the floor
 				}]
 			},
+			paperroll: { // (see zero.core.PaperRoll)
+				parts: [{ // bathroom, on the front (south) wall, beside the toilet, just ahead of its
+					// seat: about spent, on a little holder (position: at the wall, ~60 up)
+					holder: true,
+					left: 0.1,
+					strip: 7,
+					position: [142, -70, 300],
+					rotation: [0, P, 0]
+				}, { // bathroom, a full one, on the toilet's tank (its lid's top ~69.5 up)
+					position: [82.2, -60.5, 254]
+				}, { // kitchen, paper towels, partly used: standing on the back counter (its top at y
+					// -45), between the microwave (z -69 to -21) and the sink (z -255 to -185)
+					paper: "towel",
+					left: 0.5,
+					strip: 5,
+					position: [-334, -45, -125],
+					rotation: [0, P2, 0]
+				}]
+			},
 			bathtub: {
 				parts: [{ // bathroom, back against the front wall (x 200-350), faucet end in the corner
 					variety: "grimy", // (stained)
