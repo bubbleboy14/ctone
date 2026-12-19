@@ -158,6 +158,16 @@ environments.one.apartment = {
 				position: [-183, 75, -216] // base (floor level), not center - its tank's back is ~32.5 behind that
 			}]
 		},
+		paperroll: {
+			parts: [{ // the top floor's bathroom: on the inner wall (its face at x -160), beside the
+				// toilet, just ahead of its seat - about spent, on a little holder (see zero.core.PaperRoll)
+				holder: true,
+				left: 0.1,
+				strip: 5,
+				position: [-160, 135, -181], // (at the wall, 60 up)
+				rotation: [0, -Math.PI / 2, 0]
+			}]
+		},
 		mirror: {
 			parts: [{ // the top floor's bathroom: on the north wall, over the sink
 				width: 36,
