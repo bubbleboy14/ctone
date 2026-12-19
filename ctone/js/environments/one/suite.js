@@ -264,6 +264,26 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					rotation: [0, -P2, 0]
 				}]
 			},
+			paperroll: { // (see zero.core.PaperRoll - on brass stands: it's a nice place)
+				parts: [{ // bathroom - a floor stand beside the toilet (on its tub side), in easy reach: the
+					// roll on its arm (toward the room), its end folded to a point, two spares under it
+					stand: true,
+					finish: "brass",
+					left: 0.85,
+					strip: 5,
+					point: true,
+					spares: 2,
+					position: [-294, FL, 386],
+					rotation: [0, P, 0] // (its loose end toward the toilet)
+				}, { // kitchen - paper towels, on the back counter (its top at floor + 85), by the sink
+					paper: "towel",
+					stand: true,
+					finish: "brass",
+					left: 0.85,
+					strip: 4,
+					position: [-380, FL + 85, -435]
+				}]
+			},
 			bathtub: {
 				parts: [{ // bathroom, back against the front wall, in the left corner
 					variety: "white",
