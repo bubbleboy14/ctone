@@ -163,5 +163,32 @@ templates.one.person = {
 		},
 		size: { body: { scale: { width: 0.8, height: 0.8, depth: 0.8 } } },
 		gear: { worn: { spine: { neck: "procedural.worn_neck.bowtie" } } }
+	},
+	biff: { // (not an animal)
+		morphs: { chiseled: 1 },
+		bodymorphs: { buff: 1, chubby: 0 },
+		fur: { length: 0 },
+		hair: { variety: "crewcut", color: 0x9a7440 },
+		beard: { variety: "handlebar", color: 0x9a7440 },
+		tail: "bald",
+		voice: "am_fenrir",
+		mood: { // cocky, loud, not a deep thinker
+			mad: 0.25,
+			happy: 0.5,
+			sad: 0,
+			ego: 1,
+			pitch: 0.1,
+			rate: 0.5,
+			energy: 0.8,
+			suspicion: 0.2,
+			curiosity: 0.15
+		},
+		vibes: {
+			pumped: { mad: 0.2, happy: 0.9, ego: 1, energy: 1, rate: 0.8 },
+			flexing: { happy: 0.7, ego: 1, energy: 0.5, rate: 0.3, curiosity: 0 },
+			"tough guy": { mad: 0.9, happy: 0, ego: 1, energy: 0.8, suspicion: 0.7 }
+		},
+		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
+		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
 	}
 };
