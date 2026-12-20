@@ -7,6 +7,7 @@
 //   fur: the head's (zero.core.fur's opts - length 0 for none)
 //   hair, beard, tail: a zero.base.body[kind] variety ("bald" for none) - or { variety, color, and opts over the
 //     variety's: eg strand }
+//   wings: likewise (a zero.base.body.wings variety) - left out, another preset's come off
 //   voice
 //   mood: its default one (and default vibe)
 //   vibes: more of them, by name
@@ -165,32 +166,34 @@ templates.one.person = {
 		size: { body: { scale: { width: 0.8, height: 0.8, depth: 0.8 } } },
 		gear: { worn: { spine: { neck: "procedural.worn_neck.bowtie" } } }
 	},
-	biff: { // (not an animal)
-		morphs: { chiseled: 1 },
-		bodymorphs: { buff: 1, chubby: 0 },
-		fur: { length: 0 },
-		hair: { variety: "crewcut", color: 0x9a7440 },
-		beard: { variety: "handlebar", color: 0x9a7440 },
+	bat: { // (a person-sized one)
+		morphs: { bat: 1 },
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0x8a625c,
+		fur: { length: 0.8, density: 320, color: 0x5a4438 },
+		hair: "bald",
+		beard: "bald",
 		tail: "bald",
-		voice: "am_fenrir",
-		mood: { // cocky, loud, not a deep thinker
-			mad: 0.25,
-			happy: 0.5,
-			sad: 0,
-			ego: 1,
-			pitch: 0.1,
-			rate: 0.5,
-			energy: 0.8,
-			suspicion: 0.2,
-			curiosity: 0.15
+		wings: { variety: "bat", color: 0x3c2226, size: 1.25 },
+		voice: "am_echo",
+		mood: { // nocturnal, dramatic, a good listener
+			mad: 0.1,
+			happy: 0.4,
+			sad: 0.1,
+			ego: 0.5,
+			pitch: 0.9,
+			rate: 0.6,
+			energy: 0.6,
+			suspicion: 0.5,
+			curiosity: 0.9
 		},
 		vibes: {
-			pumped: { mad: 0.2, happy: 0.9, ego: 1, energy: 1, rate: 0.8 },
-			flexing: { happy: 0.7, ego: 1, energy: 0.5, rate: 0.3, curiosity: 0 },
-			"tough guy": { mad: 0.9, happy: 0, ego: 1, energy: 0.8, suspicion: 0.7 }
+			echolocating: { happy: 0.2, pitch: 1, energy: 0.7, curiosity: 1, suspicion: 0.6 },
+			swooping: { mad: 0.3, happy: 0.8, ego: 0.9, energy: 1, rate: 0.9 },
+			roosting: { happy: 0.4, energy: 0.05, rate: 0, curiosity: 0.1, suspicion: 0.2 }
 		},
-		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
-		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
+		size: { body: { scale: { width: 0.88, height: 0.88, depth: 0.88 } } },
+		gear: { worn: { spine: { head: null, neck: null } } }
 	},
 	devil: {
 		morphs: { devil: 1 }, // (horns and all)
@@ -200,6 +203,7 @@ templates.one.person = {
 		hair: "bald",
 		beard: { variety: "goatee", color: 0x140c0c },
 		tail: { variety: "devil", color: 0xb01810 },
+		wings: { variety: "bat", color: 0x5c100c, size: 1.15 },
 		voice: "bm_lewis",
 		mood: { // suave, scheming, pleased with himself
 			mad: 0.2,
@@ -416,5 +420,32 @@ templates.one.person = {
 			worn: { spine: { head: null, neck: null } },
 			held: { right: "procedural.held.club" }
 		}
+	},
+	biff: { // (not an animal)
+		morphs: { chiseled: 1 },
+		bodymorphs: { buff: 1, chubby: 0 },
+		fur: { length: 0 },
+		hair: { variety: "crewcut", color: 0x9a7440 },
+		beard: { variety: "handlebar", color: 0x9a7440 },
+		tail: "bald",
+		voice: "am_fenrir",
+		mood: { // cocky, loud, not a deep thinker
+			mad: 0.25,
+			happy: 0.5,
+			sad: 0,
+			ego: 1,
+			pitch: 0.1,
+			rate: 0.5,
+			energy: 0.8,
+			suspicion: 0.2,
+			curiosity: 0.15
+		},
+		vibes: {
+			pumped: { mad: 0.2, happy: 0.9, ego: 1, energy: 1, rate: 0.8 },
+			flexing: { happy: 0.7, ego: 1, energy: 0.5, rate: 0.3, curiosity: 0 },
+			"tough guy": { mad: 0.9, happy: 0, ego: 1, energy: 0.8, suspicion: 0.7 }
+		},
+		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
+		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
 	}
 };
