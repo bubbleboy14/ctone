@@ -5,6 +5,8 @@
 //   bodymorphs: likewise, the body's
 //   skin: the head's color (multiplies its texture)
 //   fur: the head's (zero.core.fur's opts - length 0 for none)
+//   outfit: what it wears - see zero.core.outfit, templates.one.outfit (puts the body on its "default" uv map)
+//   bodyfur: the body's, where it's bare - true for like the head's, or zero.core.fur's opts (length 0 for none)
 //   hair, beard, tail: a zero.base.body[kind] variety ("bald" for none) - or { variety, color, and opts over the
 //     variety's: eg strand }
 //   wings: likewise (a zero.base.body.wings variety) - left out, another preset's come off
@@ -31,6 +33,8 @@ templates.one.person = {
 				fur: { length: 1.5, part: [0, -100, 0], droop: 0 }
 			}
 		},
+		outfit: { bottom: { style: "shorts", color: 0x7c2f3c, color2: 0xe8c98a } },
+		bodyfur: true,
 		voice: "af_nicole",
 		mood: { // aloof, nosy, unimpressed
 			mad: 0,
@@ -67,6 +71,12 @@ templates.one.person = {
 				fur: { length: 0.6, part: [0, -100, 0], droop: 0 }
 			}
 		},
+		outfit: { // a boxer, what else
+			top: { style: "tank", color: 0xf0ece4, color2: 0xa82626 },
+			bottom: { style: "shorts", color: 0xa82626, color2: 0xf2e6c8 },
+			gloves: { style: "wraps", color: 0xf0ece4 }
+		},
+		bodyfur: true,
 		voice: "am_onyx",
 		mood: { // gruff, stubborn - and a softy
 			mad: 0.35,
@@ -109,6 +119,11 @@ templates.one.person = {
 				taper: [0.95, 0.95, 0.95]
 			}
 		},
+		outfit: {
+			top: { style: "tee", color: 0xf0d9a8, color2: 0xb0443c, pattern: "stripes" },
+			bottom: { style: "jeans", color: 0x4c6da0, color2: 0xd89a4c }
+		},
+		bodyfur: { length: 0 },
 		voice: "am_puck",
 		mood: { // jolly, hungry, unbothered
 			mad: 0,
@@ -146,6 +161,8 @@ templates.one.person = {
 				fur: { length: 2.5, root: 0.75, part: [0, -100, 0], droop: 0, comb: 0.3 }
 			}
 		},
+		outfit: { bottom: { style: "trousers", color: 0x23232c, color2: 0x101014 } }, // (to go with the bowtie)
+		bodyfur: true,
 		voice: "af_sky",
 		mood: { // skittish, sweet, quick
 			mad: 0,
@@ -175,6 +192,8 @@ templates.one.person = {
 		beard: "bald",
 		tail: "bald",
 		wings: { variety: "bat", color: 0x3c2226, size: 1.25 },
+		outfit: { bottom: { style: "trousers", color: 0x2a2230, color2: 0x14101a } },
+		bodyfur: true,
 		voice: "am_echo",
 		mood: { // nocturnal, dramatic, a good listener
 			mad: 0.1,
@@ -204,6 +223,12 @@ templates.one.person = {
 		beard: { variety: "goatee", color: 0x140c0c },
 		tail: { variety: "devil", color: 0xb01810 },
 		wings: { variety: "bat", color: 0x5c100c, size: 1.15 },
+		outfit: {
+			top: { style: "shirt", color: 0x1c1618, color2: 0xc02418 },
+			bottom: { style: "trousers", color: 0x5a1014, color2: 0x120c0c },
+			shoes: { style: "shoes", color: 0x1c1416, color2: 0xa01c14 }
+		},
+		bodyfur: { length: 0 },
 		voice: "bm_lewis",
 		mood: { // suave, scheming, pleased with himself
 			mad: 0.2,
@@ -235,6 +260,11 @@ templates.one.person = {
 		hair: "bald",
 		beard: "bald",
 		tail: "bald",
+		outfit: {
+			top: { style: "tunic", color: 0x7a6240, color2: 0x3c2a1a },
+			gloves: { style: "wraps", color: 0x9a8a66 }
+		},
+		bodyfur: { length: 0 },
 		voice: "bm_fable",
 		mood: { // greedy, jumpy, delighted by trouble
 			mad: 0.2,
@@ -266,6 +296,12 @@ templates.one.person = {
 		hair: { variety: "warhawk", color: 0x1c1512 },
 		beard: "tusks",
 		tail: "bald",
+		outfit: { // (nothing in the way of the pauldrons)
+			bottom: { style: "trousers", color: 0x4a3626, color2: 0x1f1712 },
+			shoes: { style: "boots", color: 0x3a2a20, color2: 0x1a1411 },
+			gloves: { style: "wraps", color: 0x6e5a42 }
+		},
+		bodyfur: { length: 0 },
 		voice: "am_adam",
 		mood: { // blunt, proud, quick to anger
 			mad: 0.6,
@@ -301,6 +337,12 @@ templates.one.person = {
 		hair: { variety: "longhair", color: 0xc4a468 },
 		beard: "bald",
 		tail: "bald",
+		outfit: {
+			top: { style: "tunic", color: 0x4d7358, color2: 0xb79a5a },
+			bottom: { style: "leggings", color: 0xcfc6b0, color2: 0x8a7a58 },
+			shoes: { style: "boots", color: 0x77583a, color2: 0x4a3522 }
+		},
+		bodyfur: { length: 0 },
 		voice: "bf_emma",
 		mood: { // serene, wry, a little superior
 			mad: 0,
@@ -332,6 +374,13 @@ templates.one.person = {
 		hair: { variety: "longhair", color: 0x9a3d14, fur: { length: 2 } },
 		beard: { variety: "dwarven", color: 0x9a3d14 },
 		tail: "bald",
+		outfit: {
+			top: { style: "tunic", color: 0x7c2c24, color2: 0x4a3018 },
+			bottom: { style: "trousers", color: 0x4c4236, color2: 0x2a2018 },
+			shoes: { style: "boots", color: 0x4a3222, color2: 0x221812 },
+			gloves: { style: "gloves", color: 0x5c4028, color2: 0x33241a }
+		},
+		bodyfur: { length: 0 },
 		voice: "bm_george",
 		mood: { // gruff, loyal, holds a grudge
 			mad: 0.4,
@@ -363,6 +412,11 @@ templates.one.person = {
 		hair: { variety: "mop", color: 0x6b3f1d },
 		beard: "bald",
 		tail: "bald",
+		outfit: { // (breeches - and never any shoes)
+			top: { style: "shirt", color: 0xf0e6cc, color2: 0x8a6a3a },
+			bottom: { style: "shorts", color: 0x5f6b3a, color2: 0x4c562e }
+		},
+		bodyfur: { length: 0 },
 		voice: "bm_daniel",
 		mood: { // cheerful, homely, braver than expected
 			mad: 0,
@@ -398,6 +452,11 @@ templates.one.person = {
 		hair: { variety: "mop", color: 0x3a3f26, fur: { length: 3.4, density: 90, curl: 0, sparse: true } }, // (more moss than hair)
 		beard: "bald",
 		tail: "bald",
+		outfit: {
+			bottom: { style: "shorts", color: 0x5a4a34, color2: 0x3c3022 },
+			gloves: { style: "wraps", color: 0x7a6c50 }
+		},
+		bodyfur: { length: 0 },
 		voice: "am_eric",
 		mood: { // dim, grumpy, easily distracted
 			mad: 0.4,
@@ -428,6 +487,12 @@ templates.one.person = {
 		hair: { variety: "crewcut", color: 0x9a7440 },
 		beard: { variety: "handlebar", color: 0x9a7440 },
 		tail: "bald",
+		outfit: {
+			top: { style: "tank", color: 0xf2f2f2, color2: 0xd8d8d8 },
+			bottom: { style: "jeans", color: 0x3f5f92, color2: 0xc98b45 },
+			shoes: { style: "sneakers", color: 0xc03028, color2: 0xf6f6f6 }
+		},
+		bodyfur: { length: 0 },
 		voice: "am_fenrir",
 		mood: { // cocky, loud, not a deep thinker
 			mad: 0.25,

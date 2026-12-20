@@ -1,4 +1,8 @@
 BASE = {}
+BODY = { # new characters' (without these: the legacy uv map, no outfit - see ctzero's zero.core.outfit)
+    "uvmap": "default",
+    "outfit": "templates.one.outfit.casual"
+}
 ASSETS = {
     "texture": "maps/one/shirt.jpg",
     "stripset": "models/one/body.js",

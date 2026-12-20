@@ -3,7 +3,7 @@ from datetime import datetime
 from cantools.util import rm, log, read, write, error
 from cantools import config
 from model import db, Member, Part, Thing, Person, Room, Asset
-from .templater.defaults import ASSETS, BASE, HEADGEAR, LIGHTS, VIBES
+from .templater.defaults import ASSETS, BASE, BODY, HEADGEAR, LIGHTS, VIBES
 from .templater import generators
 from .convert_obj_three import convert_ascii
 
@@ -198,7 +198,10 @@ def parts(name, owner):
     opts = BASE.copy()
     for key in ASSETS:
         opts[key] = asset(key, owner=owner)
-    return part(generators.body(opts), owner)
+    bod = part(generators.body(opts), owner)
+    bod.opts = BODY.copy() # (the part's - its base thing's shared with everybody else)
+    bod.put()
+    return bod
 #    return part(generators.body(opts, gear(name, owner)), owner)
 
 def person(name, owner=None, responses={}, voice="af_heart", admin=False, email_domain=None, body_generator=parts):
