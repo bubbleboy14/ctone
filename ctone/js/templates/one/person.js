@@ -378,7 +378,11 @@ templates.one.person = {
 		},
 		size: { body: { scale: { width: 0.78, height: 0.66, depth: 0.78 } } },
 		gear: {
-			worn: { spine: { head: null, neck: null } },
+			worn: {
+				spine: { head: null, neck: null },
+				left: { leg: { ankle: "procedural.worn_ankle.hobbitfoot.left" } }, // (big and hairy)
+				right: { leg: { ankle: "procedural.worn_ankle.hobbitfoot.right" } }
+			},
 			held: { right: "procedural.held.fryingpan" }
 		}
 	},
