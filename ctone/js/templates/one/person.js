@@ -190,5 +190,36 @@ templates.one.person = {
 		},
 		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
 		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
+	},
+	devil: {
+		morphs: { devil: 1 }, // (horns and all)
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0xd02418,
+		fur: { map: "/maps/one/horns.png", length: 0.0001, lift: 0, layers: 1, least: 1, color: 0x2a1c1a, root: 1 }, // (just a dark coat on the horns)
+		hair: "bald",
+		beard: { variety: "goatee", color: 0x140c0c },
+		tail: { variety: "devil", color: 0xb01810 },
+		voice: "bm_lewis",
+		mood: { // suave, scheming, pleased with himself
+			mad: 0.2,
+			happy: 0.5,
+			sad: 0,
+			ego: 1,
+			pitch: 0,
+			rate: 0.25,
+			energy: 0.4,
+			suspicion: 0.5,
+			curiosity: 0.7
+		},
+		vibes: {
+			tempting: { mad: 0, happy: 0.8, ego: 0.8, energy: 0.3, rate: 0.1, curiosity: 1 },
+			wrathful: { mad: 1, happy: 0, ego: 1, energy: 1, rate: 0.7, suspicion: 0.8 },
+			gloating: { mad: 0.1, happy: 1, ego: 1, energy: 0.6, suspicion: 0 }
+		},
+		size: { body: { scale: { width: 1, height: 1.06, depth: 1 } } },
+		gear: {
+			worn: { spine: { head: null, neck: null } }, // (no hats: the horns would go through)
+			held: { right: "procedural.held.pitchfork" }
+		}
 	}
 };
