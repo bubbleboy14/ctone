@@ -288,5 +288,129 @@ templates.one.person = {
 			},
 			held: { right: "procedural.held.battleaxe" }
 		}
+	},
+	elf: { // tall, slender, has seen centuries of this
+		morphs: { elf: 1 },
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0xffece0,
+		fur: { length: 0 },
+		hair: { variety: "longhair", color: 0xc4a468 },
+		beard: "bald",
+		tail: "bald",
+		voice: "bf_emma",
+		mood: { // serene, wry, a little superior
+			mad: 0,
+			happy: 0.4,
+			sad: 0.2,
+			ego: 0.8,
+			pitch: 0.5,
+			rate: 0.2,
+			energy: 0.4,
+			suspicion: 0.4,
+			curiosity: 0.6
+		},
+		vibes: {
+			stargazing: { happy: 0.6, sad: 0.3, energy: 0.1, rate: 0, curiosity: 0.9, suspicion: 0 },
+			vigilant: { mad: 0.2, happy: 0, energy: 0.7, rate: 0.5, curiosity: 0.8, suspicion: 1 },
+			disdainful: { mad: 0.4, happy: 0, ego: 1, energy: 0.2, curiosity: 0 }
+		},
+		size: { body: { scale: { width: 0.94, height: 1.1, depth: 0.94 } } },
+		gear: {
+			worn: { spine: { head: "procedural.worn_head.circlet", neck: null } },
+			held: { right: "procedural.held.longbow" }
+		}
+	},
+	dwarf: { // short, stout, mostly beard
+		morphs: { dwarf: 1 },
+		bodymorphs: { buff: 1, chubby: 0.4 },
+		skin: 0xffc9ae,
+		fur: { length: 0 },
+		hair: { variety: "longhair", color: 0x9a3d14, fur: { length: 2 } },
+		beard: { variety: "dwarven", color: 0x9a3d14 },
+		tail: "bald",
+		voice: "bm_george",
+		mood: { // gruff, loyal, holds a grudge
+			mad: 0.4,
+			happy: 0.4,
+			sad: 0,
+			ego: 0.8,
+			pitch: 0,
+			rate: 0.4,
+			energy: 0.6,
+			suspicion: 0.7,
+			curiosity: 0.3
+		},
+		vibes: {
+			carousing: { mad: 0, happy: 1, ego: 0.9, energy: 1, rate: 0.7, suspicion: 0 },
+			prospecting: { mad: 0, happy: 0.5, energy: 0.6, curiosity: 1, suspicion: 0.4 },
+			grudging: { mad: 0.9, happy: 0, sad: 0.2, ego: 1, energy: 0.5, suspicion: 1 }
+		},
+		size: { body: { scale: { width: 1.02, height: 0.78, depth: 1.02 } } },
+		gear: {
+			worn: { spine: { head: "procedural.worn_head.dwarfhelm", neck: null } },
+			held: { right: "procedural.held.warhammer" }
+		}
+	},
+	hobbit: { // small, merry, wondering about lunch
+		morphs: { hobbit: 1 },
+		bodymorphs: { buff: 0, chubby: 0.5 },
+		skin: 0xffe2cc,
+		fur: { length: 0 },
+		hair: { variety: "mop", color: 0x6b3f1d },
+		beard: "bald",
+		tail: "bald",
+		voice: "bm_daniel",
+		mood: { // cheerful, homely, braver than expected
+			mad: 0,
+			happy: 0.9,
+			sad: 0,
+			ego: 0.2,
+			pitch: 0.7,
+			rate: 0.5,
+			energy: 0.5,
+			suspicion: 0.2,
+			curiosity: 0.7
+		},
+		vibes: {
+			"second breakfast": { happy: 1, energy: 0.7, curiosity: 0.8, suspicion: 0 },
+			homesick: { happy: 0.1, sad: 0.8, energy: 0.2, rate: 0.2, curiosity: 0.1 },
+			plucky: { mad: 0.4, happy: 0.3, ego: 0.6, energy: 1, suspicion: 0.5 }
+		},
+		size: { body: { scale: { width: 0.78, height: 0.66, depth: 0.78 } } },
+		gear: {
+			worn: { spine: { head: null, neck: null } },
+			held: { right: "procedural.held.fryingpan" }
+		}
+	},
+	troll: { // enormous, slow, hungry
+		morphs: { troll: 1 },
+		bodymorphs: { buff: 1, chubby: 0.6 },
+		skin: 0x7f9c86,
+		fur: { length: 0 },
+		hair: { variety: "mop", color: 0x3a3f26, fur: { length: 3.4, density: 90, curl: 0, sparse: true } }, // (more moss than hair)
+		beard: "bald",
+		tail: "bald",
+		voice: "am_eric",
+		mood: { // dim, grumpy, easily distracted
+			mad: 0.4,
+			happy: 0.2,
+			sad: 0.1,
+			ego: 0.5,
+			pitch: 0,
+			rate: 0,
+			energy: 0.2,
+			suspicion: 0.4,
+			curiosity: 0.3
+		},
+		vibes: {
+			smashing: { mad: 1, happy: 0.5, ego: 0.8, energy: 1, rate: 0.4 },
+			"under the bridge": { mad: 0.3, happy: 0, energy: 0.1, rate: 0, suspicion: 1 },
+			befuddled: { mad: 0, happy: 0.3, ego: 0.1, energy: 0.2, rate: 0, curiosity: 1, suspicion: 0.2 }
+		},
+		size: { body: { scale: { width: 1.4, height: 1.32, depth: 1.4 } } },
+		gear: {
+			worn: { spine: { head: null, neck: null } },
+			held: { right: "procedural.held.club" }
+		}
 	}
 };
