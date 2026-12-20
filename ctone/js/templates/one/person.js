@@ -11,7 +11,8 @@
 //   mood: its default one (and default vibe)
 //   vibes: more of them, by name
 //   size: the default mod - eg { body: { scale: { height, width, depth } } }
-//   gear: worn and held - { worn: { spine: { neck: key } } }, with procedural keys (eg "procedural.worn_neck.collar")
+//   gear: worn and held - { worn: { spine: { neck: key } } }, with procedural keys (eg "procedural.worn_neck.collar" -
+//     or on a side, "procedural.worn_shoulder.spikes.left": see zero.core.Body.gear())
 templates.one.person = {
 	cat: {
 		morphs: { cat: 1 },
@@ -220,6 +221,72 @@ templates.one.person = {
 		gear: {
 			worn: { spine: { head: null, neck: null } }, // (no hats: the horns would go through)
 			held: { right: "procedural.held.pitchfork" }
+		}
+	},
+	goblin: { // small, green, up to something
+		morphs: { goblin: 1 },
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0x62b840,
+		fur: { length: 0 },
+		hair: "bald",
+		beard: "bald",
+		tail: "bald",
+		voice: "bm_fable",
+		mood: { // greedy, jumpy, delighted by trouble
+			mad: 0.2,
+			happy: 0.6,
+			sad: 0,
+			ego: 0.4,
+			pitch: 1,
+			rate: 0.8,
+			energy: 0.9,
+			suspicion: 0.9,
+			curiosity: 1
+		},
+		vibes: {
+			sneaking: { happy: 0.3, energy: 0.4, rate: 0.2, suspicion: 1, curiosity: 1 },
+			cackling: { mad: 0.2, happy: 1, ego: 0.8, energy: 1, rate: 1 },
+			cowering: { mad: 0, happy: 0, sad: 0.6, ego: 0, energy: 0.7, suspicion: 1, curiosity: 0 }
+		},
+		size: { body: { scale: { width: 0.78, height: 0.7, depth: 0.78 } } },
+		gear: {
+			worn: { spine: { neck: null } },
+			held: { right: "procedural.held.dagger" }
+		}
+	},
+	orc: { // big, green, not up for discussion
+		morphs: { orc: 1 },
+		bodymorphs: { buff: 1, chubby: 0 },
+		skin: 0x6f9a4c,
+		fur: { length: 0 },
+		hair: { variety: "warhawk", color: 0x1c1512 },
+		beard: "tusks",
+		tail: "bald",
+		voice: "am_adam",
+		mood: { // blunt, proud, quick to anger
+			mad: 0.6,
+			happy: 0.1,
+			sad: 0,
+			ego: 0.9,
+			pitch: 0,
+			rate: 0.2,
+			energy: 0.6,
+			suspicion: 0.6,
+			curiosity: 0.1
+		},
+		vibes: {
+			warpath: { mad: 1, happy: 0.2, ego: 1, energy: 1, rate: 0.6 },
+			feasting: { mad: 0, happy: 1, energy: 0.7, suspicion: 0.1 },
+			brooding: { mad: 0.5, happy: 0, sad: 0.3, energy: 0.1, rate: 0, suspicion: 0.8 }
+		},
+		size: { body: { scale: { width: 1.22, height: 1.12, depth: 1.22 } } },
+		gear: {
+			worn: {
+				spine: { neck: "procedural.worn_neck.spikecollar" },
+				left: { arm: { shoulder: "procedural.worn_shoulder.pauldron.left" } },
+				right: { arm: { shoulder: "procedural.worn_shoulder.pauldron.right" } }
+			},
+			held: { right: "procedural.held.battleaxe" }
 		}
 	}
 };
