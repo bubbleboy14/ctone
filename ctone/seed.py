@@ -6,7 +6,7 @@ seeder script -- create initial stuff
 
 from cantools.util import log
 from .templater import generators
-from .spawners import thing, person, asset, room, furnishing, elemental
+from .spawners import thing, person, classic, asset, room, furnishing, elemental
 from .templater.defaults import HAIRZ, HEADSKINZ, FURNISHINGS, ELEMENTALS, RESPONSES
 
 PEOPLE = ["sassy"]
@@ -35,7 +35,7 @@ def extras(owner):
 def seed():
     log("seeding database", important=True)
     for n in range(len(PEOPLE)):
-        p = person(PEOPLE[n], responses=RESPONSES, admin=True, email_domain=EDOM)
+        p = person(PEOPLE[n], responses=RESPONSES, admin=True, email_domain=EDOM, body_generator=classic)
         room(ROOMZ[n], p.owners[0])
     for k, v in FURNISHINGS.items():
         furnishing(k, p.owners[0], v)

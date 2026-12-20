@@ -6,6 +6,7 @@
 //   skin: the head's color (multiplies its texture)
 //   fur: the head's (zero.core.fur's opts - length 0 for none)
 //   outfit: what it wears - see zero.core.outfit, templates.one.outfit (puts the body on its "default" uv map)
+//   texture: the body's own, instead of an outfit - on its "legacy" uv map
 //   bodyfur: the body's, where it's bare - true for like the head's, or zero.core.fur's opts (length 0 for none)
 //   hair, beard, tail: a zero.base.body[kind] variety ("bald" for none) - or { variety, color, and opts over the
 //     variety's: eg strand }
@@ -512,5 +513,29 @@ templates.one.person = {
 		},
 		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
 		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
+	},
+	sassy: { // the original: how new characters used to start out (but curvier)
+		morphs: {}, // (so, any other preset's come off)
+		bodymorphs: { buff: 0, curvy: 1, chubby: 0 },
+		fur: { length: 0 },
+		hair: "pony",
+		beard: "bald",
+		tail: "bald",
+		texture: "/maps/one/shirt.jpg",
+		bodyfur: { length: 0 },
+		voice: "af_heart",
+		mood: { // (nothing in particular)
+			mad: 0,
+			happy: 0,
+			sad: 0,
+			ego: 0.5,
+			pitch: 0.5,
+			rate: 0.5,
+			energy: 0.5,
+			suspicion: 0.5,
+			curiosity: 0.5
+		},
+		size: { body: { scale: { width: 1, height: 1, depth: 1 } } },
+		gear: { worn: { spine: { head: null, neck: null } } }
 	}
 };

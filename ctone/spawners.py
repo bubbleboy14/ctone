@@ -193,16 +193,22 @@ def gear(name, owner):
                 setattr(g, prop, asset(prop, g[prop], owner=owner))
     return gz
 
-def parts(name, owner):
+def parts(name, owner, classic=False):
     log("body (parts): %s"%(name,), 1)
     opts = BASE.copy()
     for key in ASSETS:
         opts[key] = asset(key, owner=owner)
+    if classic:
+        opts["pony"] = True
     bod = part(generators.body(opts), owner)
-    bod.opts = BODY.copy() # (the part's - its base thing's shared with everybody else)
-    bod.put()
+    if not classic:
+        bod.opts = BODY.copy() # (the part's - its base thing's shared with everybody else)
+        bod.put()
     return bod
 #    return part(generators.body(opts, gear(name, owner)), owner)
+
+def classic(name, owner): # the original look: ponytail, legacy uv map (as in ctone's templates.one.person.sassy)
+    return parts(name, owner, True)
 
 def person(name, owner=None, responses={}, voice="af_heart", admin=False, email_domain=None, body_generator=parts):
     log("person: %s"%(name,))

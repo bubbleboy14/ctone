@@ -70,12 +70,12 @@ def body(opts): # disabled headgear for now...
                 "mti": {
                     "2": 1
                 }
-            }, {
+            }] + (opts.get("pony") and [{
                 "name": "pony",
                 "kind": "hair",
                 "bone": 4,
                 "custom": "custom.one.pony"
-            }]
+            }] or [])
         }]
     }
 
