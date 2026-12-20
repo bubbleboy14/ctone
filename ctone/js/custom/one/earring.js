@@ -6,8 +6,6 @@ custom.one.earring = function(opts) {
 	var skull_earringGroup=new THREE.Object3D();
 	var skulljawMesh = new THREE.Mesh( );
 	var skullheadMesh = new THREE.Mesh( );
-	var skulljawLoader = new THREE.JSONLoader(true);
-	var skullheadLoader = new THREE.JSONLoader(true);
 	var hair_geometry = new THREE.CubeGeometry( 2, 2, 2 );
 	var skull_material;
 	var cube_skull_0;
@@ -80,7 +78,7 @@ custom.one.earring = function(opts) {
 	//////// TREADMILL CONTINUES -->  --->  ------>
 	/////   PENDULUM 2_2:
 	pendulum2_2 = new THREE.Object3D();  // cube2_2 is skull instead of a cube
-	skullheadLoader.load( "/models/one/star.js", function(geometry){  //skullhead_s.js
+	zero.core.util.load("JSONLoader", "/models/one/star.js", function(geometry){  //skullhead_s.js
 		cube2_2 = new THREE.Mesh( geometry, skull_material );
 		cube2_2.position.set(0, 0, 0);
 		cube2_2.rotation.set(0, 0, 0);
@@ -93,7 +91,7 @@ custom.one.earring = function(opts) {
 	//////// TREADMILL CONTINUES -->  --->  ------>
 	/////   PENDULUM 2_3:
 	pendulum2_3 = new THREE.Object3D();  // cube2_3 is skull instead of a cube
-	skulljawLoader.load( "/models/one/skulljaw_s.js", function(geometry){   
+	zero.core.util.load("JSONLoader", "/models/one/skulljaw_s.js", function(geometry){   
 		cube2_3 = new THREE.Mesh( geometry, skull_material );
 		cube2_3.position.set(0, -1.65, 0);
 		cube2_3.rotation.set(0, 0, 0);
