@@ -117,6 +117,13 @@ environments.one.apartment = {
 		}
 	},
 	fixtures: { // unpowered built-ins (no circuit)
+		vent: { // the air handler's (see zero.core.Appliance.Vent - and one.airroom): the east hallways' outer wall (x 250),
+			// up high, north of the radiators - 2nd floor (its ceiling's at y 65) and 3rd (its, the roof - 300)
+			parts: [35, 240].map(y => ({
+				position: [249.5, y, -40],
+				rotation: [0, -Math.PI / 2, 0]
+			}))
+		},
 		radiator: { // the boiler's (see zero.core.Appliance.Radiator): the east hallways' outer wall (x 250), partway
 			// down - 2nd floor (its floor's top: y -125) and 3rd (75)
 			parts: [-125, 75].map(y => ({

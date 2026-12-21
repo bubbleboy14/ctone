@@ -240,6 +240,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			vent: { // the air handler's (see zero.core.Appliance.Vent - and one.airroom): up high, tissue strips on them
+				parts: [{ // dining: the back wall, over the mirror
+					position: [0, 100, -449.5]
+				}, { // living: the right wall, toward the front
+					position: [549.5, 100, 330],
+					rotation: [0, -P2, 0]
+				}]
+			},
 			radiator: { // the boiler's (see zero.core.Appliance.Radiator) - freshly painted (it's a nice place)
 				parts: [{ // dining: the back wall, under the mirror
 					sections: 14,

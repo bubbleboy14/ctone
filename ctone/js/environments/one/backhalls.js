@@ -6,7 +6,7 @@
 // the south end (past it, on the east wall, the building world's door to the splitroom). the
 // elevator's machine room is off the west wall's north part (top and middle levels), and the
 // trash room's off the bottom level's west wall, south end (under the machine room's door) - and the sewage
-// room's off it too, north of that
+// room's off it too, north of that. the air room's off the middle level's west wall, south end (between them)
 environments.one.backhalls = {
 	texture: "/maps/one/yellowcloth.jpg",
 	shadows: true,

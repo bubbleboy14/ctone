@@ -145,6 +145,12 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			vent: { // the air handler's (see zero.core.Appliance.Vent - and one.airroom): the back wall, up high, over
+				// the futon - tissue strips on it, blowing (or not)
+				parts: [{
+					position: [80, 100, -299.5]
+				}]
+			},
 			radiator: { // the boiler's (see zero.core.Appliance.Radiator): the front wall, between the switches and
 				// the bathroom - air-locked (it bangs, and only gets lukewarm, till it's bled with a screwdriver)
 				parts: [{
