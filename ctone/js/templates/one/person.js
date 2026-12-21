@@ -17,16 +17,23 @@
 //   size: the default mod - eg { body: { scale: { height, width, depth } } }
 //   gear: worn and held - { worn: { spine: { neck: key } } }, with procedural keys (eg "procedural.worn_neck.collar" -
 //     or on a side, "procedural.worn_shoulder.spikes.left": see zero.core.Body.gear())
+// variance: anything (a whole block, or any value in one) may be a spec instead, rolled each time it's applied (see
+// vu.base._.roll()):
+//   { $pick: [a, b, ...], $weights: [3, 1, ...] }: one of them (weights optional: eg the first three times as often)
+//   { $chance: 0.3, $value: v, $else: w }: v, that often - or else w (no $else: left out - eg wings, so they come off)
+//   { $range: [lo, hi] }: a number between
+//   { $color: [c1, c2] }: a color between
+//   any of them with $as: "name" - each with that name comes out the same way (eg fur and tail the same color)
 templates.one.person = {
 	cat: {
 		morphs: { cat: 1 },
 		bodymorphs: { buff: 0, chubby: 0 }, // (in case it was a bulldog or a pig)
-		fur: { length: 1, density: 300, color: 0xc98a4b },
+		fur: { length: 1, density: 300, color: { $pick: [0xc98a4b, 0x8c8c90, 0x2e2a28, 0xe8dcc2, 0x8a6a48], $as: "coat" } },
 		hair: "bald",
 		beard: "whiskers",
 		tail: {
 			variety: "cat",
-			color: 0xc98a4b,
+			color: { $pick: [0xc98a4b, 0x8c8c90, 0x2e2a28, 0xe8dcc2, 0x8a6a48], $as: "coat" },
 			strand: {
 				length: 4,
 				segments: 12,
@@ -53,18 +60,18 @@ templates.one.person = {
 			hunting: { mad: 0.2, happy: 0, energy: 0.8, curiosity: 1, suspicion: 1 },
 			sleepy: { happy: 0.4, energy: 0.1, rate: 0, curiosity: 0.1, suspicion: 0.1 }
 		},
-		size: { body: { scale: { width: 0.88, height: 0.9, depth: 0.88 } } },
-		gear: { worn: { spine: { neck: "procedural.worn_neck.collar" } } }
+		size: { body: { scale: { width: { $range: [0.836, 0.924], $as: "build" }, height: { $range: [0.855, 0.945] }, depth: { $range: [0.836, 0.924], $as: "build" } } } },
+		gear: { worn: { spine: { neck: { $chance: 0.6, $value: "procedural.worn_neck.collar", $else: null } } } }
 	},
 	bulldog: {
 		morphs: { bulldog: 1 },
 		bodymorphs: { buff: 1, chubby: 0 },
-		fur: { length: 0.2, density: 450, color: 0xc49a70, root: 0.65 }, // (short: so its wrinkles show)
+		fur: { length: 0.2, density: 450, color: { $pick: [0xc49a70, 0x6e5440, 0xeae4da], $as: "coat" }, root: 0.65 }, // (short: so its wrinkles show)
 		hair: "bald",
 		beard: "bald",
 		tail: { // just a stub
 			variety: "dog",
-			color: 0xb98d64,
+			color: { $pick: [0xc49a70, 0x6e5440, 0xeae4da], $as: "coat" },
 			strand: {
 				girth: 4,
 				length: 3,
@@ -95,19 +102,19 @@ templates.one.person = {
 			slobbery: { mad: 0, happy: 1, energy: 0.9, suspicion: 0, curiosity: 0.8 },
 			napping: { mad: 0, happy: 0.3, energy: 0.05, rate: 0, curiosity: 0 }
 		},
-		size: { body: { scale: { width: 1.15, height: 0.88, depth: 1.15 } } },
-		gear: { worn: { spine: { neck: "procedural.worn_neck.spikecollar" } } }
+		size: { body: { scale: { width: { $range: [1.092, 1.208], $as: "build" }, height: { $range: [0.836, 0.924] }, depth: { $range: [1.092, 1.208], $as: "build" } } } },
+		gear: { worn: { spine: { neck: { $pick: ["procedural.worn_neck.spikecollar", "procedural.worn_neck.collar"], $weights: [3, 1] } } } }
 	},
 	pig: {
 		morphs: { pig: 1 },
 		bodymorphs: { buff: 0, chubby: 1 },
-		skin: 0xffb3b8,
+		skin: { $color: [0xffc4c4, 0xf29aa4], $as: "pink" },
 		fur: { length: 0 },
 		hair: "bald",
 		beard: "bald",
 		tail: {
 			variety: "pig",
-			color: 0xe8949c,
+			color: { $color: [0xf0aab0, 0xe08890], $as: "pink" },
 			position: [0, 1, -13], // (rooted in its chubby behind)
 			offx: -2.7, // (starts downward, so that the curl comes around outside of the body)
 			strand: {
@@ -142,18 +149,18 @@ templates.one.person = {
 			wallowing: { happy: 1, energy: 0.1, rate: 0, curiosity: 0.1 },
 			squealing: { mad: 0.6, happy: 0, energy: 1, pitch: 1, rate: 1, suspicion: 0.9 }
 		},
-		size: { body: { scale: { width: 1.08, height: 0.92, depth: 1.08 } } },
+		size: { body: { scale: { width: { $range: [1.026, 1.134], $as: "build" }, height: { $range: [0.874, 0.966] }, depth: { $range: [1.026, 1.134], $as: "build" } } } },
 		gear: { worn: { spine: { neck: null } } } // (no collars on pigs)
 	},
 	bunny: {
 		morphs: { bunny: 1 },
 		bodymorphs: { buff: 0, chubby: 0 },
-		fur: { length: 1.2, density: 300, color: 0xf2eee8, root: 0.75 },
+		fur: { length: 1.2, density: 300, color: { $pick: [0xf2eee8, 0x9a7656, 0x9a9898, 0x302c2a], $as: "coat" }, root: 0.75 },
 		hair: "bald",
 		beard: "whiskers",
 		tail: { // a puff
 			variety: "bunny",
-			color: 0xf2eee8,
+			color: { $pick: [0xf2eee8, 0x9a7656, 0x9a9898, 0x302c2a], $as: "coat" },
 			strand: {
 				geokind: "sphereGeometry",
 				length: 4,
@@ -181,18 +188,18 @@ templates.one.person = {
 			startled: { happy: 0, energy: 1, suspicion: 1, curiosity: 0.5 },
 			nibbling: { happy: 0.7, energy: 0.3, suspicion: 0.4, curiosity: 0.3 }
 		},
-		size: { body: { scale: { width: 0.8, height: 0.8, depth: 0.8 } } },
-		gear: { worn: { spine: { neck: "procedural.worn_neck.bowtie" } } }
+		size: { body: { scale: { width: { $range: [0.76, 0.84], $as: "build" }, height: { $range: [0.76, 0.84] }, depth: { $range: [0.76, 0.84], $as: "build" } } } },
+		gear: { worn: { spine: { neck: { $chance: 0.7, $value: "procedural.worn_neck.bowtie", $else: null } } } }
 	},
 	bat: { // (a person-sized one)
 		morphs: { bat: 1 },
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: 0x8a625c,
-		fur: { length: 0.8, density: 320, color: 0x5a4438 },
+		fur: { length: 0.8, density: 320, color: { $color: [0x6a5040, 0x2a2224] } },
 		hair: "bald",
 		beard: "bald",
 		tail: "bald",
-		wings: { variety: "bat", color: 0x3c2226, size: 1.25 },
+		wings: { variety: "bat", color: { $color: [0x4a2a2e, 0x1e1416] }, size: { $range: [1.1, 1.4] } },
 		outfit: { bottom: { style: "trousers", color: 0x2a2230, color2: 0x14101a } },
 		bodyfur: true,
 		voice: "am_echo",
@@ -212,18 +219,18 @@ templates.one.person = {
 			swooping: { mad: 0.3, happy: 0.8, ego: 0.9, energy: 1, rate: 0.9 },
 			roosting: { happy: 0.4, energy: 0.05, rate: 0, curiosity: 0.1, suspicion: 0.2 }
 		},
-		size: { body: { scale: { width: 0.88, height: 0.88, depth: 0.88 } } },
+		size: { body: { scale: { width: { $range: [0.836, 0.924], $as: "build" }, height: { $range: [0.836, 0.924] }, depth: { $range: [0.836, 0.924], $as: "build" } } } },
 		gear: { worn: { spine: { head: null, neck: null } } }
 	},
 	devil: {
 		morphs: { devil: 1 }, // (horns and all)
 		bodymorphs: { buff: 0, chubby: 0 },
-		skin: 0xd02418,
+		skin: { $color: [0xe03020, 0x901410], $as: "red" },
 		fur: { map: "/maps/one/horns.png", length: 0.0001, lift: 0, layers: 1, least: 1, color: 0x2a1c1a, root: 1 }, // (just a dark coat on the horns)
 		hair: "bald",
 		beard: { variety: "goatee", color: 0x140c0c },
-		tail: { variety: "devil", color: 0xb01810 },
-		wings: { variety: "bat", color: 0x5c100c, size: 1.15 },
+		tail: { variety: "devil", color: { $color: [0xc01c14, 0x780c0a], $as: "red" } },
+		wings: { $chance: 0.75, $value: { variety: "bat", color: 0x5c100c, size: { $range: [1, 1.3] } } }, // (left out, they come off)
 		outfit: {
 			top: { style: "shirt", color: 0x1c1618, color2: 0xc02418 },
 			bottom: { style: "trousers", color: 0x5a1014, color2: 0x120c0c },
@@ -247,16 +254,16 @@ templates.one.person = {
 			wrathful: { mad: 1, happy: 0, ego: 1, energy: 1, rate: 0.7, suspicion: 0.8 },
 			gloating: { mad: 0.1, happy: 1, ego: 1, energy: 0.6, suspicion: 0 }
 		},
-		size: { body: { scale: { width: 1, height: 1.06, depth: 1 } } },
+		size: { body: { scale: { width: { $range: [0.95, 1.05], $as: "build" }, height: { $range: [1.007, 1.113] }, depth: { $range: [0.95, 1.05], $as: "build" } } } },
 		gear: {
 			worn: { spine: { head: null, neck: null } }, // (no hats: the horns would go through)
-			held: { right: "procedural.held.pitchfork" }
+			held: { right: { $pick: ["procedural.held.pitchfork", "procedural.held.torch"], $weights: [3, 1] } }
 		}
 	},
 	goblin: { // small, green, up to something
 		morphs: { goblin: 1 },
 		bodymorphs: { buff: 0, chubby: 0 },
-		skin: 0x62b840,
+		skin: { $color: [0x7ac040, 0x4a9a50] },
 		fur: { length: 0 },
 		hair: "bald",
 		beard: "bald",
@@ -283,16 +290,16 @@ templates.one.person = {
 			cackling: { mad: 0.2, happy: 1, ego: 0.8, energy: 1, rate: 1 },
 			cowering: { mad: 0, happy: 0, sad: 0.6, ego: 0, energy: 0.7, suspicion: 1, curiosity: 0 }
 		},
-		size: { body: { scale: { width: 0.78, height: 0.7, depth: 0.78 } } },
+		size: { body: { scale: { width: { $range: [0.741, 0.819], $as: "build" }, height: { $range: [0.665, 0.735] }, depth: { $range: [0.741, 0.819], $as: "build" } } } },
 		gear: {
 			worn: { spine: { neck: null } },
-			held: { right: "procedural.held.dagger" }
+			held: { right: { $pick: ["procedural.held.dagger", "procedural.held.dagger", "procedural.held.mallet", "procedural.held.torch", "procedural.held.key", "procedural.held.screwdriver", "procedural.held.wrench"] } }
 		}
 	},
 	orc: { // big, green, not up for discussion
 		morphs: { orc: 1 },
 		bodymorphs: { buff: 1, chubby: 0 },
-		skin: 0x6f9a4c,
+		skin: { $color: [0x7aa04a, 0x5a7a56] },
 		fur: { length: 0 },
 		hair: { variety: "warhawk", color: 0x1c1512 },
 		beard: "tusks",
@@ -320,14 +327,14 @@ templates.one.person = {
 			feasting: { mad: 0, happy: 1, energy: 0.7, suspicion: 0.1 },
 			brooding: { mad: 0.5, happy: 0, sad: 0.3, energy: 0.1, rate: 0, suspicion: 0.8 }
 		},
-		size: { body: { scale: { width: 1.22, height: 1.12, depth: 1.22 } } },
+		size: { body: { scale: { width: { $range: [1.159, 1.281], $as: "build" }, height: { $range: [1.064, 1.176] }, depth: { $range: [1.159, 1.281], $as: "build" } } } },
 		gear: {
 			worn: {
 				spine: { neck: "procedural.worn_neck.spikecollar" },
-				left: { arm: { shoulder: "procedural.worn_shoulder.pauldron.left" } },
-				right: { arm: { shoulder: "procedural.worn_shoulder.pauldron.right" } }
+				left: { arm: { shoulder: { $chance: 0.7, $value: "procedural.worn_shoulder.pauldron.left", $else: null, $as: "pauldrons" } } },
+				right: { arm: { shoulder: { $chance: 0.7, $value: "procedural.worn_shoulder.pauldron.right", $else: null, $as: "pauldrons" } } }
 			},
-			held: { right: "procedural.held.battleaxe" }
+			held: { right: { $pick: ["procedural.held.battleaxe", "procedural.held.battleaxe", "procedural.held.warhammer", "procedural.held.club", "procedural.held.mallet"] } }
 		}
 	},
 	elf: { // tall, slender, has seen centuries of this
@@ -335,7 +342,7 @@ templates.one.person = {
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: 0xffece0,
 		fur: { length: 0 },
-		hair: { variety: "longhair", color: 0xc4a468 },
+		hair: { variety: "longhair", color: { $pick: [0xc4a468, 0xd8d8dc, 0x8a3c1c, 0x1c1618] } },
 		beard: "bald",
 		tail: "bald",
 		outfit: {
@@ -361,10 +368,10 @@ templates.one.person = {
 			vigilant: { mad: 0.2, happy: 0, energy: 0.7, rate: 0.5, curiosity: 0.8, suspicion: 1 },
 			disdainful: { mad: 0.4, happy: 0, ego: 1, energy: 0.2, curiosity: 0 }
 		},
-		size: { body: { scale: { width: 0.94, height: 1.1, depth: 0.94 } } },
+		size: { body: { scale: { width: { $range: [0.893, 0.987], $as: "build" }, height: { $range: [1.045, 1.155] }, depth: { $range: [0.893, 0.987], $as: "build" } } } },
 		gear: {
-			worn: { spine: { head: "procedural.worn_head.circlet", neck: null } },
-			held: { right: "procedural.held.longbow" }
+			worn: { spine: { head: { $chance: 0.75, $value: "procedural.worn_head.circlet", $else: null }, neck: null } },
+			held: { right: { $pick: ["procedural.held.longbow", "procedural.held.kingsfoil", "procedural.held.torch"], $weights: [4, 1, 1] } }
 		}
 	},
 	dwarf: { // short, stout, mostly beard
@@ -372,8 +379,8 @@ templates.one.person = {
 		bodymorphs: { buff: 1, chubby: 0.4 },
 		skin: 0xffc9ae,
 		fur: { length: 0 },
-		hair: { variety: "longhair", color: 0x9a3d14, fur: { length: 2 } },
-		beard: { variety: "dwarven", color: 0x9a3d14 },
+		hair: { variety: "longhair", color: { $pick: [0x9a3d14, 0x5a3820, 0x1e1a18, 0x8a8682, 0xe8e4de], $as: "beard" }, fur: { length: 2 } },
+		beard: { variety: "dwarven", color: { $pick: [0x9a3d14, 0x5a3820, 0x1e1a18, 0x8a8682, 0xe8e4de], $as: "beard" } },
 		tail: "bald",
 		outfit: {
 			top: { style: "tunic", color: 0x7c2c24, color2: 0x4a3018 },
@@ -399,10 +406,10 @@ templates.one.person = {
 			prospecting: { mad: 0, happy: 0.5, energy: 0.6, curiosity: 1, suspicion: 0.4 },
 			grudging: { mad: 0.9, happy: 0, sad: 0.2, ego: 1, energy: 0.5, suspicion: 1 }
 		},
-		size: { body: { scale: { width: 1.02, height: 0.78, depth: 1.02 } } },
+		size: { body: { scale: { width: { $range: [0.969, 1.071], $as: "build" }, height: { $range: [0.741, 0.819] }, depth: { $range: [0.969, 1.071], $as: "build" } } } },
 		gear: {
-			worn: { spine: { head: "procedural.worn_head.dwarfhelm", neck: null } },
-			held: { right: "procedural.held.warhammer" }
+			worn: { spine: { head: { $chance: 0.7, $value: "procedural.worn_head.dwarfhelm", $else: null }, neck: null } },
+			held: { right: { $pick: ["procedural.held.warhammer", "procedural.held.warhammer", "procedural.held.battleaxe", "procedural.held.mallet", "procedural.held.torch"] } }
 		}
 	},
 	hobbit: { // small, merry, wondering about lunch
@@ -410,7 +417,7 @@ templates.one.person = {
 		bodymorphs: { buff: 0, chubby: 0.5 },
 		skin: 0xffe2cc,
 		fur: { length: 0 },
-		hair: { variety: "mop", color: 0x6b3f1d },
+		hair: { variety: "mop", color: { $pick: [0x6b3f1d, 0x8a4a24, 0xb8905a, 0x2a1e18] } },
 		beard: "bald",
 		tail: "bald",
 		outfit: { // (breeches - and never any shoes)
@@ -435,20 +442,20 @@ templates.one.person = {
 			homesick: { happy: 0.1, sad: 0.8, energy: 0.2, rate: 0.2, curiosity: 0.1 },
 			plucky: { mad: 0.4, happy: 0.3, ego: 0.6, energy: 1, suspicion: 0.5 }
 		},
-		size: { body: { scale: { width: 0.78, height: 0.66, depth: 0.78 } } },
+		size: { body: { scale: { width: { $range: [0.741, 0.819], $as: "build" }, height: { $range: [0.627, 0.693] }, depth: { $range: [0.741, 0.819], $as: "build" } } } },
 		gear: {
 			worn: {
 				spine: { head: null, neck: null },
 				left: { leg: { ankle: "procedural.worn_ankle.hobbitfoot.left" } }, // (big and hairy)
 				right: { leg: { ankle: "procedural.worn_ankle.hobbitfoot.right" } }
 			},
-			held: { right: "procedural.held.fryingpan" }
+			held: { right: { $pick: ["procedural.held.fryingpan", "procedural.held.fryingpan", "procedural.held.candle", "procedural.held.bouquet", "procedural.held.key"] } }
 		}
 	},
 	troll: { // enormous, slow, hungry
 		morphs: { troll: 1 },
 		bodymorphs: { buff: 1, chubby: 0.6 },
-		skin: 0x7f9c86,
+		skin: { $color: [0x86a070, 0x8a8c88] },
 		fur: { length: 0 },
 		hair: { variety: "mop", color: 0x3a3f26, fur: { length: 3.4, density: 90, curl: 0, sparse: true } }, // (more moss than hair)
 		beard: "bald",
@@ -475,10 +482,10 @@ templates.one.person = {
 			"under the bridge": { mad: 0.3, happy: 0, energy: 0.1, rate: 0, suspicion: 1 },
 			befuddled: { mad: 0, happy: 0.3, ego: 0.1, energy: 0.2, rate: 0, curiosity: 1, suspicion: 0.2 }
 		},
-		size: { body: { scale: { width: 1.4, height: 1.32, depth: 1.4 } } },
+		size: { body: { scale: { width: { $range: [1.33, 1.47], $as: "build" }, height: { $range: [1.254, 1.386] }, depth: { $range: [1.33, 1.47], $as: "build" } } } },
 		gear: {
 			worn: { spine: { head: null, neck: null } },
-			held: { right: "procedural.held.club" }
+			held: { right: { $pick: ["procedural.held.club", "procedural.held.mallet"], $weights: [3, 1] } }
 		}
 	},
 	vlad: { // a classic count: old-world charm, a velvet voice, and a very long memory
@@ -486,9 +493,10 @@ templates.one.person = {
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: 0xf2ece8, // (pale)
 		fur: { length: 0 },
-		hair: { variety: "slick", color: 0x0e0d12 },
+		hair: { variety: "slick", color: { $pick: [0x0e0d12, 0xc8c8cc], $weights: [4, 1] } },
 		beard: "fangs",
 		tail: "bald",
+		wings: { $chance: 0.3, $value: { variety: "bat", color: 0x141216, size: 1.2 } }, // (left out, they come off)
 		outfit: {
 			skin: 0xf2ece8,
 			top: { style: "shirt", color: 0x18161c, color2: 0xe8e4dc },
@@ -514,13 +522,16 @@ templates.one.person = {
 			thirsting: { mad: 0.6, happy: 0.2, ego: 1, energy: 0.8, rate: 0.3, suspicion: 0.4, curiosity: 1 },
 			brooding: { mad: 0.2, happy: 0, sad: 0.7, energy: 0.1, rate: 0, curiosity: 0.1 }
 		},
-		size: { body: { scale: { width: 0.97, height: 1.06, depth: 0.97 } } },
-		gear: { worn: { spine: { head: null, neck: "procedural.worn_neck.vampcloak" } } }
+		size: { body: { scale: { width: { $range: [0.921, 1.018], $as: "build" }, height: { $range: [1.007, 1.113] }, depth: { $range: [0.921, 1.018], $as: "build" } } } },
+		gear: {
+			worn: { spine: { head: null, neck: "procedural.worn_neck.vampcloak" } },
+			held: { right: { $chance: 0.25, $value: "procedural.held.candle", $else: null } }
+		}
 	},
 	orloc: { // a classic nosferatu: gaunt, bald, ratlike - and patient
 		morphs: { orloc: 1 },
 		bodymorphs: { buff: 0, chubby: 0 },
-		skin: 0xd8d6c4, // (corpse-pale, a little green)
+		skin: { $color: [0xe4e0d0, 0xc4c8a8] }, // (corpse-pale, a little green)
 		fur: { length: 0 },
 		hair: "bald",
 		beard: "ratfangs",
@@ -550,18 +561,21 @@ templates.one.person = {
 			plaguebearing: { mad: 0.6, happy: 0.3, ego: 0.8, energy: 0.5, rate: 0.2, curiosity: 0.3 },
 			"in the coffin": { mad: 0, happy: 0, sad: 0.4, energy: 0, rate: 0, curiosity: 0 }
 		},
-		size: { body: { scale: { width: 0.86, height: 1.08, depth: 0.86 } } },
-		gear: { worn: { spine: { head: null, neck: null } } }
+		size: { body: { scale: { width: { $range: [0.817, 0.903], $as: "build" }, height: { $range: [1.026, 1.134] }, depth: { $range: [0.817, 0.903], $as: "build" } } } },
+		gear: {
+			worn: { spine: { head: null, neck: null } },
+			held: { right: { $chance: 0.4, $value: "procedural.held.candle", $else: null } }
+		}
 	},
 	biff: { // (not an animal)
 		morphs: { chiseled: 1 },
 		bodymorphs: { buff: 1, chubby: 0 },
 		fur: { length: 0 },
-		hair: { variety: "crewcut", color: 0x9a7440 },
-		beard: { variety: "handlebar", color: 0x9a7440 },
+		hair: { variety: "crewcut", color: { $pick: [0x9a7440, 0x4a3020, 0x1a1614, 0xa8501c], $as: "hair" } },
+		beard: { variety: "handlebar", color: { $pick: [0x9a7440, 0x4a3020, 0x1a1614, 0xa8501c], $as: "hair" } },
 		tail: "bald",
 		outfit: {
-			top: { style: "tank", color: 0xf2f2f2, color2: 0xd8d8d8 },
+			top: { style: "tank", color: { $pick: [0xf2f2f2, 0x1c1c20, 0xc8302a, 0x3a66a8] }, color2: 0xd8d8d8 },
 			bottom: { style: "jeans", color: 0x3f5f92, color2: 0xc98b45 },
 			shoes: { style: "sneakers", color: 0xc03028, color2: 0xf6f6f6 }
 		},
@@ -583,8 +597,8 @@ templates.one.person = {
 			flexing: { happy: 0.7, ego: 1, energy: 0.5, rate: 0.3, curiosity: 0 },
 			"tough guy": { mad: 0.9, happy: 0, ego: 1, energy: 0.8, suspicion: 0.7 }
 		},
-		size: { body: { scale: { width: 1.1, height: 1.05, depth: 1.1 } } },
-		gear: { worn: { spine: { head: "procedural.worn_head.sunglasses", neck: null } } } // (nor any pet's collar)
+		size: { body: { scale: { width: { $range: [1.045, 1.155], $as: "build" }, height: { $range: [0.997, 1.103] }, depth: { $range: [1.045, 1.155], $as: "build" } } } },
+		gear: { worn: { spine: { head: { $chance: 0.8, $value: "procedural.worn_head.sunglasses", $else: null }, neck: null } } } // (nor any pet's collar)
 	},
 	sassy: { // the original: how new characters used to start out (but curvier)
 		morphs: {}, // (so, any other preset's come off)
