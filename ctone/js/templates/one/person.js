@@ -481,6 +481,78 @@ templates.one.person = {
 			held: { right: "procedural.held.club" }
 		}
 	},
+	vlad: { // a classic count: old-world charm, a velvet voice, and a very long memory
+		morphs: { vlad: 1 },
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0xf2ece8, // (pale)
+		fur: { length: 0 },
+		hair: { variety: "slick", color: 0x0e0d12 },
+		beard: "fangs",
+		tail: "bald",
+		outfit: {
+			skin: 0xf2ece8,
+			top: { style: "shirt", color: 0x18161c, color2: 0xe8e4dc },
+			bottom: { style: "trousers", color: 0x141218, color2: 0x0c0a0e },
+			shoes: { style: "shoes", color: 0x101012, color2: 0x08080a },
+			gloves: { style: "gloves", color: 0xf0ece4, color2: 0xd8d2c6 }
+		},
+		bodyfur: { length: 0 },
+		voice: "bm_george",
+		mood: { // courtly, cold, hungry under it all
+			mad: 0.15,
+			happy: 0.35,
+			sad: 0.2,
+			ego: 0.9,
+			pitch: 0,
+			rate: 0.15,
+			energy: 0.35,
+			suspicion: 0.6,
+			curiosity: 0.6
+		},
+		vibes: {
+			welcoming: { mad: 0, happy: 0.7, ego: 0.8, energy: 0.3, rate: 0.1, suspicion: 0.2, curiosity: 0.8 },
+			thirsting: { mad: 0.6, happy: 0.2, ego: 1, energy: 0.8, rate: 0.3, suspicion: 0.4, curiosity: 1 },
+			brooding: { mad: 0.2, happy: 0, sad: 0.7, energy: 0.1, rate: 0, curiosity: 0.1 }
+		},
+		size: { body: { scale: { width: 0.97, height: 1.06, depth: 0.97 } } },
+		gear: { worn: { spine: { head: null, neck: "procedural.worn_neck.vampcloak" } } }
+	},
+	orloc: { // a classic nosferatu: gaunt, bald, ratlike - and patient
+		morphs: { orloc: 1 },
+		bodymorphs: { buff: 0, chubby: 0 },
+		skin: 0xd8d6c4, // (corpse-pale, a little green)
+		fur: { length: 0 },
+		hair: "bald",
+		beard: "ratfangs",
+		tail: "bald",
+		outfit: {
+			skin: 0xd8d6c4,
+			top: { style: "jacket", color: 0x1a1a1c, color2: 0x2a2a2e },
+			bottom: { style: "trousers", color: 0x161618, color2: 0x0c0c0e },
+			shoes: { style: "boots", color: 0x121214, color2: 0x0a0a0a },
+			gloves: { style: "gloves", color: 0xd8d6c4, color2: 0xc8c4b0 } // (bare-looking: long, pale fingers)
+		},
+		bodyfur: { length: 0 },
+		voice: "am_onyx",
+		mood: { // silent, creeping, uncanny
+			mad: 0.3,
+			happy: 0.05,
+			sad: 0.3,
+			ego: 0.4,
+			pitch: 0,
+			rate: 0,
+			energy: 0.15,
+			suspicion: 0.8,
+			curiosity: 0.5
+		},
+		vibes: {
+			creeping: { mad: 0.2, happy: 0, energy: 0.2, rate: 0, suspicion: 1, curiosity: 0.7 },
+			plaguebearing: { mad: 0.6, happy: 0.3, ego: 0.8, energy: 0.5, rate: 0.2, curiosity: 0.3 },
+			"in the coffin": { mad: 0, happy: 0, sad: 0.4, energy: 0, rate: 0, curiosity: 0 }
+		},
+		size: { body: { scale: { width: 0.86, height: 1.08, depth: 0.86 } } },
+		gear: { worn: { spine: { head: null, neck: null } } }
+	},
 	biff: { // (not an animal)
 		morphs: { chiseled: 1 },
 		bodymorphs: { buff: 1, chubby: 0 },
