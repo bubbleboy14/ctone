@@ -1,7 +1,8 @@
 // gymjail - a fancy gym over a jail: a poured-concrete room, 440 wide (x), 400 deep (z), two stories (340 tall: floor
 // y=-170, ceiling 170), split by a steel grate (its top at y 0 - like the elevator room's: see-through). a door to each
 // story - the building world's doors from the backhalls' middle and bottom levels (their east wall, north part) - on
-// this room's west wall (z 120). (north is -z, east +x)
+// this room's west wall (z 120) - and the secret elevator's middle and bottom landings' doors on its east wall (z 40:
+// see one.secretelevator). (north is -z, east +x)
 // - up top, on the grate: the gym - wood paneling, a mirror wall (north), rubber mats, weights on the west side (a
 //   dumbbell rack, a bench press - northwest), cardio (two treadmills along the north wall, a stationary bike on the
 //   east), a heavy bag toward the south wall - the middle left open - brass pendant lights, plants (see zero.core.Appliance.Gym: have a go at any of them). it's on the gym
@@ -247,7 +248,9 @@ environments.one.gymjail = (function() { // (scoped so the helpers below aren't 
 				dimensions: [440, 4, 400]
 			},
 				// up top: wood paneling, a meter up (north - under the mirror - east and south walls)
-				panel(0, GRATE, -199, [440, 100, 2]), panel(219, GRATE, 0, [2, 100, 400]), panel(0, GRATE, 199, [440, 100, 2])
+				// (the east wall's: round the door to the secret elevator - z 5 to 75)
+				panel(0, GRATE, -199, [440, 100, 2]), panel(219, GRATE, -97.5, [2, 100, 205]),
+				panel(219, GRATE, 137.5, [2, 100, 125]), panel(0, GRATE, 199, [440, 100, 2])
 			]
 		}
 	};
