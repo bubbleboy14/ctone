@@ -179,6 +179,7 @@ environments.one.apartment = {
 			parts: [{ // the top floor's bathroom: back against its north wall (z -250), in the west
 				// corner - beside the toilet, both facing the door
 				variety: "grimy", // (a stained pedestal sink)
+				clog: "clogged", // (it won't drain - plunge it: see zero.core.Appliance.Leaker.drainage())
 				position: [-225, 75, -224.4] // base (floor level), not center
 			}, { // bottom level, back against the outer wall, in front of the washer and past
 				// the end of the inner wall (x=-155, ends at z=50) so it opens onto the floor

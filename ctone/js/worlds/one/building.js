@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - two fancy landings, and a very fancy elevator - down to a doorless bottom landing (for now)",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute), the sewage room (beside it - the ejector every drain in the building runs to, and the grease trap) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - two fancy landings, and a very fancy elevator - down to a doorless bottom landing (for now)",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -25,6 +25,7 @@ worlds.one.building = {
 		machineroom: { environment: "one.machineroom", name: "machineroom" },
 		elevatorroom: { environment: "one.elevatorroom", name: "elevatorroom" },
 		trashroom: { environment: "one.trashroom", name: "trashroom" },
+		sewageroom: { environment: "one.sewageroom", name: "sewageroom" },
 		secretelevator: { environment: "one.secretelevator", name: "secretelevator" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
@@ -140,6 +141,12 @@ worlds.one.building = {
 		a: { zone: "backhalls", wall: 3, position: [-59, -175, 330], opts: { planeGeometry: [70, 150] } },
 		// ... and the trash room's east wall, south side (floor y -110)
 		b: { zone: "trashroom", wall: 1, position: [199, -35, 100], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-sewageroom",
+		// the backhalls' bottom level: the west wall's north side (south of the elevator's panels, z -200)...
+		a: { zone: "backhalls", wall: 3, position: [-59, -175, -100], opts: { planeGeometry: [70, 150] } },
+		// ... and the sewage room's east wall, south side (floor y -110)
+		b: { zone: "sewageroom", wall: 1, position: [179, -35, 60], opts: { planeGeometry: [70, 150] } }
 	}, {
 		name: "suite-secretelevator",
 		// the suite's living room: the east wall, behind the trophy case (z 60 to 160 - floor y -130):

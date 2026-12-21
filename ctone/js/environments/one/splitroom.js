@@ -256,6 +256,7 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				parts: [{ // top-south: a toilet in the northwest corner (against the west wall, facing
 					// east) - no walls, no door
 					variety: "grimy",
+					clog: "clogged", // (of course it is - plunge it: see zero.core.Appliance.Leaker.drainage())
 					position: [-262.5, TOP, 200], // base (floor level), not center
 					rotation: [0, P2, 0]
 				}]

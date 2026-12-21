@@ -167,6 +167,7 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			toilet: {
 				parts: [{ // bathroom, back against its side wall, beside the tub's foot
 					variety: "grimy", // (stained)
+					clog: "slow", // (it takes its time - plunge it: see zero.core.Appliance.Leaker.drainage())
 					position: [107.5, -130, 245], // base (floor level), not center
 					rotation: [0, P / 2, 0]
 				}]
