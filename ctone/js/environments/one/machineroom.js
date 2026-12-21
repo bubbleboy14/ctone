@@ -54,7 +54,6 @@ environments.one.machineroom = (function() { // (scoped so the helpers below are
 					circuit: "machines",
 					parts: [{
 						on: true,
-						shorted: true, // (on the fritz - for now: fix it with the screwdriver - see zero.core.Appliance.short())
 						flue: 90, // (its top: y 30 - up to the ceiling)
 						// its puddle (see zero.core.Appliance.Leaker): big already - 90 out from its center (the
 						// tank's 45 - a 1-scale one, 30, is all under it) - for mopping (see zero.base.items.mop)
