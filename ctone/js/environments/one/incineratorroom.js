@@ -77,6 +77,17 @@ environments.one.incineratorroom = (function() { // (scoped so the helpers below
 					flue: CEIL - FL - INC.height - 5
 				}]
 			},
+			sign: { // (see zero.core.Sign) the notice, taped up on the south wall, east of the incinerator - a little askew
+				parts: [{
+					texture: "/maps/one/notice.png",
+					width: 42,
+					height: 56,
+					tape: true,
+					askew: 0.05,
+					position: [150, FL + 150, D / 2],
+					rotation: [0, P, 0]
+				}]
+			},
 			carpentry: {
 				parts: [ // somebody's chair: facing the fire, a ways back
 					piece("chair", -35, -10, P - 0.35, { style: "steel", scuff: "dirty" })
@@ -100,18 +111,6 @@ environments.one.incineratorroom = (function() { // (scoped so the helpers below
 				state: "nobump",
 				position: [INC.x, FL + 0.4, INC.z - 95],
 				scale: [2.8, 2.2, 1]
-			}]
-		},
-		wall: {
-			material: { transparent: true, alphaTest: 0.3, side: THREE.DoubleSide },
-			parts: [{ // the notice, pasted on the south wall, east of the incinerator (a little askew)
-				texture: "/maps/one/notice.png",
-				planeGeometry: true,
-				noshad: true,
-				state: "nobump",
-				position: [150, FL + 150, D / 2 - 1],
-				rotation: [0, P, 0.05],
-				scale: [0.42, 0.56, 1]
 			}]
 		}
 	};

@@ -95,6 +95,23 @@ environments.one.backhalls = {
 			}
 		}
 	},
+	fixtures: { // unpowered built-ins (no circuit)
+		sign: { // (see zero.core.Sign) the top level: by the machine room's door (the west wall, z 295 to 365), north of it
+			parts: [{
+				style: "plate",
+				width: 34,
+				height: 24,
+				text: {
+					bg: "#d8c21f",
+					color: "#111111",
+					border: true,
+					lines: [{ text: "AUTHORIZED", bold: true, size: 0.15 }, { text: "PERSONNEL ONLY", bold: true, size: 0.12 }]
+				},
+				position: [-60, 220, 262],
+				rotation: [0, Math.PI / 2, 0]
+			}]
+		}
+	},
 	obstacle: {
 		stepper: "rug",
 		texture: "/maps/one/rug4.jpg",

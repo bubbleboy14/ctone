@@ -150,6 +150,31 @@ environments.one.gymjail = (function() { // (scoped so the helpers below aren't 
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			sign: { // (see zero.core.Sign)
+				parts: [{ // up top: the gym's rules - a plate on the west wall, over the bench
+					style: "plate",
+					width: 44,
+					height: 56,
+					text: {
+						header: { text: "GYM RULES", bg: "#1d3557" },
+						lines: ["Re-rack your weights", "Wipe down the equipment", "No grunting after 10pm", "",
+							{ text: "Do not feed the inmates", bold: true, color: "#a81c16" }]
+					},
+					position: [-220, GRATE + 140, -100],
+					rotation: [0, P2, 0]
+				}, { // down below: a notice on the south wall, by the guard's desk (under the grate)
+					width: 36,
+					height: 40,
+					askew: -0.03,
+					text: {
+						header: { text: "NOTICE", size: 0.13 },
+						lines: [{ text: "Inmates will not heckle the gym", size: 0.085, bold: true }, "",
+							{ text: "Do not tap on the grate", size: 0.07 }]
+					},
+					position: [40, FL + 115, 200],
+					rotation: [0, P, 0]
+				}]
+			},
 			gym: { // up top (see zero.core.Appliance.Gym) - everything back against the walls, the middle left open (x ~-85 to
 				// 110, z ~-15 to 140): weights in the northwest, cardio along the north and east walls, the bag on the south side
 				parts: [{ // rubber mats: under the dumbbell rack, the bench

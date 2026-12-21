@@ -68,6 +68,21 @@ environments.one.trashroom = (function() { // (scoped so the helpers below aren'
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			sign: { // (see zero.core.Sign) over the heap in the southwest corner: a sign nobody reads
+				parts: [{
+					style: "board",
+					width: 60,
+					height: 36,
+					text: {
+						bg: "#f2f0e8",
+						lines: [{ text: "ALL TRASH IN THE COMPACTOR", bold: true, size: 0.085 },
+							{ text: "NOT ON THE FLOOR", bold: true, size: 0.1, color: "#b3170f" }, "",
+							{ text: "- management", size: 0.06 }]
+					},
+					position: [-200, FL + 140, 90],
+					rotation: [0, P2, 0]
+				}]
+			},
 			carpentry: {
 				parts: [{ // a steel shelf on the south wall, by the door (130 tall: center = floor + 65) -
 					// a mop leaning on it (for the oil), a wrench on its middle shelf
