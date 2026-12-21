@@ -6,8 +6,8 @@
 // - the top landing: at the suite's level (the apartment's 3rd story) - its door (the building world's, on the west
 //   wall, south part) comes out behind the suite's trophy case (see one.suite)
 // - the middle landing: its door (the west wall, north part) to the gymjail's gym (see one.gymjail)
-// - the bottom landing: its door (the west wall, north part) to the gymjail's jail - (the west wall's south part:
-//   saved for another door, to a room south of the jail)
+// - the bottom landing: its doors (the west wall) to the gymjail's jail (north part) and the incinerator room (south
+//   part - see one.incineratorroom)
 // - the elevator (see zero.core.Appliance.Elevator - the gilded variety: walnut paneling, a persian rug, a gilt
 //   ceiling and a crystal chandelier, brass handrails, brass scissor gates), in its shaft (a brass lattice cage) on
 //   the east wall, mid-room, facing west. on each landing: walnut pilasters either side of its gate, a header over it,
@@ -250,8 +250,9 @@ environments.one.secretelevator = (function() { // (scoped so the helpers below 
 		},
 		wall: {
 			parts: [].concat(
-				// (the doors: the top's to the suite, south part - the middle's and the bottom's to the gymjail, north)
-				landing(TOP, [100]), landing(MID, [-100]), landing(LOW, [-100]),
+				// (the doors: the top's to the suite, south part - the middle's and the bottom's to the gymjail, north -
+				// and the bottom's to the incinerator room, south)
+				landing(TOP, [100]), landing(MID, [-100]), landing(LOW, [-100, 100]),
 				[{ // the top landing's ceiling (cream - over the shell's claret)
 					texture: null,
 					material: CREAM,

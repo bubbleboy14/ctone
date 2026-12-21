@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute), the sewage room (beside it - the ejector every drain in the building runs to, and the grease trap), the air room (the air handler that feeds every vent), the gymjail (a fancy gym over a jail) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - three fancy landings, and a very fancy elevator - down to the gymjail's gym and its jail",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute), the sewage room (beside it - the ejector every drain in the building runs to, and the grease trap), the air room (the air handler that feeds every vent), the gymjail (a fancy gym over a jail) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - three fancy landings, and a very fancy elevator - down to the gymjail's gym and its jail - and, at the bottom, the building's old incinerator (\"decommissioned\" - but somebody keeps it lit), which has a door to the backhalls' bottom level too",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -28,7 +28,8 @@ worlds.one.building = {
 		sewageroom: { environment: "one.sewageroom", name: "sewageroom" },
 		airroom: { environment: "one.airroom", name: "airroom" },
 		gymjail: { environment: "one.gymjail", name: "gymjail" },
-		secretelevator: { environment: "one.secretelevator", name: "secretelevator" }
+		secretelevator: { environment: "one.secretelevator", name: "secretelevator" },
+		incineratorroom: { environment: "one.incineratorroom", name: "incineratorroom" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
 		planeGeometry: [70, 170],
@@ -180,6 +181,18 @@ worlds.one.building = {
 		a: { zone: "gymjail", wall: 1, position: [219, -90, 40], opts: { planeGeometry: [70, 160] } },
 		// ... and the secret elevator's bottom landing (floor y -500): the west wall, north part
 		b: { zone: "secretelevator", wall: 3, position: [-209, -420, -100], opts: { planeGeometry: [70, 160] } }
+	}, {
+		name: "backhalls-incineratorroom",
+		// the backhalls' bottom level (floor y -250): the east wall, south of the jail's door...
+		a: { zone: "backhalls", wall: 1, position: [59, -175, 110], opts: { planeGeometry: [70, 150] } },
+		// ... and the incinerator room (floor y -150): its west wall, north part
+		b: { zone: "incineratorroom", wall: 3, position: [-219, -75, -40], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "incineratorroom-secretelevator",
+		// the incinerator room: its east wall, north part...
+		a: { zone: "incineratorroom", wall: 1, position: [219, -70, -140], opts: { planeGeometry: [70, 160] } },
+		// ... and the secret elevator's bottom landing (floor y -500): the west wall, south part
+		b: { zone: "secretelevator", wall: 3, position: [-209, -420, 100], opts: { planeGeometry: [70, 160] } }
 	}, {
 		name: "suite-secretelevator",
 		// the suite's living room: the east wall, behind the trophy case (z 60 to 160 - floor y -130):
