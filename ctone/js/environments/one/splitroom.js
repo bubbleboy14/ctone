@@ -16,7 +16,8 @@
 //   zero.core.Appliance.Hoist - the apartment's elevator: its ropes up into the shaft); the
 //   south part (z 160 to 400) is somebody's place - a bare-bones squat, way smaller (and
 //   crappier) than the studio: a cot (on an old rug), a kitchen nook (a card table and a chair,
-//   a minifridge, a toaster oven on top of it), and a toilet, out in the open in the corner. its
+//   a minifridge, a toaster oven on top of it), a bookshelf of strange reading (fungi and hallucinogens; geometry, the occult
+//   and madness; hell), and a toilet, out in the open in the corner. its
 //   door (from the apartment) is boarded up, from the other side (see worlds.one.building) - the
 //   way in's a hole knocked through the brick wall, down low against the east wall (crawl
 //   through it), a curtain hung over it on the squat's side - its bricks heaped in front of it
@@ -48,6 +49,8 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 				rotation: [0, south ? P : 0, 0]
 			};
 		},
+		// a book (see zero.core.Book): on shelf (0: the squat's bookshelf's top one under its bare top board), its title, author, archive.org id (its scan), cover color
+		book = (shelf, name, author, code, cover) => ({ thing: "Book", kind: "book", shelf: shelf + 1, name, author, code, cover }),
 		bulb = function(ceiling, x, z, extra) { // a bare bulb, just under ceiling
 			return CT.merge(extra, {
 				invariance: 2,
@@ -234,6 +237,39 @@ environments.one.splitroom = (function() { // (scoped so the helpers below aren'
 						scuff: "worn",
 						position: [232, TOP + 35, 295],
 						rotation: [0, P2, 0]
+					}, { // ... a bookshelf against the brick wall (its south side - west of the hole), facing into the room: the
+						// squatter's reading (archive.org scans - see zero.core.Book). top shelf: fungi, mushrooms, and what
+						// you can get out of them; the middle: geometry, the occult, madness; the bottom: hell, and how to
+						// get there
+						variety: "bookshelf",
+						style: "wood",
+						wear: "dingy",
+						scuff: "worn",
+						levels: 4, // (the top board's bare: the books' shelves are the three under it)
+						position: [20, TOP + zero.core.Shelf.height({ variety: "bookshelf", levels: 4 }) / 2, 161],
+						items: [
+							book(0, "Toadstools Mushrooms Fungi", "McIlvaine", "toadstoolsmushro00mcil", "brown"),
+							book(0, "Edible or Poisonous", "Cooke", "ediblepoisonousm00cook", "green"),
+							book(0, "Moulds Mildews Mushrooms", "Underwood", "mouldsmildewsmus00unde", "gray"),
+							book(0, "Seven Sisters of Sleep", "Cooke", "b24864456", "blue"),
+							book(0, "The Hasheesh Eater", "Ludlow", "66640730R.nlm.nih.gov", "orange"),
+							book(0, "Peyote: An Insidious Evil", "Welsh", "peyoteinsidious00welsrich", "yellow"),
+							book(0, "Ergot of Grains", "Atanasoff", "cu31924085660193", "pink"),
+							book(1, "Euclid in Colour", "Byrne", "firstsixbooksofe00byrn", "red"),
+							book(1, "Flatland", "A. Square", "flatlandromanceo00abbouoft", "white"),
+							book(1, "The Fourth Dimension", "Hinton", "fourthdimensio00hint", "blue"),
+							book(1, "Occult Philosophy", "Agrippa", "cu31924028928236", "black"),
+							book(1, "Transcendental Magic", "Levi", "transcendentalma00leviuoft", "red"),
+							book(1, "Anatomy of Melancholy", "Burton", "anatomyofmelanch00burt", "gray"),
+							book(1, "Madness of Crowds", "Mackay", "memoirsofextraor01mack", "green"),
+							book(1, "The King in Yellow", "Chambers", "kinginyellow00chamrich", "yellow"),
+							book(2, "Dante's Inferno", "Dante", "dantesinferno00dantuoft", "red"),
+							book(2, "Hell Opened to Christians", "Pinamonti", "HellOpenedToChristians", "black"),
+							book(2, "Dictionnaire Infernal", "de Plancy", "dictionnaireinfe00coll_1", "brown"),
+							book(2, "The Goetia", "Crowley", "ac_goetia", "black"),
+							book(2, "Political History of the Devil", "Defoe", "politicalhistory1726defo", "orange"),
+							book(2, "History of the Devil", "Carus", "historyofdevilid00caru", "red")
+						]
 					}, { // ... a cot along the south wall, west of the door (head to the west)
 						variety: "cot",
 						style: "fabric",
