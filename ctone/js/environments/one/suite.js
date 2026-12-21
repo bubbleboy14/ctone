@@ -240,6 +240,18 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			radiator: { // the boiler's (see zero.core.Appliance.Radiator) - freshly painted (it's a nice place)
+				parts: [{ // dining: the back wall, under the mirror
+					sections: 14,
+					paint: { color: 0xece6d8, shininess: 60, specular: 0x555555, emissive: 0x000000 },
+					position: [0, FL, -438] // base (floor level) - its back 9 behind that, off the wall
+				}, { // living: the front wall, between the door and the corner (behind the couch)
+					sections: 16,
+					paint: { color: 0xece6d8, shininess: 60, specular: 0x555555, emissive: 0x000000 },
+					position: [420, FL, 438], // (clear of the ficus, in the corner)
+					rotation: [0, P, 0]
+				}]
+			},
 			gate: {
 				parts: [
 					door("x", 150, -320, 80), // bathroom

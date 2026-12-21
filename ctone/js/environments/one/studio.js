@@ -145,6 +145,14 @@ environments.one.studio = (function() { // (scoped so the helpers below aren't g
 			}
 		},
 		fixtures: { // unpowered built-ins (no circuit)
+			radiator: { // the boiler's (see zero.core.Appliance.Radiator): the front wall, between the switches and
+				// the bathroom - air-locked (it bangs, and only gets lukewarm, till it's bled with a screwdriver)
+				parts: [{
+					airlocked: true,
+					position: [0, -130, 288], // base (floor level) - its back 9 behind that, off the wall
+					rotation: [0, P, 0]
+				}]
+			},
 			gate: {
 				parts: [{ // bathroom door (swings into the bathroom)
 					variety: "wood",

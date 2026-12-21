@@ -117,6 +117,14 @@ environments.one.apartment = {
 		}
 	},
 	fixtures: { // unpowered built-ins (no circuit)
+		radiator: { // the boiler's (see zero.core.Appliance.Radiator): the east hallways' outer wall (x 250), partway
+			// down - 2nd floor (its floor's top: y -125) and 3rd (75)
+			parts: [-125, 75].map(y => ({
+				sections: 10,
+				position: [238, y, -120], // base (floor level) - its back 9 behind that, off the wall
+				rotation: [0, -Math.PI / 2, 0]
+			}))
+		},
 		gate: {
 			parts: [{
 				variety: "wood",
