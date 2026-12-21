@@ -14,7 +14,7 @@ const hole = { // a hole in the wall (a cracked-plaster edge around it - transpa
 };
 worlds.one.building = {
 	name: "building",
-	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute), the sewage room (beside it - the ejector every drain in the building runs to, and the grease trap), the air room (the air handler that feeds every vent) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - two fancy landings, and a very fancy elevator - down to a doorless bottom landing (for now)",
+	blurb: "the apartment building - its elevator's landings lead off to the suite and the studio, and its laundry room down to the splitroom (somebody's squatting in a corner of its top level, walled off from the main elevator's machine - its door from the apartment's boarded up, so the way in's a hole in the wall, crawling), which leads on to the backhalls - and, through a boarded-up hole in the wall, the basement, which has a back door to the backhalls. off the backhalls' other side are the machine room (behind the gate up top), the trash room (down at the bottom - the compactor, under the building's trash chute), the sewage room (beside it - the ejector every drain in the building runs to, and the grease trap), the air room (the air handler that feeds every vent), the gymjail (a fancy gym over a jail) and the back elevator's two-story machine room, with doors on the top level (right across from the basement's back door) and the level below. and behind the suite's trophy case, a secret door: a private elevator - two fancy landings, and a very fancy elevator - down to a doorless bottom landing (for now)",
 	zones: {
 		apartment: { environment: "one.apartment", name: "apartment" },
 		suite: { environment: "one.suite", name: "suite" },
@@ -27,6 +27,7 @@ worlds.one.building = {
 		trashroom: { environment: "one.trashroom", name: "trashroom" },
 		sewageroom: { environment: "one.sewageroom", name: "sewageroom" },
 		airroom: { environment: "one.airroom", name: "airroom" },
+		gymjail: { environment: "one.gymjail", name: "gymjail" },
 		secretelevator: { environment: "one.secretelevator", name: "secretelevator" }
 	},
 	door: { // (70 wide, 170 tall: ~80x195cm at the suite's and studio's ~1.15cm/unit)
@@ -155,6 +156,18 @@ worlds.one.building = {
 		a: { zone: "backhalls", wall: 3, position: [-59, -5, 330], opts: { planeGeometry: [70, 150] } },
 		// ... and the air room's east wall, south side (floor y -120)
 		b: { zone: "airroom", wall: 1, position: [179, -45, 100], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-gymjail",
+		// the backhalls' middle level (floor y -80): the east wall's north part (under the basement's door)...
+		a: { zone: "backhalls", wall: 1, position: [59, -5, -110], opts: { planeGeometry: [70, 150] } },
+		// ... and the gymjail's top story - the gym, on the grate (its top at y 0): the west wall
+		b: { zone: "gymjail", wall: 3, position: [-219, 75, 120], opts: { planeGeometry: [70, 150] } }
+	}, {
+		name: "backhalls-gymjail-lower",
+		// the same spot, a level down: the backhalls' bottom level (floor y -250)...
+		a: { zone: "backhalls", wall: 1, position: [59, -175, -110], opts: { planeGeometry: [70, 150] } },
+		// ... and the gymjail's bottom story - the jail (floor y -170)
+		b: { zone: "gymjail", wall: 3, position: [-219, -95, 120], opts: { planeGeometry: [70, 150] } }
 	}, {
 		name: "suite-secretelevator",
 		// the suite's living room: the east wall, behind the trophy case (z 60 to 160 - floor y -130):

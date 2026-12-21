@@ -13,10 +13,11 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 		WALNUT = { color: 0x8a5c40 }, // (tints the wood texture a deep reddish brown)
 		walnut = { texture: WOOD, material: WALNUT },
 		LINEN = { color: 0xf3efe6 },
-		cabinetry = { white: white, wood: wood, black: black, walnut: walnut }; // (eg cupboards, wardrobes, entertainment centers)
+		cabinetry = { white: white, wood: wood, black: black, walnut: walnut },
+		jail = { texture: null, material: { color: 0x7a7e82, shininess: 45, specular: 0x333333 } }; // (gray powder-coat steel - see one.gymjail) // (eg cupboards, wardrobes, entertainment centers)
 	return {
 		table: { wood: wood, white: white, black: black, walnut: walnut },
-		chair: { wood: wood, white: white, black: black, walnut: walnut },
+		chair: { wood: wood, white: white, black: black, walnut: walnut, steel: jail },
 		barstool: {
 			wood: wood,
 			white: white,
@@ -28,7 +29,7 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 				legs: { material: BLACK }
 			}
 		},
-		desk: { wood: wood, white: white, walnut: walnut },
+		desk: { wood: wood, white: white, walnut: walnut, steel: jail },
 		box: { wood: wood },
 		chest: { wood: wood },
 		cabinet: cabinetry,
@@ -99,7 +100,8 @@ templates.one.carpentry = (function() { // (scoped so the looks below aren't glo
 			}
 		},
 		cot: {
-			fabric: { texture: FABRIC }
+			fabric: { texture: FABRIC },
+			steel: { texture: null, material: { color: 0x6c7058, shininess: 10 }, legs: { texture: null, material: jail.material } } // (drab canvas on a steel frame)
 		},
 		bed: {
 			wood: { // a fabric mattress on a wood frame (legs and headboard)

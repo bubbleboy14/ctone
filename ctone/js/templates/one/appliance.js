@@ -124,6 +124,14 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 					texture: "/maps/one/white.jpg"
 				}
 			},
+			steel: { // a jail's: stainless steel, no seat to speak of
+				pedestal: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } },
+				bowl: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } },
+				seat: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } },
+				lid: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } },
+				tank: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } },
+				tanklid: { material: { color: 0xb4b8bc, shininess: 110, specular: 0x999999 } }
+			},
 			grimy: { // a stained toilet
 				pedestal: stained(),
 				bowl: stained(),
@@ -347,6 +355,20 @@ templates.one.appliance = (function() { // (scoped so the helper below isn't a g
 			metal: {
 				door: {
 					texture: "/maps/one/metaldoor.png"
+				}
+			},
+			bars: { // a jail cell's door: steel bars (it slides - see zero.core.Appliance.Gate)
+				opener: "slide",
+				thickness: 3,
+				door: {
+					texture: "/maps/one/bars.png",
+					receiveShadow: false,
+					castShadow: false,
+					material: {
+						transparent: true,
+						alphaTest: 0.5,
+						side: THREE.DoubleSide
+					}
 				}
 			},
 			chain: {
