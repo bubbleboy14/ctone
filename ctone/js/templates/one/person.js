@@ -4,6 +4,7 @@
 //   morphs: head morphs (any other animal's are zeroed - see animals)
 //   bodymorphs: likewise, the body's
 //   skin: the head's color (multiplies its texture)
+//   eyes: their color - brown (as they start), dark, hazel, blue, green, gray, amber, violet, red, gold (maps/one/eye_*.jpg)
 //   fur: the head's (zero.core.fur's opts - length 0 for none)
 //   outfit: what it wears - see zero.core.outfit, templates.one.outfit (puts the body on its "default" uv map)
 //   texture: the body's own, instead of an outfit - on its "legacy" uv map
@@ -27,6 +28,7 @@
 templates.one.person = {
 	cat: {
 		morphs: { cat: 1 },
+		eyes: { $pick: ["amber", "green", "gold"] },
 		bodymorphs: { buff: 0, chubby: 0 }, // (in case it was a bulldog or a pig)
 		fur: { length: 1, density: 300, color: { $pick: [0xc98a4b, 0x8c8c90, 0x2e2a28, 0xe8dcc2, 0x8a6a48], $as: "coat" } },
 		hair: "bald",
@@ -224,6 +226,7 @@ templates.one.person = {
 	},
 	devil: {
 		morphs: { devil: 1 }, // (horns and all)
+		eyes: "red",
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: { $color: [0xe03020, 0x901410], $as: "red" },
 		fur: { map: "/maps/one/horns.png", length: 0.0001, lift: 0, layers: 1, least: 1, color: 0x2a1c1a, root: 1 }, // (just a dark coat on the horns)
@@ -262,6 +265,7 @@ templates.one.person = {
 	},
 	goblin: { // small, green, up to something
 		morphs: { goblin: 1 },
+		eyes: { $pick: ["gold", "amber"] },
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: { $color: [0x7ac040, 0x4a9a50] },
 		fur: { length: 0 },
@@ -339,6 +343,7 @@ templates.one.person = {
 	},
 	elf: { // tall, slender, has seen centuries of this
 		morphs: { elf: 1 },
+		eyes: { $pick: ["green", "blue", "gray"] },
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: 0xffece0,
 		fur: { length: 0 },
@@ -490,6 +495,7 @@ templates.one.person = {
 	},
 	vlad: { // a classic count: old-world charm, a velvet voice, and a very long memory
 		morphs: { vlad: 1 },
+		eyes: "red",
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: 0xf2ece8, // (pale)
 		fur: { length: 0 },
@@ -530,6 +536,7 @@ templates.one.person = {
 	},
 	orloc: { // a classic nosferatu: gaunt, bald, ratlike - and patient
 		morphs: { orloc: 1 },
+		eyes: "dark",
 		bodymorphs: { buff: 0, chubby: 0 },
 		skin: { $color: [0xe4e0d0, 0xc4c8a8] }, // (corpse-pale, a little green)
 		fur: { length: 0 },
@@ -625,3 +632,56 @@ templates.one.person = {
 		gear: { worn: { spine: { head: null, neck: null } } }
 	}
 };
+
+// not a preset: anyone at all - every block rolled fresh, over (most of) what there is (see vu.base: "random everything",
+// in the base menu's presets and for a new character). mostly human (now and then a bit of elf, dwarf or hobbit; rarely fur,
+// a tail, wings); written like a preset, so the next preset clears what this one put on, the same way
+templates.one.random = (function() {
+	const range = (lo, hi) => ({ $range: [lo, hi] }),
+		some = (odds, lo, hi) => ({ $chance: odds, $value: range(lo, hi), $else: 0 }), // (a morph: now and then, some of it)
+		pick = (...a) => ({ $pick: a }),
+		HAIRCOLOR = [0x1a1614, 0x2e2018, 0x4a3020, 0x6a4a2c, 0x9a7440, 0xc8a060, 0xe0c890, 0xa8501c, 0x8a8a8a, 0xe8e8e8],
+		hair = { $pick: HAIRCOLOR, $as: "hair" }, // (hair and beard alike)
+		COLORS = [0xf2f2f2, 0x1c1c20, 0x55555c, 0xc8302a, 0x7c2f3c, 0xe08a2a, 0xe8c840, 0x5c7a45, 0x2f6a4a, 0x3a66a8,
+			0x35507a, 0x24304a, 0x7a4ea8, 0xd87aa0, 0x7a4e2c, 0xc9b48a],
+		color = () => ({ $pick: COLORS }),
+		furry = { $pick: [false, true], $weights: [12, 1], $as: "furry" }, // (head and body alike - see fur, bodyfur)
+		COAT = [0xc98a4b, 0x8c8c90, 0x2e2a28, 0xe8dcc2, 0x8a6a48];
+	return {
+		morphs: {
+			bony: some(0.3, 0.2, 0.9), chubby: some(0.3, 0.2, 0.9), chiseled: some(0.3, 0.2, 1),
+			delicate: some(0.3, 0.2, 1), long: some(0.25, 0.2, 0.8),
+			elf: some(0.06, 0.3, 0.8), dwarf: some(0.05, 0.3, 0.8), hobbit: some(0.05, 0.3, 0.8)
+		},
+		bodymorphs: { buff: some(0.35, 0.2, 1), curvy: some(0.4, 0.2, 1), chubby: some(0.3, 0.2, 1) },
+		skin: { $color: [0xffffff, 0x70482e] }, // (multiplies the skin texture: as is, down to deep brown)
+		eyes: { $pick: ["brown", "dark", "hazel", "blue", "green", "gray", "amber", "violet", "red", "gold"],
+			$weights: [8, 6, 4, 5, 3, 2, 1, 0.3, 0.3, 0.3] },
+		fur: { $pick: [{ length: 0 }, { length: range(0.6, 1.2), density: 300, color: { $pick: COAT, $as: "coat" } }],
+			$weights: [12, 1], $as: "furry" },
+		bodyfur: { $pick: [{ length: 0 }, true], $weights: [12, 1], $as: "furry" },
+		hair: { $pick: ["bald", { variety: pick("afro", "pony", "aragorn", "beehive", "braids", "buzz", "crewcut", "warhawk",
+			"longhair", "slick", "mop", "eighties", "fomenko", "gem", "jean", "mohawk", "medusa", "opera", "tonsure", "quacto"),
+			color: hair }], $weights: [1, 7] },
+		beard: { $pick: ["bald", { variety: pick("scruff", "mustache", "handlebar", "goatee", "muttonchops", "fullbeard",
+			"longbeard", "stubble", "santa", "origen", "don"), color: hair }], $weights: [3, 2] },
+		tail: { $pick: ["bald", pick("cat", "dog", "devil", "lizard", "horse", "pig", "bunny")], $weights: [14, 1] },
+		wings: { $chance: 0.04, $value: pick("bat", "bird", "bug") }, // (else left out: any preset's come off)
+		outfit: {
+			top: { style: pick("tee", "vneck", "tank", "crop", "longsleeve", "shirt", "sweater", "jacket", "tunic"),
+				color: color(), color2: color(), trim: color(),
+				pattern: { $chance: 0.25, $value: pick("stripes", "plaid", "dots", "camo", "scales", "star") } },
+			bottom: { style: pick("jeans", "trousers", "shorts", "leggings"), color: color(), color2: color() },
+			shoes: { style: pick("sneakers", "shoes", "boots", "socks"), color: color(), color2: color() },
+			gloves: { $chance: 0.1, $value: { style: pick("gloves", "fingerless", "wraps"), color: color(), color2: color() } }
+		},
+		voice: pick("af_heart", "af_bella", "af_nicole", "af_aoede", "af_kore", "af_sarah", "af_nova", "af_sky", "af_alloy",
+			"af_jessica", "af_river", "am_michael", "am_fenrir", "am_puck", "am_echo", "am_eric", "am_liam", "am_onyx", "am_santa",
+			"am_adam", "bf_emma", "bf_isabella", "bf_alice", "bf_lily", "bm_george", "bm_fable", "bm_lewis", "bm_daniel"),
+		mood: { mad: range(0, 0.5), happy: range(0, 1), sad: range(0, 0.5), ego: range(0, 1), pitch: range(0, 1),
+			rate: range(0.1, 0.9), energy: range(0.1, 1), suspicion: range(0, 1), curiosity: range(0, 1) },
+		size: { body: { scale: { width: { $range: [0.9, 1.12], $as: "build" }, height: range(0.9, 1.1),
+			depth: { $range: [0.9, 1.12], $as: "build" } } } },
+		gear: { worn: { spine: { head: { $chance: 0.12, $value: "procedural.worn_head.sunglasses", $else: null }, neck: null } } }
+	};
+})();
