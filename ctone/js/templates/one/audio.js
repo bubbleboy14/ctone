@@ -22,7 +22,8 @@ var audioMap = templates.one.audio.amap = {
 		ding: "ding",
 		flush: "flush",
 		lid: "lid",
-		faucet: "faucet"
+		faucet: "faucet",
+		bubbles: "bubbles" // (a hot tub's jets - see harness/audio/bubbles.py)
 	},
 	pool: {
 		within: "within",
