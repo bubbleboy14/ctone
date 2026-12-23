@@ -12,7 +12,7 @@
 //   the bedroom's front wall, a coffee table, a bookshelf (the front wall, left of the fish tank),
 //   and a trophy case on the right wall - concealing a door (the building world's, to the secret
 //   elevator: push the case aside - see zero.core.Shelf.shove(), zero.core.Thing.concealed())
-// - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): tub, toilet,
+// - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): a walk-in shower, toilet,
 //   sink, mirror
 // - coat closet (front, x -250 to -150, z 330 to 450 - door): a wardrobe
 // - plants: a ficus (the living room's front right corner), leafy houseplants (the dining room's
@@ -285,7 +285,7 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				}]
 			},
 			paperroll: { // (see zero.core.PaperRoll - on brass stands: it's a nice place)
-				parts: [{ // bathroom - a floor stand beside the toilet (on its tub side), in easy reach: the
+				parts: [{ // bathroom - a floor stand beside the toilet (on its shower side), in easy reach: the
 					// roll on its arm (toward the room), its end folded to a point, two spares under it
 					stand: true,
 					finish: "brass",
@@ -304,10 +304,11 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					position: [-380, FL + 85, -435]
 				}]
 			},
-			bathtub: {
-				parts: [{ // bathroom, back against the front wall, in the left corner
-					variety: "white",
-					position: [-475, FL, 415], // base (floor level), not center
+			shower: { // (see zero.core.Appliance.Shower)
+				parts: [{ // bathroom: a walk-in, back against the front wall, in the left corner (x -550 to -420, z 350 to
+					// 450) - glass on its open sides, the way in at the front's right end (toward the toilet): a rain head,
+					// a handheld, a niche with bottles
+					position: [-485, FL, 400], // base (floor level), not center
 					rotation: [0, P, 0]
 				}]
 			},
@@ -445,7 +446,7 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				position: [-350, -129.5, -200],
 				scale: [4, 5, 1]
 			}, { // bathroom tile - ~23cm (20 unit) squares with dark grout (the grid texture, repeated),
-				// tinted a soft blue-gray, so the white tub, toilet and sink stand out
+				// tinted a soft blue-gray, so the white shower, toilet and sink stand out
 				texture: "/maps/one/grid.png",
 				repeat: [15, 15],
 				material: {
