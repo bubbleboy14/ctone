@@ -4,7 +4,8 @@
 //   morphs: head morphs (any other animal's are zeroed - see animals)
 //   bodymorphs: likewise, the body's
 //   skin: the head's color (multiplies its texture)
-//   eyes: their color - brown (as they start), dark, hazel, blue, green, gray, amber, violet, red, gold (maps/one/eye_*.jpg)
+//   eyes: their color - brown (as they start), dark, hazel, blue, green, gray, amber, violet, red, gold, void (black, an ember's glint: maps/one/eye_*.jpg)
+//   face: the head's own texture, instead of its skin (eg a skull: maps/one/skull.jpg - see harness/morphs/skull.py)
 //   fur: the head's (zero.core.fur's opts - length 0 for none)
 //   outfit: what it wears - see zero.core.outfit, templates.one.outfit (puts the body on its "default" uv map)
 //   texture: the body's own, instead of an outfit - on its "legacy" uv map
@@ -493,6 +494,41 @@ templates.one.person = {
 			held: { right: { $pick: ["procedural.held.club", "procedural.held.mallet"], $weights: [3, 1] } }
 		}
 	},
+	skeleton: { // a skeleton: all bones, no worries - rattly, jaunty, a bit of a show-off
+		morphs: { skull: 1, bony: 0.4 },
+		face: "/maps/one/skull.jpg",
+		eyes: { $pick: ["void", "dark"], $weights: [3, 1] },
+		bodymorphs: { skeleton: 1, buff: 0, chubby: 0, curvy: 0 },
+		skin: { $color: [0xffffff, 0xe0d6bc] }, // (bone - fresh, or old)
+		fur: { length: 0 },
+		hair: "bald",
+		beard: "bald",
+		tail: "bald",
+		outfit: { skinmap: "skeleton" }, // (bones - and nothing else)
+		bodyfur: { length: 0 },
+		voice: "am_puck",
+		mood: { // cheerful, restless, nosy
+			mad: 0.05,
+			happy: 0.6,
+			sad: 0.05,
+			ego: 0.5,
+			pitch: 0.1,
+			rate: 0.2,
+			energy: 0.7,
+			suspicion: 0.1,
+			curiosity: 0.6
+		},
+		vibes: {
+			rattling: { happy: 0.8, energy: 1, rate: 0.4, ego: 0.6 },
+			spooky: { mad: 0.2, happy: 0.4, pitch: -0.2, rate: -0.2, energy: 0.5, suspicion: 0.5 },
+			"funny bone": { happy: 1, ego: 0.8, energy: 0.8, curiosity: 0.4 }
+		},
+		size: { body: { scale: { width: { $range: [0.85, 0.92], $as: "build" }, height: { $range: [0.98, 1.06] }, depth: { $range: [0.85, 0.92], $as: "build" } } } },
+		gear: {
+			worn: { spine: { head: null, neck: null } },
+			held: { right: null, left: null }
+		}
+	},
 	vlad: { // a classic count: old-world charm, a velvet voice, and a very long memory
 		morphs: { vlad: 1 },
 		eyes: "red",
@@ -572,6 +608,44 @@ templates.one.person = {
 		gear: {
 			worn: { spine: { head: null, neck: null } },
 			held: { right: { $chance: 0.4, $value: "procedural.held.candle", $else: null } }
+		}
+	},
+	eric: { // a grim reaper: hooded, robed, scythe in hand - and sometimes, the hourglass. not unkind about it
+		morphs: { skull: 1, bony: 0.6, long: 0.4 }, // (a skull - see face)
+		face: "/maps/one/skull.jpg", // (bone: sockets, a nasal cavity, teeth)
+		eyes: "void", // (black - an ember's glint, deep in)
+		bodymorphs: { skeleton: 1, buff: 0, chubby: 0, curvy: 0 }, // (bones, under the cloak)
+		skin: { $color: [0xffffff, 0xe4ded0] }, // (over the face: bone - old, or older)
+		fur: { length: 0 },
+		hair: "bald",
+		beard: "bald",
+		tail: "bald",
+		outfit: { skinmap: "skeleton" }, // (bones: bare - the cloak's enough)
+		bodyfur: { length: 0 },
+		voice: "bm_george",
+		mood: { // patient, unhurried, inevitable - a little wry
+			mad: 0,
+			happy: 0.15,
+			sad: 0.3,
+			ego: 0.6,
+			pitch: 0,
+			rate: 0.1,
+			energy: 0.2,
+			suspicion: 0.3,
+			curiosity: 0.35
+		},
+		vibes: {
+			collecting: { mad: 0.1, happy: 0, sad: 0.2, ego: 0.8, energy: 0.4, rate: 0.1, curiosity: 0.1 },
+			waiting: { happy: 0.1, sad: 0.3, energy: 0, rate: 0, curiosity: 0.2 },
+			"off the clock": { happy: 0.6, sad: 0, ego: 0.3, energy: 0.5, rate: 0.4, curiosity: 0.8 }
+		},
+		size: { body: { scale: { width: { $range: [0.83, 0.9], $as: "build" }, height: { $range: [1.08, 1.16] }, depth: { $range: [0.83, 0.9], $as: "build" } } } },
+		gear: {
+			worn: { spine: { head: "procedural.worn_head.hood", neck: "procedural.worn_neck.reapercloak" } },
+			held: {
+				right: "procedural.held.scythe",
+				left: { $chance: 0.5, $value: "procedural.held.hourglass", $else: null }
+			}
 		}
 	},
 	biff: { // (not an animal)
