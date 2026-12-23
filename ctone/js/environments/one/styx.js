@@ -2,7 +2,7 @@
 // west, 600 wide: z -300 to 300 - dark, still, misty; swum in: it's a Pool - see zero.core.Room's builtins), a bank either
 // side (their tops at y -650, 150 off the cavern floor; the river's surface 20 below them)
 // - the near bank (north, -z): cold gray stone, boulders, a few pale dead trees; a wooden dock out into the river, the
-//   ferryman's boat moored at its end (a punt - stand in it - a pole, a lantern), a sign on a post: the fare
+//   ferryman's boat moored at its end (a punt, with a pole, a lantern - ride it, like a horse: see zero.core.Boat), a sign on a post: the fare
 // - the far bank (south, +z): hell - rust-red rock, black spires (some hanging from the roof), lava pools (hot - a Pool
 //   too: lava), fire pits, red light from below, smoke
 // lights: a dim, cold ambient; a pale blue over the near bank, the ferry's lantern; deep red ones over the far bank (and
@@ -10,6 +10,21 @@
 environments.one.styx = (function() {
 	const P = Math.PI, P2 = P / 2, FL = -800, TOP = -650, RIVER = TOP - 20,
 		NEAR = { color: 0x8a9096 }, // (cold gray - tinting the stone)
+		// smoke and mist: matte, self-lit a little - soft puffs (the defaults' shiny spheres read as glass bubbles, here).
+		// opacity: smoke's, as it's released (then fading - dissolve); fog's, for good (it doesn't fade)
+		puff = (color, glow, opacity, more, fog) => CT.merge(more, fog ? {} : { opacity: opacity }, {
+			matcat: "Lambert", // (matte: no highlights)
+			pmat: { opacity: fog ? opacity : 0, alphaTest: 0.01, color: color, emissive: glow, transparent: true, depthWrite: false }
+		}),
+		SMOKE = puff(0x8a7c74, 0x4a1c0c, 0.65, { // (small puffs, rising - spreading as they go, thinning out: a column)
+			count: 14,
+			size: 7,
+			sizeVariance: 6,
+			grow: 4,
+			dissolve: 0.09,
+			velocity: [0, 30, 0],
+			velVariance: [6, 8, 6]
+		}),
 		FAR = { color: 0xb8523a, emissive: 0x1c0602 }, // (rust red - warm even in the dark)
 		// a spire (a stala - a cone): its base on the far bank (or, hanging, on the roof), r its radius, h its height
 		spire = (x, z, r, h, hanging) => ({
@@ -25,7 +40,8 @@ environments.one.styx = (function() {
 			kind: "elemental",
 			thing: "Pool",
 			lava: true,
-			fog: false, // (its smoke's enough)
+			fog: false,
+			smokeOpts: SMOKE, // (its smoke: see puff())
 			glowDistance: 650, // (its glow: just round it - not the whole cavern)
 			material: { emissive: 0xa02800 }, // (molten: its own light)
 			plane: [w, d, Math.round(w / 50), Math.round(d / 50)],
@@ -39,6 +55,7 @@ environments.one.styx = (function() {
 			style: "campfire",
 			flameGlow: true,
 			moths: false, // (not here)
+			smokeOpts: SMOKE,
 			position: [x, TOP, z],
 			scale: [size, size, size]
 		}),
@@ -64,6 +81,8 @@ environments.one.styx = (function() {
 		boxGeometry: [4000, 1600, 3200],
 		texture: "/maps/one/rock2.jpg",
 		material: { side: THREE.BackSide, color: 0x3a3a40 }, // (the cavern: dark stone, all round)
+		fog: true, // (a thin haze, high up)
+		fogOpts: puff(0x7a6462, 0x3a1a16, 0.18, { count: 16, scale: [120, 12, 240] }, true),
 		lights: [{
 			variety: "ambient",
 			color: 0x8090a8,
@@ -114,41 +133,6 @@ environments.one.styx = (function() {
 				position: [-500, TOP - 5, -260],
 				dimensions: [110, 10, 180],
 				material: { color: 0x6a5440 }
-			}, { // ... its posts, down into the water
-				texture: "/maps/one/hardwood.jpg",
-				position: [-550, (FL + TOP) / 2, -175],
-				dimensions: [10, TOP - FL + 30, 10],
-				material: { color: 0x4a3a2c }
-			}, {
-				texture: "/maps/one/hardwood.jpg",
-				position: [-450, (FL + TOP) / 2, -175],
-				dimensions: [10, TOP - FL + 30, 10],
-				material: { color: 0x4a3a2c }
-			}, { // the ferryman's boat: a long, low punt, moored along the dock's end (stand in it: its floor's a surface)
-				texture: "/maps/one/hardwood.jpg",
-				position: [-500, RIVER + 2, -120],
-				dimensions: [260, 8, 70],
-				material: { color: 0x3a2e24 }
-			}, {
-				texture: "/maps/one/hardwood.jpg",
-				position: [-500, RIVER + 14, -86],
-				dimensions: [260, 24, 4],
-				material: { color: 0x2e241c }
-			}, {
-				texture: "/maps/one/hardwood.jpg",
-				position: [-500, RIVER + 14, -154],
-				dimensions: [260, 24, 4],
-				material: { color: 0x2e241c }
-			}, {
-				texture: "/maps/one/hardwood.jpg",
-				position: [-630, RIVER + 18, -120],
-				dimensions: [4, 30, 70],
-				material: { color: 0x2e241c }
-			}, {
-				texture: "/maps/one/hardwood.jpg",
-				position: [-370, RIVER + 18, -120],
-				dimensions: [4, 30, 70],
-				material: { color: 0x2e241c }
 			}, { // the fare's post, at the dock's foot
 				texture: "/maps/one/hardwood.jpg",
 				position: [-600, TOP + 80, -360],
@@ -198,22 +182,39 @@ environments.one.styx = (function() {
 			watermat: false,
 			creatures: false,
 			bubbles: false,
+			fog: true, // (a low mist on it - see puff())
+			fogOpts: puff(0x9aaaa4, 0x2a3a36, 0.22, { // (low, flat, along it - just over the water: z, up, here)
+				count: 16,
+				scale: [60, 6, 30], // (its spread, below, is in these units - 60 across, ...: about 1800 by 210)
+				posVariance: [30, 1, 7],
+				position: [0, 0, 18]
+			}, true),
 			material: { color: 0x1a2622, transparent: true, opacity: 0.9, shininess: 120, specular: 0x334a40 }
 		},
 		lava("lava0", -800, 1000, 500, 300), lava("lava1", 700, 1150, 380, 260), lava("lava2", 200, 550, 260, 160),
 		tree("tree0", 900, -1000, 260, 0.12), tree("tree1", -1000, -600, 200, -0.18), tree("tree2", 1500, -500, 300, 0.08),
-		fire("pit0", -400, 600, 2), fire("pit1", 1200, 600, 2), fire("pit2", -1600, 700, 1.6), fire("pit3", 400, 1000, 2.2), {
-			name: "lantern", // the ferry's - a lamp on a pole, at its bow
+		fire("pit0", -400, 600, 2), fire("pit1", 1200, 600, 2), fire("pit2", -1600, 700, 1.6), fire("pit3", 400, 1000, 2.2), { // the dock's end posts: tall, up past the deck - decorations (not solid: nothing to bump on, walking out to the ferry)
+			name: "dockpost0",
 			thing: "Thing",
-			cylinderGeometry: [1.2, 1.2, 150, 8],
-			position: [-390, RIVER + 80, -120],
-			material: { color: 0x2e241c },
-			parts: [{
-				name: "lamp",
-				cylinderGeometry: [4, 5, 10, 8],
-				position: [0, 78, 0],
-				material: { color: 0xffc070, emissive: 0xc07020 }
-			}]
+			boxGeometry: [10, TOP - FL + 30, 10],
+			position: [-550, (FL + TOP + 30) / 2, -175],
+			texture: "/maps/one/hardwood.jpg",
+			material: { color: 0x4a3a2c }
+		}, {
+			name: "dockpost1",
+			thing: "Thing",
+			boxGeometry: [10, TOP - FL + 30, 10],
+			position: [-450, (FL + TOP + 30) / 2, -175],
+			texture: "/maps/one/hardwood.jpg",
+			material: { color: 0x4a3a2c }
+		}, {
+			name: "ferry", // the ferryman's punt, moored along the dock's end - ride it (see zero.core.Boat): across, or up
+			// and down the river; off, onto the nearer bank
+			thing: "Boat",
+			water: "styx",
+			shores: [{ z: -390, y: TOP }, { z: 390, y: TOP }], // (well onto each bank - its edge: z -300, 300 - clear of the water)
+			lantern: 70,
+			position: [-500, RIVER, -120]
 		}],
 		fixtures: {
 			sign: {
