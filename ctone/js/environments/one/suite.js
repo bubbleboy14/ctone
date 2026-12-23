@@ -14,6 +14,7 @@
 //   elevator: push the case aside - see zero.core.Shelf.shove(), zero.core.Thing.concealed())
 // - bathroom (front left, x -550 to -250, z 150 to 450 - door on its back wall): a walk-in shower, toilet,
 //   sink, mirror
+// - a hot tub (the living room's open left half): cedar, lit from under, steaming - jets on the rim's panel
 // - coat closet (front, x -250 to -150, z 330 to 450 - door): a wardrobe
 // - plants: a ficus (the living room's front right corner), leafy houseplants (the dining room's
 //   back right corner, by the entry), flowers on the dining and coffee tables
@@ -308,6 +309,14 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 					// a handheld, a niche with bottles
 					position: [-485, FL, 400], // base (floor level), not center
 					rotation: [0, P, 0]
+				}]
+			},
+			hottub: { // (see zero.core.Appliance.HotTub)
+				parts: [{ // living: out in the open left half (x -5 to 185, z 95 to 285), its step toward the couch - clear of
+					// the bookshelf and fish tank (the front wall), the walk in from the entry, the dining room. full and
+					// hot (the building's water heater); its jets: the button on the rim's panel
+					position: [90, FL, 190], // base (floor level), not center
+					rotation: [0, P2, 0]
 				}]
 			},
 			planter: {
