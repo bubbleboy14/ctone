@@ -20,7 +20,7 @@
 // - a fish tank on a cabinet stand, on the living room's front wall; a fishbowl on a bedroom nightstand
 //   (a table lamp on the other)
 // lights: a lamp per room - pendants (kitchen), a chandelier (dining), a drum shade (living), domes
-// (the rest) - only the living room's starts on; switches by the doors
+// (the rest) - only the living room's starts on; switches by the doors (but the bathroom's: on as you step in)
 environments.one.suite = (function() { // (scoped so the helpers below aren't globals)
 	const P = Math.PI, P2 = P / 2, FL = -130,
 		CABTEX = "/maps/one/white.jpg", // (carpentry looks: styles and wears - see templates.one.carpentry)
@@ -164,9 +164,6 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						position: [280, -30, -56], // (between the door and the dresser)
 						rotation: [0, P, 0],
 						switch: [{ circuit: "bulb3", off: true }, { circuit: "bulb5", off: true }]
-					}, { // bathroom, inside its back wall, left of the door
-						position: [-385, -30, 156],
-						switch: [{ circuit: "bulb4", off: true }]
 					}, { // kitchen and dining, on the back wall between them (the last counter ends at x -155,
 						// the dining mirror's frame starts at -84), facing in
 						position: [-120, -30, -449],
@@ -182,9 +179,10 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 						bulb(0, -280, { lamp: "chandelier", drop: 85 }),
 						// living (the biggest) - a wide drum shade
 						bulb(200, 200, { distance: 800, lamp: "drum", drop: 30 }),
-						// bedroom, bathroom (flickery), walk-in closet - frosted glass domes, close to the ceiling
+						// bedroom, bathroom, walk-in closet - frosted glass domes, close to the ceiling
 						bulb(280, -200, { lamp: "dome", drop: 8 }),
-						bulb(-400, 300, { flickRate: 2, invariance: 2, intensity: 0.4, lamp: "dome", radius: 10, drop: 7 }),
+						// (the bathroom's: no switch - on as you step onto its tile, out 10s after you've left - see the floor's onupon)
+						bulb(-400, 300, { flickRate: 0, intensity: 0.5, lamp: "dome", radius: 10, drop: 7, delay: 1000, timeout: 10 }), // (steady - it's a nice place)
 						bulb(480, -380, { intensity: 0.3, lamp: "dome", radius: 9, drop: 7 }),
 						// bedroom - a banker's lamp on the desk (its top's at floor + 73), at its back left, facing
 						// the chair; a table lamp (a blue glazed urn, a fabric shade) on the nightstand by the wall
@@ -455,7 +453,8 @@ environments.one.suite = (function() { // (scoped so the helpers below aren't gl
 				},
 				planeGeometry: true,
 				position: [-400, -129.5, 300],
-				scale: [3, 3, 1]
+				scale: [3, 3, 1],
+				onupon: { circuit: "bulb4" } // (its light - see Thing.onupon(), Appliance.Bulb.timeOut())
 			}, { // living rug
 				texture: "/maps/one/rug2.jpg",
 				planeGeometry: true,
