@@ -43,18 +43,20 @@ environments.one.styx = (function() {
 			fog: false,
 			smokeOpts: SMOKE, // (its smoke: see puff())
 			bubblesOpts: { count: 12 }, // (not 50 - each a draw call)
-			glowDistance: 650, // (its glow: just round it - not the whole cavern)
+			glow: false, // (no light of its own - it's self-lit: see the far bank's light)
 			material: { emissive: 0xa02800 }, // (molten: its own light)
 			plane: [w, d, Math.round(w / 50), Math.round(d / 50)],
 			position: [x, TOP + 1.5, z],
 			rotation: [-P2, 0, 0]
 		}),
-		fire = (name, x, z, size) => ({ // (a fire pit: flames, sparks, smoke, its own light)
+		fire = (name, x, z, size) => ({ // (a fire pit: flames, sparks, smoke, its own (flickering) light)
 			name: name,
 			kind: "elight",
 			thing: "Fire",
 			style: "campfire",
 			flameGlow: true,
+			lightColor: 0xff5a1c, // (its light: the far bank's only light - see lights)
+			lightRange: 420, // (x its size: ~850 - lighting the bank round it)
 			moths: false, // (not here)
 			smokeOpts: SMOKE,
 			sparksOpts: { count: 8 }, // (not 20 - each a draw call)
@@ -89,25 +91,8 @@ environments.one.styx = (function() {
 			variety: "ambient",
 			color: 0x8090a8,
 			intensity: 0.38
-		}, { // the near bank: pale, cold
-			variety: "point",
-			color: 0x9fb4d8,
-			intensity: 0.9,
-			distance: 1700,
-			position: [-300, -300, -1100]
-		}, { // the far bank: red, low, from the lava
-			variety: "point",
-			color: 0xff3a10,
-			intensity: 1.6,
-			distance: 1350,
-			position: [-700, -520, 1450]
-		}, {
-			variety: "point",
-			color: 0xff5a18,
-			intensity: 1.4,
-			distance: 1300,
-			position: [900, -520, 1450]
-		}, { // the river: a faint green, from nowhere
+		}, { // the river: a faint green, from nowhere (no bank lights: the far bank's lit by its fires, the near one by
+			// the ambient - every light's paid for on every lit surface, every pixel, however short its reach)
 			variety: "point",
 			color: 0x6a9a80,
 			intensity: 0.6,
