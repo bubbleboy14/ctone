@@ -217,7 +217,7 @@ environments.one.styx = (function() {
 		}],
 		fixtures: {
 			sign: {
-				parts: [{ // the fare, on its post (facing the river)
+				parts: [{ // the fare, on its post (facing the near bank - read on the way to the dock)
 					style: "board",
 					width: 50,
 					height: 34,
@@ -227,8 +227,8 @@ environments.one.styx = (function() {
 						lines: [{ text: "ONE OBOL, ONE WAY", bold: true, size: 0.09 }, "",
 							{ text: "no returns", size: 0.07, color: "#8a1a10" }]
 					},
-					position: [-600, TOP + 130, -356],
-					rotation: [0, 0, 0]
+					position: [-600, TOP + 130, -364], // (the post's north face)
+					rotation: [0, P, 0]
 				}]
 			}
 		}
