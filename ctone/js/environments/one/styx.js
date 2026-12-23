@@ -16,10 +16,10 @@ environments.one.styx = (function() {
 			matcat: "Lambert", // (matte: no highlights)
 			pmat: { opacity: fog ? opacity : 0, alphaTest: 0.01, color: color, emissive: glow, transparent: true, depthWrite: false }
 		}),
-		SMOKE = puff(0x8a7c74, 0x4a1c0c, 0.65, { // (small puffs, rising - spreading as they go, thinning out: a column)
-			count: 14,
-			size: 7,
-			sizeVariance: 6,
+		SMOKE = puff(0x8a7c74, 0x4a1c0c, 0.65, { // (each puff's a draw call: few, biggish) // (small puffs, rising - spreading as they go, thinning out: a column)
+			count: 9,
+			size: 8,
+			sizeVariance: 7,
 			grow: 4,
 			dissolve: 0.09,
 			velocity: [0, 30, 0],
@@ -42,6 +42,7 @@ environments.one.styx = (function() {
 			lava: true,
 			fog: false,
 			smokeOpts: SMOKE, // (its smoke: see puff())
+			bubblesOpts: { count: 12 }, // (not 50 - each a draw call)
 			glowDistance: 650, // (its glow: just round it - not the whole cavern)
 			material: { emissive: 0xa02800 }, // (molten: its own light)
 			plane: [w, d, Math.round(w / 50), Math.round(d / 50)],
@@ -56,6 +57,7 @@ environments.one.styx = (function() {
 			flameGlow: true,
 			moths: false, // (not here)
 			smokeOpts: SMOKE,
+			sparksOpts: { count: 8 }, // (not 20 - each a draw call)
 			position: [x, TOP, z],
 			scale: [size, size, size]
 		}),
