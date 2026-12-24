@@ -1,11 +1,11 @@
 // styx - the river between: a vast cavern (7000 wide (x), 9000 deep (z), 1600 tall), the river across its north end
 // (east to west, 600 wide: z -3000 to -2400 - dark, still, misty; swum in: it's a Pool - see zero.core.Room's builtins)
 // - the near bank (north, z -4500 to -3000): cold gray stone (its top at y -650, 150 off the cavern floor), boulders, a
-//   few pale dead trees; a wooden dock out into the river, the ferryman's boat moored at its end (a punt, with a pole, a
+//   few pale dead trees, wolves; a wooden dock out into the river, the ferryman's boat moored at its end (a punt, with a pole, a
 //   lantern - ride it, like a horse: see zero.core.Boat), a sign on a post: the fare
 // - the far bank (south, z -2400 to 4500): hell - rust-red rock, rising away from the river in three terraces (the shore,
-//   y -650; the middle, -490; the high ground, -310 - cliffs between, ramps up them), black spires (some hanging from the
-//   roof), fire pits all over (lighting it - there are no bank lights), smoke. its lava: pouring from the back wall into a
+//   y -650 - critters; the middle, -490 - arachnids; the high ground, -310 - cliffs between, ramps up them), black spires
+//   (some hanging from the roof), fire pits all over (lighting it - there are no bank lights), smoke. its lava: pouring from the back wall into a
 //   crater (deep - down to the cavern floor), flowing down channels (sloped, between levees - the inferno strip, running
 //   downhill) through a pool on the middle terrace, into a lake on the shore, and on into the river (steaming)
 // lights: a dim, cold ambient; the ferry's lantern; the fires; the crater's and lake's glow (the river's self-lit: faint green).
@@ -291,6 +291,12 @@ environments.one.styx = (function() {
 		stala: {
 			texture: "/maps/one/rock6.jpg",
 			parts: SPIRES
+		},
+		menageries: { // (see zero.core.Room.buildEnvFauna() - each in its region: [x0, x1, z0, z1, its ground's y]; hell's
+			// clear of the lava: west of x 1400)
+			wolves: { kinds: ["wolf"], count: 3, area: [-3300, 3300, -4400, RZ - 400, TOP] }, // (the near bank - back from the water)
+			critters: { kinds: ["ant", "centipede", "lizard", "rat", "snake", "bat"], count: 2, air: 350, area: [-3300, 1300, RZ + 400, Z01 - 50, L0] }, // (the shore - bats up to 350 over it)
+			arachnids: { kinds: ["arachnid", "spider"], count: 3, area: [-3300, 1300, Z01 + 450, Z12 - 50, L1] } // (the middle terrace)
 		},
 		objects: [{ // (built in - see zero.core.Room's builtins)
 			name: "styx", // the river: dark, still, misty - no fish (but...)
