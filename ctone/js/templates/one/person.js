@@ -648,6 +648,47 @@ templates.one.person = {
 			}
 		}
 	},
+	frank: { // a classic frankenstein's monster: huge, flat-headed, stitched together, bolts in the neck - gentle, lonely, afraid of fire
+		morphs: { frank: 1, chiseled: 0.7, long: 0.35, bony: 0.3 }, // (flat-topped and boxy, a heavy brow, a long jaw)
+		face: "/maps/one/frank.jpg", // (scars and stitches, heavy brows, shadowed eyes - see harness/morphs/frankface.py)
+		eyes: { $pick: ["gray", "dark"], $weights: [2, 1] },
+		bodymorphs: { buff: 0.6, chubby: 0, curvy: 0 },
+		skin: { $color: [0x9cc4a4, 0x86aa90], $as: "green" }, // (a gray-green - multiplied over the face's own)
+		fur: { length: 0 },
+		hair: { variety: "crewcut", color: 0x16130f }, // (cropped black, flat on top)
+		beard: "bald",
+		tail: "bald",
+		outfit: { // a black suit, too small for him, and heavy boots
+			skin: { $color: [0x9cc4a4, 0x86aa90], $as: "green" },
+			top: { style: "jacket", color: 0x1e1d20, color2: 0x2c2a2e },
+			bottom: { style: "trousers", color: 0x1a191c, color2: 0x101012 },
+			shoes: { style: "boots", color: 0x121112, color2: 0x08080a }
+		},
+		bodyfur: { length: 0 },
+		voice: "am_onyx",
+		mood: { // slow, gentle, bewildered - and quick to frighten
+			mad: 0.2,
+			happy: 0.15,
+			sad: 0.5,
+			ego: 0.15,
+			pitch: -0.1,
+			rate: -0.2,
+			energy: 0.25,
+			suspicion: 0.4,
+			curiosity: 0.6
+		},
+		vibes: {
+			"fire bad": { mad: 0.9, happy: 0, sad: 0.2, ego: 0.5, energy: 1, rate: 0.2, suspicion: 1 },
+			"friend good": { mad: 0, happy: 0.9, sad: 0, ego: 0.2, energy: 0.5, rate: -0.1, suspicion: 0, curiosity: 0.8 },
+			lonely: { mad: 0, happy: 0, sad: 1, energy: 0.1, rate: -0.3, curiosity: 0.2 },
+			"it's alive": { mad: 0.3, happy: 0.4, ego: 0.6, energy: 0.8, rate: 0, suspicion: 0.6, curiosity: 1 }
+		},
+		size: { body: { scale: { width: { $range: [1.14, 1.24], $as: "build" }, height: { $range: [1.2, 1.3] }, depth: { $range: [1.1, 1.2], $as: "build" } } } },
+		gear: {
+			worn: { spine: { head: null, neck: "procedural.worn_neck.bolts" } },
+			held: { right: null, left: null }
+		}
+	},
 	biff: { // (not an animal)
 		morphs: { chiseled: 1 },
 		bodymorphs: { buff: 1, chubby: 0 },
